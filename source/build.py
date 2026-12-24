@@ -184,6 +184,17 @@ body = re.sub(r'<b class="gap"></b>\s*</span>', '</span>', body)
 body = re.sub(r'[ \u2001]*\u2001[ \u2001]*', ' ', body)
 
 nfig = body.count('<figure')
+PUBLIC = os.environ.get('PUBLIC') == '1'
+EPUB = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub'
+if PUBLIC:
+    tpl = tpl.replace('%%DL%%', f'<a href="{EPUB}" download>Download the EPUB</a>. Kindle readers can send it to their device with Amazon\'s Send to Kindle.').replace('%%DLBTN%%', f'<a class="btn alt" href="{EPUB}" download>Download e-book</a>')
+else:
+    tpl = tpl.replace('%%DL%%', "An EPUB edition is ready. Kindle readers can send it with Amazon's Send to Kindle. The download link goes live with the public site.").replace('%%DLBTN%%', '')
+KEY = os.environ.get('W3F_KEY', '')
+if PUBLIC and KEY:
+    tpl = tpl.replace('%%CONTACT%%', open(os.path.join(os.path.dirname(__file__), 'contact.html'), encoding='utf-8').read().replace('%%KEY%%', KEY))
+else:
+    tpl = tpl.replace('%%CONTACT%%', '')
 res = tpl.replace('%%BOOK%%', body).replace('%%TOC%%', json.dumps(toc, ensure_ascii=False))
 open(out, 'w', encoding='utf-8').write(res)
 print('figs', nfig, 'chapters', len(toc), 'dropped:', file=sys.stderr)

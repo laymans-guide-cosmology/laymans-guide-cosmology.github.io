@@ -128,6 +128,21 @@ td p,th p{margin:0!important}
 .note{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
 @media(max-width:520px){.opt{grid-template-columns:minmax(0,1fr)}.opt .st{grid-row:auto;grid-column:1;justify-self:start}}
 
+
+/* contact */
+#write{background:var(--bg);border-top:1px solid var(--line)}
+.write{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:820px){.write{grid-template-columns:minmax(0,1fr)}}
+#write h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px}
+form.cf{display:grid;gap:14px;font-family:Inter,system-ui,sans-serif}
+form.cf label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+form.cf input,form.cf textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+form.cf textarea{min-height:170px;resize:vertical}
+form.cf .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+form.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form.cf button{justify-self:start;cursor:pointer}
+#cfmsg{font-size:15px;min-height:1.4em}
+
 /* free */
 #free{background:var(--panel);border-top:1px solid var(--line)}
 .free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
@@ -5197,6 +5212,43 @@ that will expand the intellectual horizon of the advancing reader.</p>
 </div>
 </div>
 </div></section>
+
+<section id="write" class="band"><div class="wrap write">
+<div>
+<h2>Write to the editors</h2>
+<p class="intro">Found an error, have a question about the physics, or used the book in a class? Send a note. It goes privately to the editors and is never posted on this site.</p>
+<p class="note">Leave your email only if you'd like a reply. Messages are delivered by Web3Forms and checked with hCaptcha to keep out spam.</p>
+</div>
+<form class="cf" id="cf" novalidate>
+<input type="hidden" name="access_key" value="e9adb7ac-6267-4fc0-9e73-8b99e7b22bff">
+<input type="hidden" name="subject" value="A Layman's Guide: a note from a reader">
+<input type="hidden" name="from_name" value="A Layman's Guide website">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row2">
+<label for="cf-name">Name (optional)<input id="cf-name" name="name" autocomplete="name" maxlength="120"></label>
+<label for="cf-email">Email (optional, for a reply)<input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200"></label>
+</div>
+<label for="cf-where">Chapter or equation, if any<input id="cf-where" name="where" maxlength="200" placeholder="For example, equation (5.2.2)"></label>
+<label for="cf-msg">Your note<textarea id="cf-msg" name="message" required maxlength="5000"></textarea></label>
+<div class="h-captcha" data-captcha="true"></div>
+<button class="btn main" type="submit" id="cf-send">Send privately</button>
+<p id="cfmsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+{
+const f=document.getElementById('cf'),m=document.getElementById('cfmsg'),b=document.getElementById('cf-send');
+f.addEventListener('submit',async e=>{e.preventDefault();
+if(!f.message.value.trim()){m.textContent='Please write a note first.';f.message.focus();return}
+b.disabled=true;m.textContent='Sending…';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json();
+if(j.success){f.reset();m.textContent='Thank you. Your note has been sent to the editors.'}else{m.textContent='It did not send: '+(j.message||'please try again.')}}
+catch(err){m.textContent='It did not send. Please check your connection and try again.'}
+b.disabled=false});
+}
+</script>
+</section>
 
 <footer><div class="wrap"><span>A Layman's Guide to the Dynamics of Cosmology · Author anonymous</span><span>Dedicated to the public domain under <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></span></div></footer>
 

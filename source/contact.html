@@ -1,0 +1,36 @@
+<section id="write" class="band"><div class="wrap write">
+<div>
+<h2>Write to the editors</h2>
+<p class="intro">Found an error, have a question about the physics, or used the book in a class? Send a note. It goes privately to the editors and is never posted on this site.</p>
+<p class="note">Leave your email only if you'd like a reply. Messages are delivered by Web3Forms and checked with hCaptcha to keep out spam.</p>
+</div>
+<form class="cf" id="cf" novalidate>
+<input type="hidden" name="access_key" value="%%KEY%%">
+<input type="hidden" name="subject" value="A Layman's Guide: a note from a reader">
+<input type="hidden" name="from_name" value="A Layman's Guide website">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row2">
+<label for="cf-name">Name (optional)<input id="cf-name" name="name" autocomplete="name" maxlength="120"></label>
+<label for="cf-email">Email (optional, for a reply)<input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200"></label>
+</div>
+<label for="cf-where">Chapter or equation, if any<input id="cf-where" name="where" maxlength="200" placeholder="For example, equation (5.2.2)"></label>
+<label for="cf-msg">Your note<textarea id="cf-msg" name="message" required maxlength="5000"></textarea></label>
+<div class="h-captcha" data-captcha="true"></div>
+<button class="btn main" type="submit" id="cf-send">Send privately</button>
+<p id="cfmsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+{
+const f=document.getElementById('cf'),m=document.getElementById('cfmsg'),b=document.getElementById('cf-send');
+f.addEventListener('submit',async e=>{e.preventDefault();
+if(!f.message.value.trim()){m.textContent='Please write a note first.';f.message.focus();return}
+b.disabled=true;m.textContent='Sending…';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json();
+if(j.success){f.reset();m.textContent='Thank you. Your note has been sent to the editors.'}else{m.textContent='It did not send: '+(j.message||'please try again.')}}
+catch(err){m.textContent='It did not send. Please check your connection and try again.'}
+b.disabled=false});
+}
+</script>
+</section>
