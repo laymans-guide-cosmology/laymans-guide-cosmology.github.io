@@ -1,0 +1,30 @@
+import re, json, sys, subprocess, os
+sys.path.insert(0, os.path.dirname(__file__))
+import tolatex
+page, outjson, outpage = sys.argv[1:4]
+s = open(page, encoding='utf-8').read()
+eqs = []
+def grab(m):
+    n = len(eqs) + 1
+    num = m.group(2)
+    eqs.append({'id': 'eq-%d' % n, 'number': num, 'original_html': m.group(1).strip(), 'latex': tolatex.typeset(m.group(1))})
+    return '@@EQ%d@@' % n
+s2 = re.sub(r'<div class="eq"><span>(.*?)</span>(?:<i>\(([^)]+)\)</i>)?</div>', grab, s, flags=re.S)
+seen = {}; base = 'eq-0'; c = 0
+for e in eqs:
+    if e['number']:
+        k = seen.get(e['number'], 0) + 1; seen[e['number']] = k
+        e['id'] = base = 'eq-' + e['number'].replace('.', '-') + ('' if k == 1 else '-dup%d' % k); c = 0
+    else:
+        c += 1; e['id'] = base + '-c%d' % c
+json.dump(eqs, open(outjson, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'render.js'), os.path.expanduser('~/work/katex'), outjson, '/tmp/rendered.json'], check=True)
+R = {r['id']: r for r in json.load(open('/tmp/rendered.json'))}
+errs = [(r['id'], r['err']) for r in R.values() if r['err']]
+for n, e in enumerate(eqs, 1):
+    r = R[e['id']]
+    num = f'<i>({e["number"]})</i>' if e['number'] else ''
+    s2 = s2.replace('@@EQ%d@@' % n, f'<div class="eq" id="{e["id"]}">{r["html"]}{num}</div>', 1)
+open(outpage, 'w', encoding='utf-8').write(s2)
+print(len(eqs), 'equations;', len(errs), 'errors', file=sys.stderr)
+for e in errs: print(e, file=sys.stderr)

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equation review</title>
+<meta name="claude:search" content="A side-by-side checklist comparing each equation of A Layman's Guide to the Dynamics of Cosmology as typed in the manuscript with its new typeset version. The reviewer marks each one as matching or needing a fix, adds notes, and copies a summary. Dark book styling with two columns per equation.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a12;--panel:#14121f;--line:#2a2638;--ink:#ebe8f2;--soft:#b3adc4;--accent:#ff6a55;--ok:#7fd1a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:rgba(11,10,18,.95);border-bottom:1px solid var(--line);padding:14px max(4vw,16px)}
+header .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+h1{font:600 clamp(24px,3vw,34px)/1.1 Fraunces,serif;margin:0;margin-right:auto}
+#stat{color:var(--soft)}#stat b{color:var(--ink)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;width:100%;max-width:1240px;margin:10px auto 0}.bar i{display:block;height:100%;background:var(--ok);width:0}
+button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:#1a0703}
+select{min-height:44px;font:16px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 80px}
+.intro{color:var(--soft);max-width:75ch;margin:0 0 20px}
+.heads{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:20px;color:var(--soft);font-size:14px;padding:0 18px 8px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:8px 20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.row.ok{border-color:#2f5b47}.row.fix{border-color:var(--accent)}
+.no b{display:block;font-size:16px}.no span{font-size:13px;color:var(--soft)}
+.orig{font:19px/1.4 'STIX Two Text','Times New Roman',serif;overflow-x:auto;padding:8px 0}
+.orig .gap{display:inline-block;width:2em}
+.ts{overflow-x:auto;overflow-y:hidden}.ts .katex-display{margin:.2em 0;text-align:left}.ts .katex-display>.katex{text-align:left}
+.act{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.act label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.act input{width:20px;height:20px;accent-color:var(--accent)}
+textarea{flex:1 1 260px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:none}
+.row.fix textarea{display:block}
+details{grid-column:2/4;font-size:13px;color:var(--soft)}details code{overflow-wrap:anywhere}
+summary{cursor:pointer;min-height:28px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){.heads{display:none}.row{grid-template-columns:minmax(0,1fr)}.act,details{grid-column:1}.orig::before{content:"As typed";display:block;font:13px Inter,sans-serif;color:var(--soft)}.ts::before{content:"Typeset";display:block;font:13px Inter,sans-serif;color:var(--soft)}}
+#copied{color:var(--ok);font-size:14px}
+</style></head><body>
+<header><div class="in"><h1>Equation review</h1><span id="stat"></span>
+<select id="show" aria-label="Show"><option value="all">Show all</option><option value="todo">Not reviewed</option><option value="fix">Needs a fix</option></select>
+<button class="main" id="copy">Copy my review</button><span id="copied" aria-live="polite"></span></div><div class="bar"><i id="prog"></i></div></header>
+<main>
+<p class="intro">Each of the book's %%N%% displayed equations, as typed in the manuscript on the left and newly typeset on the right. The typeset version uses the same symbols, numbers and order. Only the layout changes: stacked fractions, true italics and proper spacing. Mark each one, and add a note where something should change. Your marks are kept in this browser. When you're done, press Copy my review and paste it into the chat.</p>
+<div class="heads"><span>Number</span><span>As typed in the manuscript</span><span>Typeset for the book and website</span></div>
+<ol id="list">
+%%ROWS%%
+</ol></main>
+<script>
+{
+const KEY='eqreview-v2';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'null');if(!st){const old=JSON.parse(localStorage.getItem('eqreview-v1')||'{}'),map=%%MAP%%;st={};for(const k in old)if(map[k])st[map[k]]=old[k]}}catch(e){st={}}
+const rows=[...document.querySelectorAll('.row')];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const paint=()=>{let ok=0,fix=0;for(const r of rows){const s=st[r.dataset.id];r.classList.toggle('ok',s?.v==='ok');r.classList.toggle('fix',s?.v==='fix');if(s?.v==='ok')ok++;if(s?.v==='fix')fix++}
+document.getElementById('stat').innerHTML=`<b>${ok+fix}</b> of ${rows.length} reviewed · <b>${fix}</b> need a fix`;document.getElementById('prog').style.width=(ok+fix)/rows.length*100+'%';filter()};
+const filter=()=>{const m=document.getElementById('show').value;for(const r of rows){const v=st[r.dataset.id]?.v;r.hidden=m==='todo'?!!v:m==='fix'?v!=='fix':false}};
+for(const r of rows){const id=r.dataset.id,s=st[id]||{};const ta=r.querySelector('textarea');ta.value=s.n||'';
+for(const i of r.querySelectorAll('input')){if(s.v===i.value)i.checked=true;i.addEventListener('change',()=>{st[id]={...st[id],v:i.value};save();paint()})}
+ta.addEventListener('input',()=>{st[id]={...st[id],n:ta.value};save()})}
+document.getElementById('show').addEventListener('change',filter);
+document.getElementById('copy').addEventListener('click',async()=>{const lines=rows.map(r=>{const s=st[r.dataset.id];if(s?.v!=='fix')return null;return `${r.querySelector('.no b').textContent} [${r.dataset.id}]: ${s.n||'(no note)'}`}).filter(Boolean);
+const ok=rows.filter(r=>st[r.dataset.id]?.v==='ok').length;const txt=`Equation review: ${ok} match, ${lines.length} need a fix, ${rows.length-ok-lines.length} not reviewed.\n`+lines.join('\n');
+try{await navigator.clipboard.writeText(txt);document.getElementById('copied').textContent='Copied'}catch(e){document.getElementById('copied').textContent='Copy blocked: select the summary below';let p=document.getElementById('sum');if(!p){p=document.createElement('pre');p.id='sum';p.style.whiteSpace='pre-wrap';document.querySelector('main').prepend(p)}p.textContent=txt}});
+paint();
+}
+</script>
+</body></html>

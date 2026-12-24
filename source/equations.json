@@ -1,0 +1,1040 @@
+[
+ {
+  "id": "eq-2-1-1",
+  "number": "2.1.1",
+  "original_html": "<em>L<sub>obs</sub></em> =\n<em>LA</em>/4<em>πr</em><sup>2</sup>,",
+  "latex": "L_{obs} = \\frac{L A}{4 \\pi r^{2}},"
+ },
+ {
+  "id": "eq-2-1-2",
+  "number": "2.1.2",
+  "original_html": "<em>Φ</em> =\n<em>L</em>/4<em>πr</em><sup>2</sup>.",
+  "latex": "\\Phi = \\frac{L}{4 \\pi r^{2}}."
+ },
+ {
+  "id": "eq-2-1-3",
+  "number": "2.1.3",
+  "original_html": "<em>r</em> =\n(<em>L</em>/<em>πΦ</em>)<sup>1/2</sup>/2.",
+  "latex": "r = \\frac{( L / \\pi \\Phi )^{1/2}}{2}."
+ },
+ {
+  "id": "eq-2-1-4",
+  "number": "2.1.4",
+  "original_html": "<em>∆θ</em>/360° =\n<em>v</em><sub>T</sub><em>t</em>/2<em>πr</em>,",
+  "latex": "\\frac{\\Delta \\theta}{360^{\\circ}} = \\frac{v_{\\mathrm{T}} t}{2 \\pi r},"
+ },
+ {
+  "id": "eq-2-1-5",
+  "number": "2.1.5",
+  "original_html": "<em>∆θ</em> = 180°\n<em>v</em><sub>T</sub><em>t</em>/<em>πr</em>.",
+  "latex": "\\Delta \\theta = \\frac{180^{\\circ} v_{\\mathrm{T}} t}{\\pi r}."
+ },
+ {
+  "id": "eq-2-1-6",
+  "number": "2.1.6",
+  "original_html": "<em>∆θ</em> = 180°(10<sup>-4</sup><em>c</em>)(1000 yr)/<em>π</em>(10\nlyr) ≈ 0.6°<em>c</em> × yr/lyr",
+  "latex": "\\Delta \\theta = \\frac{180^{\\circ} ( 10^{-4} c ) ( 1000 \\text{ yr} )}{\\pi ( 10 \\text{ lyr} )} \\approx 0.6^{\\circ} c \\times \\frac{\\text{ yr}}{\\text{lyr}}"
+ },
+ {
+  "id": "eq-2-1-7",
+  "number": "2.1.7",
+  "original_html": "<em>∆θ</em> ≈ 0.6°,",
+  "latex": "\\Delta \\theta \\approx 0.6^{\\circ},"
+ },
+ {
+  "id": "eq-2-1-8",
+  "number": "2.1.8",
+  "original_html": "<em>v</em><sub>T</sub><em>t</em> = 2AU.",
+  "latex": "v_{\\mathrm{T}} t = 2 \\text{AU}."
+ },
+ {
+  "id": "eq-2-1-9",
+  "number": "2.1.9",
+  "original_html": "<em>r</em> = 180°AU/<em>πα</em>.",
+  "latex": "r = \\frac{180^{\\circ} \\text{AU}}{\\pi \\alpha}."
+ },
+ {
+  "id": "eq-2-1-6-dup2",
+  "number": "2.1.6",
+  "original_html": "<em>r</em> ≈ 3.3(arcsec/<em>α</em>) lyr.",
+  "latex": "r \\approx 3.3 ( \\text{arcsec} / \\alpha ) \\text{ lyr}."
+ },
+ {
+  "id": "eq-2-2-1",
+  "number": "2.2.1",
+  "original_html": "<em>∆λ</em>/<em>λ</em> ≈ <em>v</em>/<em>c</em>",
+  "latex": "\\frac{\\Delta \\lambda}{\\lambda} \\approx \\frac{v}{c}"
+ },
+ {
+  "id": "eq-2-2-2",
+  "number": "2.2.2",
+  "original_html": "<em>∆λ</em>/<em>λ</em> = (1 + <em>v</em>/<em>c</em>)<sup>1/2</sup>/(1 –\n<em>v</em>/<em>c</em>)<sup>1/2</sup> – 1.",
+  "latex": "\\frac{\\Delta \\lambda}{\\lambda} = \\frac{( 1 + v / c )^{1/2}}{( 1 - v / c )^{1/2}} - 1."
+ },
+ {
+  "id": "eq-2-2-3",
+  "number": "2.2.3",
+  "original_html": "<em>z</em> ≡ <em>∆λ</em>/<em>λ</em> ≈\n<em>v</em>/<em>c</em>.",
+  "latex": "z \\equiv \\frac{\\Delta \\lambda}{\\lambda} \\approx \\frac{v}{c}."
+ },
+ {
+  "id": "eq-2-2-4",
+  "number": "2.2.4",
+  "original_html": "<em>v</em> ≈ <em>Hr</em>,",
+  "latex": "v \\approx H r,"
+ },
+ {
+  "id": "eq-2-2-5",
+  "number": "2.2.5",
+  "original_html": "<em>r<sub>min</sub></em> ≡ 1 × 10<sup>-3</sup><em>c</em>/<em>H</em> ≈\n14 Mlyr.",
+  "latex": "r_{min} \\equiv 1 \\times \\frac{10^{-3} c}{H} \\approx 14 \\text{ Mlyr}."
+ },
+ {
+  "id": "eq-2-2-6",
+  "number": "2.2.6",
+  "original_html": "<em>A</em>/360° = <em>D</em>/2<em>πr</em>",
+  "latex": "\\frac{A}{360^{\\circ}} = \\frac{D}{2 \\pi r}"
+ },
+ {
+  "id": "eq-2-2-7",
+  "number": "2.2.7",
+  "original_html": "<em>v</em> = <em>Hr</em>.",
+  "latex": "v = H r."
+ },
+ {
+  "id": "eq-2-4-2",
+  "number": "2.4.2",
+  "original_html": "<em>H</em> = 1/<em>t</em>.",
+  "latex": "H = \\frac{1}{t}."
+ },
+ {
+  "id": "eq-2-4-3",
+  "number": "2.4.3",
+  "original_html": "<em>H</em> &lt; 1/<em>t</em>,",
+  "latex": "H < \\frac{1}{t},"
+ },
+ {
+  "id": "eq-2-4-4",
+  "number": "2.4.4",
+  "original_html": "<em>t</em> &lt; 1/<em>H</em>.",
+  "latex": "t < \\frac{1}{H}."
+ },
+ {
+  "id": "eq-3-1-1",
+  "number": "3.1.1",
+  "original_html": "<em>v</em> = <em>H</em>(<em>t</em>)<em>r</em>.",
+  "latex": "v = H ( t ) r."
+ },
+ {
+  "id": "eq-3-2-1",
+  "number": "3.2.1",
+  "original_html": "<em>R</em>/<em>R</em><sub>0</sub> =\n(<em>t</em>/<em>t</em><sub>0</sub>)<sup>2/3</sup>,",
+  "latex": "\\frac{R}{R_{0}} = ( t / t_{0} )^{2/3},"
+ },
+ {
+  "id": "eq-3-2-2",
+  "number": "3.2.2",
+  "original_html": "<em>E</em> = <em>mv</em><sup>2</sup>/2 –\n<em>GMm</em>/<em>r</em>,",
+  "latex": "E = \\frac{m v^{2}}{2} - \\frac{G M m}{r},"
+ },
+ {
+  "id": "eq-3-2-3",
+  "number": "3.2.3",
+  "original_html": "<em>v</em> =\n(2<em>GM</em>/<em>r</em>)<sup>1/2</sup>.",
+  "latex": "v = ( 2 G M / r )^{1/2}."
+ },
+ {
+  "id": "eq-3-2-4",
+  "number": "3.2.4",
+  "original_html": "<em>E</em>/<em>m</em> = <em>v</em><sup>2</sup>/2 –\n<em>GM</em>/<em>r</em>,",
+  "latex": "\\frac{E}{m} = \\frac{v^{2}}{2} - \\frac{G M}{r},"
+ },
+ {
+  "id": "eq-3-2-4-dup2",
+  "number": "3.2.4",
+  "original_html": "<em>E</em>′ = (<em>H</em><sup>2</sup> –\n8<em>πGρ</em>/3)<em>r</em><sup>2</sup>/2.",
+  "latex": "{E'} = \\frac{( H^{2} - 8 \\pi G \\rho / 3 ) r^{2}}{2}."
+ },
+ {
+  "id": "eq-3-2-5",
+  "number": "3.2.5",
+  "original_html": "<em>H</em><sup>2</sup> – 8<em>πGρ</em>/3 =\n2<em>E</em>′<em><sub>R</sub></em>/<em>R</em><sup>2</sup>,",
+  "latex": "H^{2} - \\frac{8 \\pi G \\rho}{3} = \\frac{2 {E'}_{R}}{R^{2}},"
+ },
+ {
+  "id": "eq-3-2-6",
+  "number": "3.2.6",
+  "original_html": "v<em><sub>R</sub></em><sup>2</sup> – 2<em>GM</em>/<em>R</em> =\n2<em>E</em>′<em><sub>R</sub></em>,",
+  "latex": "v_{R}^{2} - \\frac{2 G M}{R} = 2 {E'}_{R},"
+ },
+ {
+  "id": "eq-4-1-1",
+  "number": "4.1.1",
+  "original_html": "<em>A</em> = 2<em>πa</em><sup>2</sup>[1 –\ncos(<em>r</em>/<em>a</em>)],",
+  "latex": "A = 2 \\pi a^{2} [ 1 - \\cos ( r / a ) ],"
+ },
+ {
+  "id": "eq-4-1-2",
+  "number": "4.1.2",
+  "original_html": "<em>v</em> = <em>Hr</em>,",
+  "latex": "v = H r,"
+ },
+ {
+  "id": "eq-4-3-1",
+  "number": "4.3.1",
+  "original_html": "<em>v<sub>R</sub></em><sup>2</sup>/2 – <em>GM</em>/<em>R</em> =\n0.",
+  "latex": "\\frac{v_{R}^{2}}{2} - \\frac{G M}{R} = 0."
+ },
+ {
+  "id": "eq-4-3-2",
+  "number": "4.3.2",
+  "original_html": "<em>M</em> =\n<em>Μ</em><sub>0</sub><em>R</em>/<em>R</em><sub>0</sub>,",
+  "latex": "M = \\frac{M_{0} R}{R_{0}},"
+ },
+ {
+  "id": "eq-4-3-3",
+  "number": "4.3.3",
+  "original_html": "<em>v<sub>R</sub></em> =\n(2<em>GM</em><sub>0</sub>/<em>R</em><sub>0</sub>)<sup>1/2</sup>,",
+  "latex": "v_{R} = ( 2 G M_{0} / R_{0} )^{1/2},"
+ },
+ {
+  "id": "eq-4-3-4",
+  "number": "4.3.4",
+  "original_html": "<em>R</em> = <em>v<sub>R</sub>t</em> =\n(2<em>GM</em><sub>0</sub>/<em>R</em><sub>0</sub>)<sup>1/2</sup><em>t</em>\n=\n<em>R</em><sub>0</sub><em>t</em>/<em>t</em><sub>0</sub><b class=\"gap\"></b><em>t</em><sub>0</sub>\n≡\n(<em>R</em><sub>0</sub><sup>3</sup>/2<em>GM</em><sub>0</sub>)<sup>1/2</sup>",
+  "latex": "R = v_{R} t = ( 2 G M_{0} / R_{0} )^{1/2} t = \\frac{R_{0} t}{t_{0}} \\qquad t_{0} \\equiv ( R_{0}^{3} / 2 G M_{0} )^{1/2}"
+ },
+ {
+  "id": "eq-4-3-5",
+  "number": "4.3.5",
+  "original_html": "<em>M</em> = <em>M</em><sub>0</sub><em>R</em>/<em>R</em><sub>0</sub>\n=\n<em>M</em><sub>0</sub><em>t</em>/<em>t</em><sub>0</sub>,",
+  "latex": "M = \\frac{M_{0} R}{R_{0}} = \\frac{M_{0} t}{t_{0}},"
+ },
+ {
+  "id": "eq-4-3-6",
+  "number": "4.3.6",
+  "original_html": "<em>H</em> = 1/<em>t</em>.",
+  "latex": "H = \\frac{1}{t}."
+ },
+ {
+  "id": "eq-4-3-7",
+  "number": "4.3.7",
+  "original_html": "<em>M</em> =\n<em>M</em><sub>0</sub>(<em>R</em>/<em>R</em><sub>0</sub><em>)<sup>p</sup></em>.",
+  "latex": "M = M_{0} ( R / R_{0} )^{p}."
+ },
+ {
+  "id": "eq-4-3-8",
+  "number": "4.3.8",
+  "original_html": "<em>v<sub>R</sub></em> =\n(2<em>GM</em><sub>0</sub>/<em>R</em><sub>0</sub>)<sup>1/2</sup>(<em>R/R</em><sub>0</sub>)<sup>(<em>p</em>\n– 1)/2</sup>.",
+  "latex": "v_{R} = ( 2 G M_{0} / R_{0} )^{1/2} ( R / R_{0} )^{(p-1)/2}."
+ },
+ {
+  "id": "eq-4-3-9",
+  "number": "4.3.9",
+  "original_html": "<em>R</em> =\n<em>R</em><sub>0</sub>(<em>t</em>/<em>t</em><sub>0</sub>)<sup>2/(3 –\n<em>p</em>)</sup><b class=\"gap\"></b><em>t</em><sub>0</sub> ≡\n(2<em>R</em><sub>0</sub><sup>3</sup>/<em>GM</em><sub>0</sub>)<sup>1/2</sup>/(3\n– <em>p</em>)",
+  "latex": "R = R_{0} ( t / t_{0} )^{2/(3-p)} \\qquad t_{0} \\equiv \\frac{( 2 R_{0}^{3} / G M_{0} )^{1/2}}{3 - p}"
+ },
+ {
+  "id": "eq-4-3-10",
+  "number": "4.3.10",
+  "original_html": "<em>M</em> =\n<em>M</em><sub>0</sub>(<em>t</em>/<em>t</em><sub>0</sub>)<sup>2<em>p</em>/(3\n– <em>p</em>)</sup>.",
+  "latex": "M = M_{0} ( t / t_{0} )^{2p/(3-p)}."
+ },
+ {
+  "id": "eq-4-3-11",
+  "number": "4.3.11",
+  "original_html": "<em>H</em> = <em>v</em><sub>R</sub>/<em>R</em> = 2/(3 –\n<em>p</em>)<em>t</em>.",
+  "latex": "H = \\frac{v_{\\mathrm{R}}}{R} = \\frac{2}{( 3 - p ) t}."
+ },
+ {
+  "id": "eq-4-3-12",
+  "number": "4.3.12",
+  "original_html": "<em>v<sub>R</sub></em> = 2(2<em>πGΛ</em>/3)<sup>1/2</sup><em>R</em> =\n<em>H</em><sub>0</sub><em>R</em><b class=\"gap\"></b><em>H</em><sub>0</sub>\n≡ 2(2<em>πGΛ</em>/3)<sup>1/2</sup>",
+  "latex": "v_{R} = 2 ( 2 \\pi G \\Lambda / 3 )^{1/2} R = H_{0} R \\qquad H_{0} \\equiv 2 ( 2 \\pi G \\Lambda / 3 )^{1/2}"
+ },
+ {
+  "id": "eq-4-3-13",
+  "number": "4.3.13",
+  "original_html": "<em>R</em> =\n<em>R</em><sub>0</sub>exp[<em>H</em><sub>0</sub>(<em>t</em> –\n<em>t</em><sub>0</sub>)]<b class=\"gap\"></b><em>v</em><sub>R</sub> =\n<em>v</em><sub>0</sub>exp[<em>H</em><sub>0</sub>(<em>t</em> –\n<em>t</em><sub>0</sub>)]<b class=\"gap\"></b><em>M</em> =\n<em>M</em><sub>0</sub>exp[3<em>H</em><sub>0</sub>(<em>t</em> –\n<em>t</em><sub>0</sub>)],",
+  "latex": "R = R_{0} \\exp [ H_{0} ( t - t_{0} ) ] \\qquad v_{\\mathrm{R}} = v_{0} \\exp [ H_{0} ( t - t_{0} ) ] \\qquad M = M_{0} \\exp [ 3 H_{0} ( t - t_{0} ) ],"
+ },
+ {
+  "id": "eq-5-2-1",
+  "number": "5.2.1",
+  "original_html": "<em>Δt</em> = 2[(∆<em>l</em>)<sup>2</sup> +\n(<em>vΔt</em>/2)<sup>2</sup>]<sup>1/2</sup>/<em>c</em>",
+  "latex": "\\Delta t = \\frac{2 [ ( \\Delta l )^{2} + ( v \\Delta t / 2 )^{2} ]^{1/2}}{c}"
+ },
+ {
+  "id": "eq-5-2-2",
+  "number": "5.2.2",
+  "original_html": "<em>Δt</em> = <em>γΔt</em>′<b class=\"gap\"></b><em>γ</em> <span\nclass=\"math inline\">≡</span> (1 –\n<em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>)<sup>-1/2</sup> ≥\n1.",
+  "latex": "\\Delta t = \\gamma \\Delta {t'} \\qquad \\gamma \\equiv ( 1 - v^{2} / c^{2} )^{-1/2} \\ge 1."
+ },
+ {
+  "id": "eq-5-2-3",
+  "number": "5.2.3",
+  "original_html": "<em>∆t</em> = ∆<em>l</em>/(<em>c</em> – <em>v</em>) +\n∆<em>l</em>/(<em>c</em> + <em>v</em>) =\n2<em>γ</em><sup>2</sup>∆<em>l</em>/<em>c</em>,",
+  "latex": "\\Delta t = \\frac{\\Delta l}{c - v} + \\frac{\\Delta l}{c + v} = \\frac{2 \\gamma^{2} \\Delta l}{c},"
+ },
+ {
+  "id": "eq-5-2-4",
+  "number": "5.2.4",
+  "original_html": "<em>∆l</em> = ∆<em>l</em>′/<em>γ</em>.",
+  "latex": "\\Delta l = \\frac{\\Delta {l'}}{\\gamma}."
+ },
+ {
+  "id": "eq-5-2-5",
+  "number": "5.2.5",
+  "original_html": "<em>f ʹ</em> = <em>γf</em>(1 – <em>v</em>/<em>c</em>) = <em>f</em>(1\n– <em>v/c</em>)<sup>1/2</sup>(1 + <em>v</em>/<em>c</em>)<sup>-1/2</sup>.",
+  "latex": "{f'} = \\gamma f ( 1 - v / c ) = f ( 1 - v / c )^{1/2} ( 1 + v / c )^{-1/2}."
+ },
+ {
+  "id": "eq-5-2-6",
+  "number": "5.2.6",
+  "original_html": "-1 ≤ <em>z</em> = [(1 + <em>v</em>/<em>c</em>)(1 –\n<em>v</em>/<em>c</em>)]<sup>1/2</sup> – 1 &lt; ∞.",
+  "latex": "- 1 \\le z = [ ( 1 + v / c ) ( 1 - v / c ) ]^{1/2} - 1 < \\infty."
+ },
+ {
+  "id": "eq-5-2-7",
+  "number": "5.2.7",
+  "original_html": "<em>v</em>/<em>c</em> = [(1 + <em>z</em>)<sup>2</sup> ­– 1]/[(1 +\n<em>z</em>)<sup>2</sup> + 1]",
+  "latex": "\\frac{v}{c} = \\frac{( 1 + z )^{2} - 1}{( 1 + z )^{2} + 1}"
+ },
+ {
+  "id": "eq-5-2-7-c1",
+  "number": null,
+  "original_html": "→ <em>z</em><b class=\"gap\"></b>|<em>z</em>| &lt;&lt; 1",
+  "latex": "\\to z \\qquad \\lvert z\\rvert \\ll 1"
+ },
+ {
+  "id": "eq-5-2-7-c2",
+  "number": null,
+  "original_html": "→ 1<b class=\"gap\"></b><em>z</em> &gt;&gt; 1.",
+  "latex": "\\to 1 \\qquad z\\gg 1."
+ },
+ {
+  "id": "eq-5-3-1",
+  "number": "5.3.1",
+  "original_html": "<em>σ</em>(<em>∆s</em>)<sup>2</sup> =\n-<em>c</em><sup>2</sup>(<em>∆t</em>)<sup>2</sup> +\n(<em>∆l</em>)<sup>2</sup> =\n-<em>c</em><sup>2</sup>(<em>∆t</em>ʹ)<sup>2</sup> +\n(<em>∆l</em>ʹ)<sup>2</sup> =\n<em>σ</em>(<em>∆s</em>ʹ)<sup>2</sup>,",
+  "latex": "\\sigma ( \\Delta s )^{2} = - c^{2} ( \\Delta t )^{2} + ( \\Delta l )^{2} = - c^{2} ( \\Delta {t'} )^{2} + ( \\Delta {l'} )^{2} = \\sigma ( \\Delta {s'} )^{2},"
+ },
+ {
+  "id": "eq-5-3-2",
+  "number": "5.3.2",
+  "original_html": "<em>s</em><sub>AC</sub><sup>2</sup> =\n<em>l</em><sub>AB</sub><sup>2</sup> ­–\n<em>c</em><sup>2</sup><em>t</em><sub>BC</sub><sup>2</sup> =\n<em>l</em>′<sub>AC</sub><sup>2</sup>.",
+  "latex": "s_{\\mathrm{AC}}^{2} = l_{\\mathrm{AB}}^{2} - c^{2} t_{\\mathrm{BC}}^{2} = {l'}_{\\mathrm{AC}}^{2}."
+ },
+ {
+  "id": "eq-5-3-3",
+  "number": "5.3.3",
+  "original_html": "<em>μ =\nct</em><sub>BC</sub>/<em>l</em><sub>AB</sub>",
+  "latex": "\\mu = \\frac{c t_{\\mathrm{BC}}}{l_{\\mathrm{AB}}}"
+ },
+ {
+  "id": "eq-5-3-4",
+  "number": "5.3.4",
+  "original_html": "<em>μ</em><sup>2</sup> = 1 –\n<em>l</em>ʹ<sub>AC</sub><sup>2</sup>/<em>l</em><sub>AB</sub><sup>2</sup>.",
+  "latex": "\\mu^{2} = 1 - \\frac{{l'}_{\\mathrm{AC}}^{2}}{l_{\\mathrm{AB}}^{2}}."
+ },
+ {
+  "id": "eq-5-3-5",
+  "number": "5.3.5",
+  "original_html": "<em>μ</em><sup>2</sup> = 1 – 1/<em>γ</em><sup>2</sup> =\n<em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>",
+  "latex": "\\mu^{2} = 1 - \\frac{1}{\\gamma^{2}} = \\frac{v^{2}}{c^{2}}"
+ },
+ {
+  "id": "eq-5-3-6",
+  "number": "5.3.6",
+  "original_html": "<em>μ</em> = ±<em>v</em>/<em>c</em>.",
+  "latex": "\\mu = \\pm \\frac{v}{c}."
+ },
+ {
+  "id": "eq-5-3-2-dup2",
+  "number": "5.3.2",
+  "original_html": "<em>c</em><sup>2</sup>(<em>∆t</em><sub>0</sub>)<sup>2</sup> =\n<em>c</em><sup>2</sup>(<em>∆t</em>)<sup>2</sup> –\n(<em>∆l</em>)<sup>2</sup>.",
+  "latex": "c^{2} ( \\Delta t_{0} )^{2} = c^{2} ( \\Delta t )^{2} - ( \\Delta l )^{2}."
+ },
+ {
+  "id": "eq-5-4-1",
+  "number": "5.4.1",
+  "original_html": "(AC)<sup>2</sup> = (AB)<sup>2</sup> ­–\n(BC)<sup>2</sup>,",
+  "latex": "( \\mathrm{AC} )^{2} = ( \\mathrm{AB} )^{2} - ( \\mathrm{BC} )^{2},"
+ },
+ {
+  "id": "eq-5-4-2",
+  "number": "5.4.2",
+  "original_html": "<em>c</em><sup>2</sup><em>t</em>′<sub>AC</sub><sup>2</sup> =\n<em>c</em><sup>2</sup><em>t</em><sub>AB</sub><sup>2</sup> –\n<em>v</em><sup>2</sup><em>t</em><sub>AB</sub><sup>2</sup>.",
+  "latex": "c^{2} {t'}_{\\mathrm{AC}}^{2} = c^{2} t_{\\mathrm{AB}}^{2} - v^{2} t_{\\mathrm{AB}}^{2}."
+ },
+ {
+  "id": "eq-5-4-3",
+  "number": "5.4.3",
+  "original_html": "<em>t</em><sub>AB</sub> =\n<em>γt</em>′<sub>AC</sub>,",
+  "latex": "t_{\\mathrm{AB}} = \\gamma {t'}_{\\mathrm{AC}},"
+ },
+ {
+  "id": "eq-5-4-4",
+  "number": "5.4.4",
+  "original_html": "<em>l</em><sub>AB</sub> =\n<em>γl</em>′<sub>AC</sub>.",
+  "latex": "l_{\\mathrm{AB}} = \\gamma {l'}_{\\mathrm{AC}}."
+ },
+ {
+  "id": "eq-5-4-6",
+  "number": "5.4.6",
+  "original_html": "tan<em>α</em> =\n(<em>ct</em><sub>BC</sub>/2)/(<em>vt</em><sub>AD</sub>/2) =\n<em>ct</em><sub>BC</sub>/<em>vt</em><sub>AB</sub>,",
+  "latex": "\\tan \\alpha = \\frac{c t_{\\mathrm{BC}} / 2}{v t_{\\mathrm{AD}} / 2} = \\frac{c t_{\\mathrm{BC}}}{v t_{\\mathrm{AB}}},"
+ },
+ {
+  "id": "eq-5-4-7",
+  "number": "5.4.7",
+  "original_html": "<em>t</em><sub>BC</sub> =\n(<em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>)<em>t</em><sub>AD</sub>.",
+  "latex": "t_{\\mathrm{BC}} = ( v^{2} / c^{2} ) t_{\\mathrm{AD}}."
+ },
+ {
+  "id": "eq-5-4-8",
+  "number": "5.4.8",
+  "original_html": "<em>t</em><sub>AB</sub> =\n<em>t</em><sub>AD</sub>/2<em>γ</em><sup>2</sup>.",
+  "latex": "t_{\\mathrm{AB}} = \\frac{t_{\\mathrm{AD}}}{2 \\gamma^{2}}."
+ },
+ {
+  "id": "eq-5-4-9",
+  "number": "5.4.9",
+  "original_html": "<em>l</em>′<sub>BE</sub> = <em>vt</em>′<sub>AE</sub> =\n<em>vt</em><sub>AD</sub>/2<em>γ</em>.",
+  "latex": "{l'}_{\\mathrm{BE}} = v {t'}_{\\mathrm{AE}} = \\frac{v t_{\\mathrm{AD}}}{2 \\gamma}."
+ },
+ {
+  "id": "eq-5-5-1",
+  "number": "5.5.1",
+  "original_html": "(<em>τ</em>/<em>τ</em><sub>0</sub>)<sup>2</sup> = 1 +\n(<em>χ</em>/<em>cτ</em><sub>0</sub>)<sup>2</sup>",
+  "latex": "( \\tau / \\tau_{0} )^{2} = 1 + ( \\chi / c \\tau_{0} )^{2}"
+ },
+ {
+  "id": "eq-5-5-2",
+  "number": "5.5.2",
+  "original_html": "<em>τ</em>/<em>τ</em><sub>0</sub> ≈ 1 +\n<em>χ</em><sup>2</sup>/2<em>c<sup>2</sup>τ</em><sub>0</sub><sup>2</sup><b class=\"gap\"></b><em>χ</em>\n&lt;&lt; <em>cτ</em><sub>0</sub>,",
+  "latex": "\\frac{\\tau}{\\tau_{0}} \\approx 1 + \\frac{\\chi^{2}}{2 c^{2} \\tau_{0}^{2}} \\qquad \\chi \\ll c\\tau _{0},"
+ },
+ {
+  "id": "eq-5-5-3",
+  "number": "5.5.3",
+  "original_html": "[<em>a</em><sub>0</sub> + <em>c</em>(<em>τ</em><sub>0</sub> –\n<em>τ</em>)]<sup>2</sup> + <em>χ</em><sup>2</sup> =\n<em>a</em><sub>0</sub><sup>2</sup>,",
+  "latex": "[ a_{0} + c ( \\tau_{0} - \\tau ) ]^{2} + \\chi^{2} = a_{0}^{2},"
+ },
+ {
+  "id": "eq-5-5-4",
+  "number": "5.5.4",
+  "original_html": "<em>τ</em>/<em>τ</em><sub>0</sub> ≈ 1 +\n<em>χ</em><sup>2</sup>/2<em>cτ</em><sub>0</sub><em>a</em><sub>0</sub><em><b class=\"gap\"></b>χ</em>\n&lt;&lt; <em>a</em><sub>0</sub>.",
+  "latex": "\\frac{\\tau}{\\tau_{0}} \\approx 1 + \\frac{\\chi^{2}}{2 c \\tau_{0} a_{0}} \\qquad \\chi \\ll a_{0}."
+ },
+ {
+  "id": "eq-6-2-1",
+  "number": "6.2.1",
+  "original_html": "<em>H</em><sup>2</sup> = 8<em>πGρ</em>/3 +\n2<em>E</em>′<em><sub>R</sub></em>/<em>R</em><sup>2</sup><b class=\"gap\"></b>or<b class=\"gap\"></b><em>H</em><sup>2</sup>\n= 8<em>πGρ</em>/3 +\n2<em>E</em>′<em><sub>r</sub></em>/<em>r</em><sup>2</sup>",
+  "latex": "H^{2} = \\frac{8 \\pi G \\rho}{3} + \\frac{2 {E'}_{R}}{R^{2}} \\qquad \\text{or} \\qquad H^{2} = \\frac{8 \\pi G \\rho}{3} + \\frac{2 {E'}_{r}}{r^{2}}"
+ },
+ {
+  "id": "eq-6-2-2",
+  "number": "6.2.2",
+  "original_html": "<em>v<sub>R</sub></em><sup>2</sup>/2 =\n<em>H</em><sup>2</sup><em>R</em><sup>2</sup>/2 = <em>GM</em>/<em>R</em>\n+\n<em>E</em>′<em><sub>R</sub></em><b class=\"gap\"></b>or<b class=\"gap\"></b><em>v<sub>r</sub></em><sup>2</sup>/2\n= <em>H</em><sup>2</sup><em>r</em><sup>2</sup>/2 =\n<em>GM<sub>r</sub></em>/<em>r</em> +\n<em>E</em>′<em><sub>r</sub></em>,",
+  "latex": "\\frac{v_{R}^{2}}{2} = \\frac{H^{2} R^{2}}{2} = \\frac{G M}{R} + {E'}_{R} \\qquad \\text{or} \\qquad \\frac{v_{r}^{2}}{2} = \\frac{H^{2} r^{2}}{2} = \\frac{G M_{r}}{r} + {E'}_{r},"
+ },
+ {
+  "id": "eq-6-2-3",
+  "number": "6.2.3",
+  "original_html": "<em>H</em><sup>2</sup> = 8<em>πG</em>(<em>ρ</em> + <em>Λ</em>)/3 –\n<em>ε</em>(<em>c</em>/<em>a</em>)<sup>2</sup>.",
+  "latex": "H^{2} = \\frac{8 \\pi G ( \\rho + \\Lambda )}{3} - \\varepsilon ( c / a )^{2}."
+ },
+ {
+  "id": "eq-6-2-4",
+  "number": "6.2.4",
+  "original_html": "<em>H</em><sub>0</sub><sup>2</sup> =\n8<em>πG</em>(<em>ρ</em><sub>0</sub> + <em>Λ</em>)/3 –\n<em>ε</em>(<em>c</em>/<em>a</em><sub>0</sub>)<sup>2</sup>.",
+  "latex": "H_{0}^{2} = \\frac{8 \\pi G ( \\rho_{0} + \\Lambda )}{3} - \\varepsilon ( c / a_{0} )^{2}."
+ },
+ {
+  "id": "eq-6-2-5",
+  "number": "6.2.5",
+  "original_html": "<em>v</em><sup>2</sup> = 8<em>πG</em>(<em>ρ</em> +\n<em>Λ</em>)<em>a</em><sup>2</sup>/3 – <em>εc</em><sup>2</sup><b class=\"gap\"></b><em>v</em>\n≡ <em>Ha</em>,",
+  "latex": "v^{2} = \\frac{8 \\pi G ( \\rho + \\Lambda ) a^{2}}{3} - \\varepsilon c^{2} \\qquad v \\equiv H a,"
+ },
+ {
+  "id": "eq-6-2-6",
+  "number": "6.2.6",
+  "original_html": "<em>H</em><sup>2</sup> = 8<em>πG</em>(<em>ρ</em> +\n<em>Λ</em>)/3.",
+  "latex": "H^{2} = \\frac{8 \\pi G ( \\rho + \\Lambda )}{3}."
+ },
+ {
+  "id": "eq-6-3-1",
+  "number": "6.3.1",
+  "original_html": "<em>ρ</em> =\n<em>M<sub>R</sub></em>/(4<em>πR</em><sup>3</sup>/3),",
+  "latex": "\\rho = \\frac{M_{R}}{4 \\pi R^{3} / 3},"
+ },
+ {
+  "id": "eq-6-3-2",
+  "number": "6.3.2",
+  "original_html": "<em>H</em><sup>2</sup> =\n2<em>GM<sub>R</sub></em>/<em>R</em><sup>3</sup> +\n2<em>E</em>′<em><sub>R</sub></em>/<em>R</em><sup>2</sup>.",
+  "latex": "H^{2} = \\frac{2 G M_{R}}{R^{3}} + \\frac{2 {E'}_{R}}{R^{2}}."
+ },
+ {
+  "id": "eq-6-3-3",
+  "number": "6.3.3",
+  "original_html": "<em>ρ<sub>N</sub></em> =\n<em>ρ<sub>N</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em>)<sup>3</sup><b class=\"gap\"></b>3 sec &lt; <em>t</em> ≤ present,",
+  "latex": "\\rho_{N} = \\rho_{N0} ( a_{0} / a )^{3} \\qquad 3\\text{ sec }<t\\le \\text{ present},"
+ },
+ {
+  "id": "eq-6-3-4",
+  "number": "6.3.4",
+  "original_html": "<em>ρ<sub>DM</sub></em> =\n<em>ρ<sub>DM</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em>)<sup>3</sup><b class=\"gap\"></b><em>t<sub>min</sub></em>\n&lt; <em>t</em> &lt; present, <em>t<sub>min</sub></em> &lt;&lt; 3\nsec.",
+  "latex": "\\rho_{DM} = \\rho_{DM0} ( a_{0} / a )^{3} \\qquad t_{min}<t<\\text{ present},t_{min}\\ll 3\\text{ sec}."
+ },
+ {
+  "id": "eq-6-3-5",
+  "number": "6.3.5",
+  "original_html": "<em>ρ<sub>M</sub></em> =\n<em>ρ<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em>)<sup>3</sup><b class=\"gap\"></b><em>ρ<sub>M</sub></em>\n= <em>ρ<sub>DM</sub></em> + <em>ρ<sub>N</sub></em>, 3 sec &lt;\n<em>t</em> &lt; present.",
+  "latex": "\\rho_{M} = \\rho_{M0} ( a_{0} / a )^{3} \\qquad \\rho _{M}=\\rho _{DM}+\\rho _{N},3\\text{ sec }<t<\\text{ present}."
+ },
+ {
+  "id": "eq-6-3-6",
+  "number": "6.3.6",
+  "original_html": "<em>ρ<sub>R</sub></em> =\n<em>ρ<sub>R</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em>)<sup>4</sup><b class=\"gap\"></b><em>t</em>\n&gt; <em>t</em><sub>S</sub>,",
+  "latex": "\\rho_{R} = \\rho_{R0} ( a_{0} / a )^{4} \\qquad t>t_{\\mathrm{S}},"
+ },
+ {
+  "id": "eq-6-3-7",
+  "number": "6.3.7",
+  "original_html": "<em>ρ</em><sub>X</sub> =\n<em>ρ</em><sub>X0</sub>(<em>a</em><sub>X0</sub>/<em>a</em>)<sup>3(1 +\n<em>w</em>)</sup>,",
+  "latex": "\\rho_{\\mathrm{X}} = \\rho_{\\mathrm{X}0} ( a_{\\mathrm{X}0} / a )^{3(1+w)},"
+ },
+ {
+  "id": "eq-6-3-8",
+  "number": "6.3.8",
+  "original_html": "<em>M</em><sub>I</sub>/<em>M</em><sub>I0</sub> =\n(<em>a</em>/<em>a</em><sub>I0</sub>)<sup>-3(1 +\n<em>w)</em></sup>(<em>a</em>/<em>a</em><sub>I0</sub>)<sup>3</sup> =\n(<em>a</em>/<em>a</em><sub>I0</sub>)<sup>-3<em>w</em></sup>.",
+  "latex": "\\frac{M_{\\mathrm{I}}}{M_{\\mathrm{I}0}} = ( a / a_{\\mathrm{I}0} )^{-3(1+w)} ( a / a_{\\mathrm{I}0} )^{3} = ( a / a_{\\mathrm{I}0} )^{-3w}."
+ },
+ {
+  "id": "eq-6-3-9",
+  "number": "6.3.9",
+  "original_html": "-1 ≤ <em>w</em> &lt; -1/3.",
+  "latex": "- 1 \\le w < - \\frac{1}{3}."
+ },
+ {
+  "id": "eq-6-3-10",
+  "number": "6.3.10",
+  "original_html": "<em>ρ</em><sub>I</sub> =\n<em>ρ</em><sub>I0</sub>(<em>a</em>/<em>a</em><sub>I0</sub>)<sup>2</sup><b class=\"gap\"></b><em>M</em><sub>I</sub>\n= <em>M</em><sub>I0</sub><em>a</em>/<em>a<sub>S</sub></em><sub>0</sub><b class=\"gap\"></b><em>w</em> = -1/3,",
+  "latex": "\\rho_{\\mathrm{I}} = \\rho_{\\mathrm{I}0} ( a / a_{\\mathrm{I}0} )^{2} \\qquad M_{\\mathrm{I}} = \\frac{M_{\\mathrm{I}0} a}{a_{S0}} \\qquad w=-1/3,"
+ },
+ {
+  "id": "eq-6-3-11",
+  "number": "6.3.11",
+  "original_html": "<em>ρ</em><sub>I</sub> = <em>ρ</em><sub>I0</sub>\n<b class=\"gap\"></b><em>M</em><sub>I</sub> =\n<em>M</em><sub>I0</sub>(<em>a</em>/<em>a</em><sub>I0</sub>)<sup>3</sup>\n<b class=\"gap\"></b><em>w</em> = -1,",
+  "latex": "\\rho_{\\mathrm{I}} = \\rho_{\\mathrm{I}0} \\qquad M_{\\mathrm{I}} = M_{\\mathrm{I}0} ( a / a_{\\mathrm{I}0} )^{3} \\qquad w=-1,"
+ },
+ {
+  "id": "eq-6-4-1",
+  "number": "6.4.1",
+  "original_html": "<em>H</em><sup>2</sup> = 8<em>πGρ</em>/3.",
+  "latex": "H^{2} = \\frac{8 \\pi G \\rho}{3}."
+ },
+ {
+  "id": "eq-6-4-2",
+  "number": "6.4.2",
+  "original_html": "<em>H</em><sup>2</sup> =\n8<em>πGρ</em><sub>I0</sub>(<em>a</em><sub>I0</sub>/<em>a</em>)<sup>3(1 +\n<em>w</em>)</sup>/3<b class=\"gap\"></b>-1 ≤ <em>w</em> ≤ -1/3<b class=\"gap\"></b>early INFLATON.",
+  "latex": "H^{2} = \\frac{8 \\pi G \\rho_{\\mathrm{I}0} ( a_{\\mathrm{I}0} / a )^{3(1+w)}}{3} \\qquad -1\\le w\\le -1/3 \\qquad \\text{early INFLATON}."
+ },
+ {
+  "id": "eq-6-4-3",
+  "number": "6.4.3",
+  "original_html": "<em>H</em><sup>2</sup> =\n8<em>πGρ</em><sub>R0</sub>(<em>a</em><sub>R0</sub>/<em>a</em>)<sup>4</sup>/3<b class=\"gap\"></b><em>w</em>\n= 1/3<b class=\"gap\"></b>RELATIVISTIC.",
+  "latex": "H^{2} = \\frac{8 \\pi G \\rho_{\\mathrm{R}0} ( a_{\\mathrm{R}0} / a )^{4}}{3} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC}."
+ },
+ {
+  "id": "eq-6-4-4",
+  "number": "6.4.4",
+  "original_html": "<em>H</em><sup>2</sup> =\n8<em>πGρ</em><sub>N0</sub>(<em>a</em><sub>N0</sub>/<em>a</em>)<sup>3</sup>/3<b class=\"gap\"></b><em>w</em>\n= 0<b class=\"gap\"></b>early NEWTONIAN.",
+  "latex": "H^{2} = \\frac{8 \\pi G \\rho_{\\mathrm{N}0} ( a_{\\mathrm{N}0} / a )^{3}}{3} \\qquad w=0 \\qquad \\text{early NEWTONIAN}."
+ },
+ {
+  "id": "eq-6-4-5",
+  "number": "6.4.5",
+  "original_html": "<em>H</em><sup>2</sup> = 8<em>πGΛ</em>/3<b class=\"gap\"></b><em>w</em> = -1<b class=\"gap\"></b>late\nDARK.",
+  "latex": "H^{2} = \\frac{8 \\pi G \\Lambda}{3} \\qquad w=-1 \\qquad \\text{late DARK}."
+ },
+ {
+  "id": "eq-6-4-6",
+  "number": "6.4.6",
+  "original_html": "<em>a</em>/<em>a</em><sub>D0</sub> =\nexp[2(2<em>πGΛ</em>/3)<sup>1/2</sup>(<em>t –\nt</em><sub>D0</sub>)]<b class=\"gap\"></b><em>w</em> = -1<b class=\"gap\"></b>late DARK.",
+  "latex": "\\frac{a}{a_{\\mathrm{D}0}} = \\exp [ 2 ( 2 \\pi G \\Lambda / 3 )^{1/2} ( t - t_{\\mathrm{D}0} ) ] \\qquad w=-1 \\qquad \\text{late DARK}."
+ },
+ {
+  "id": "eq-6-4-7",
+  "number": "6.4.7",
+  "original_html": "<em>a</em>/<em>a</em><sub>X0</sub> =\n(<em>t</em>/<em>t</em><sub>X0</sub>)<sup>2/3(1 + <em>w</em>)</sup><b class=\"gap\"></b>-1\n&lt; <em>w</em> ≤ 1",
+  "latex": "\\frac{a}{a_{\\mathrm{X}0}} = ( t / t_{\\mathrm{X}0} )^{2/3(1+w)} \\qquad -1<w\\le 1"
+ },
+ {
+  "id": "eq-6-4-8",
+  "number": "6.4.8",
+  "original_html": "<em>a</em>/<em>a</em><sub>I0</sub> =\n(<em>t</em>/<em>t</em><sub>I0</sub>)<sup>2/3(1 + <em>w</em>)</sup><b class=\"gap\"></b>-1\n&lt; <em>w</em> ≤ -1/3<b class=\"gap\"></b>early INFLATON,",
+  "latex": "\\frac{a}{a_{\\mathrm{I}0}} = ( t / t_{\\mathrm{I}0} )^{2/3(1+w)} \\qquad -1<w\\le -1/3 \\qquad \\text{early INFLATON},"
+ },
+ {
+  "id": "eq-6-4-9",
+  "number": "6.4.9",
+  "original_html": "<em>a</em>/<em>a</em><sub>R0</sub> =\n(<em>t</em>/<em>t</em><sub>R0</sub>)<sup>1/2</sup><b class=\"gap\"></b><em>w</em> =\n1/3<b class=\"gap\"></b>RELATIVISTIC,",
+  "latex": "\\frac{a}{a_{\\mathrm{R}0}} = ( t / t_{\\mathrm{R}0} )^{1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},"
+ },
+ {
+  "id": "eq-6-4-10",
+  "number": "6.4.10",
+  "original_html": "<em>a</em>/<em>a</em><sub>N0</sub> =\n(<em>t</em>/<em>t</em><sub>N0</sub>)<sup>2/3</sup><b class=\"gap\"></b><em>w</em> = 0<b class=\"gap\"></b>early\nNEWTONIAN.",
+  "latex": "\\frac{a}{a_{\\mathrm{N}0}} = ( t / t_{\\mathrm{N}0} )^{2/3} \\qquad w=0 \\qquad \\text{early NEWTONIAN}."
+ },
+ {
+  "id": "eq-6-4-11",
+  "number": "6.4.11",
+  "original_html": "<em>M</em><sub>X</sub>/<em>M</em><sub>X0</sub> =\n(<em>t</em>/<em>t</em><sub>X0</sub>)<sup>-2<em>w</em>/(1 +\n<em>w</em>)</sup><b class=\"gap\"></b>-1 &lt; <em>w</em> ≤ 1.",
+  "latex": "\\frac{M_{\\mathrm{X}}}{M_{\\mathrm{X}0}} = ( t / t_{\\mathrm{X}0} )^{-2w/(1+w)} \\qquad -1<w\\le 1."
+ },
+ {
+  "id": "eq-6-4-12",
+  "number": "6.4.12",
+  "original_html": "<em>M</em><sub>I</sub>/<em>M</em><sub>I0</sub> =\n(<em>t</em>/<em>t</em><sub>I0</sub>)<sup>-2<em>w</em>/(1 +\n<em>w</em>)</sup><b class=\"gap\"></b>-1 &lt; <em>w</em> ≤ -1/3<b class=\"gap\"></b>early\nINFLATON,",
+  "latex": "\\frac{M_{\\mathrm{I}}}{M_{\\mathrm{I}0}} = ( t / t_{\\mathrm{I}0} )^{-2w/(1+w)} \\qquad -1<w\\le -1/3 \\qquad \\text{early INFLATON},"
+ },
+ {
+  "id": "eq-6-4-13",
+  "number": "6.4.13",
+  "original_html": "<em>M</em><sub>R</sub>/<em>M</em><sub>R0</sub> =\n(<em>t</em>/<em>t</em><sub>R0</sub>)<sup>-1/2</sup><b class=\"gap\"></b><em>w</em> =\n1/3<b class=\"gap\"></b>RELATIVISTIC,",
+  "latex": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = ( t / t_{\\mathrm{R}0} )^{-1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},"
+ },
+ {
+  "id": "eq-6-4-14",
+  "number": "6.4.14",
+  "original_html": "<em>M</em><sub>N</sub>/<em>M</em><sub>N0</sub> = 1<b class=\"gap\"></b><em>w</em> =\n0<b class=\"gap\"></b>early NEWTONIAN,",
+  "latex": "\\frac{M_{\\mathrm{N}}}{M_{\\mathrm{N}0}} = 1 \\qquad w=0 \\qquad \\text{early NEWTONIAN},"
+ },
+ {
+  "id": "eq-6-4-15",
+  "number": "6.4.15",
+  "original_html": "<em>M</em><sub>D</sub>/<em>M</em><sub>D0</sub> =\nexp[6(2<em>πGΛ</em>/3)<sup>1/2</sup>(<em>t</em> –\n<em>t</em><sub>D0</sub>)]<b class=\"gap\"></b><em>w</em> = -1<b class=\"gap\"></b>late DARK",
+  "latex": "\\frac{M_{\\mathrm{D}}}{M_{\\mathrm{D}0}} = \\exp [ 6 ( 2 \\pi G \\Lambda / 3 )^{1/2} ( t - t_{\\mathrm{D}0} ) ] \\qquad w=-1 \\qquad \\text{late DARK}"
+ },
+ {
+  "id": "eq-6-4-16",
+  "number": "6.4.16",
+  "original_html": "<em>H</em><sup>2</sup> = 8<em>πG</em>[<em>Λ</em> +\n<em>ρ<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub><em>/a</em>)<sup>3</sup>\n+\n<em>ρ<sub>R</sub></em><sub>0</sub>(<em>a</em><sub>0</sub><em>/a</em>)<sup>4</sup>]/3.",
+  "latex": "H^{2} = \\frac{8 \\pi G [ \\Lambda + \\rho_{M0} ( a_{0} / a )^{3} + \\rho_{R0} ( a_{0} / a )^{4} ]}{3}."
+ },
+ {
+  "id": "eq-6-4-17",
+  "number": "6.4.17",
+  "original_html": "<em>H</em><sup>2</sup> =\n8<em>πG</em>[<em>ρ<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub><em>/a</em>)<sup>3</sup>\n+\n<em>ρ<sub>R</sub></em><sub>0</sub>(<em>a</em><sub>0</sub><em>/a</em>)<sup>4</sup>]/3<b class=\"gap\"></b>RELATIVISTIC/NEWTONIAN.",
+  "latex": "H^{2} = \\frac{8 \\pi G [ \\rho_{M0} ( a_{0} / a )^{3} + \\rho_{R0} ( a_{0} / a )^{4} ]}{3} \\qquad \\text{RELATIVISTIC}/\\text{NEWTONIAN}."
+ },
+ {
+  "id": "eq-6-4-18",
+  "number": "6.4.18",
+  "original_html": "<em>H</em><sup>2</sup> = 8<em>πG</em>[<em>Λ</em> +\n<em>ρ<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub><em>/a</em>)<sup>3</sup>]/3<b class=\"gap\"></b>NEWTONIAN/DARK.",
+  "latex": "H^{2} = \\frac{8 \\pi G [ \\Lambda + \\rho_{M0} ( a_{0} / a )^{3} ]}{3} \\qquad \\text{NEWTONIAN}/\\text{DARK}."
+ },
+ {
+  "id": "eq-6-4-19",
+  "number": "6.4.19",
+  "original_html": "<em>a</em>/<em>a</em><sub>0</sub> =\n(1/<em>Ω<sub>Λ</sub></em><sub>0</sub> –\n1)<sup>1/3</sup>[sinh(3<em>Ω<sub>Λ</sub></em><sub>0</sub><sup>1/2</sup><em>H</em><sub>0</sub><em>t</em>/2)]<sup>2/3</sup><b class=\"gap\"></b>NEWTONIAN/DARK.",
+  "latex": "\\frac{a}{a_{0}} = ( 1 / \\Omega_{\\Lambda 0} - 1 )^{1/3} [ \\sinh ( 3 \\Omega_{\\Lambda 0}^{1/2} H_{0} t / 2 ) ]^{2/3} \\qquad \\text{NEWTONIAN}/\\text{DARK}."
+ },
+ {
+  "id": "eq-6-4-20",
+  "number": "6.4.20",
+  "original_html": "<em>t</em><sub>0</sub> =\n(2/3√<em>Ω<sub>Λ</sub></em><sub>0</sub><em>H</em><sub>0</sub>)tanh<sup>-1</sup>(√<em>Ω<sub>Λ</sub></em><sub>0</sub>)<b class=\"gap\"></b>NEWTONIAN/DARK,",
+  "latex": "t_{0} = ( 2 / 3 \\sqrt{\\Omega _{\\Lambda 0}} H_{0} ) \\tanh^{-1} ( \\sqrt{\\Omega _{\\Lambda 0}} ) \\qquad \\text{NEWTONIAN}/\\text{DARK},"
+ },
+ {
+  "id": "eq-6-5-1",
+  "number": "6.5.1",
+  "original_html": "<em>H</em><sub>0</sub><sup>2</sup> = 8<em>πG</em>(<em>Λ</em> +\n<em>ρ<sub>M</sub></em><sub>0</sub> +\n<em>ρ<sub>R</sub></em><sub>0</sub>)/3.",
+  "latex": "H_{0}^{2} = \\frac{8 \\pi G ( \\Lambda + \\rho_{M0} + \\rho_{R0} )}{3}."
+ },
+ {
+  "id": "eq-6-5-2",
+  "number": "6.5.2",
+  "original_html": "1 = <em>Ω<sub>Λ</sub></em> + <em>Ω<sub>M</sub></em> +\n<em>Ω<sub>R</sub></em><b class=\"gap\"></b><em>Ω<sub>X</sub></em> ≡\n8<em>πGρ<sub>X</sub></em><sub>0</sub>/3<em>H</em><sub>0</sub><sup>2</sup>.",
+  "latex": "1 = \\Omega_{\\Lambda } + \\Omega_{M} + \\Omega_{R} \\qquad \\Omega_{X} \\equiv \\frac{8 \\pi G \\rho_{X0}}{3 H_{0}^{2}}."
+ },
+ {
+  "id": "eq-6-5-3",
+  "number": "6.5.3",
+  "original_html": "<em>Ω<sub>Λ</sub></em> = 0.685 ± 0.007,",
+  "latex": "\\Omega_{\\Lambda } = 0.685 \\pm 0.007,"
+ },
+ {
+  "id": "eq-6-5-4",
+  "number": "6.5.4",
+  "original_html": "<em>Ω<sub>M</sub></em> = 0.315 ± 0.007,",
+  "latex": "\\Omega_{M} = 0.315 \\pm 0.007,"
+ },
+ {
+  "id": "eq-6-5-5",
+  "number": "6.5.5",
+  "original_html": "<em>Ω<sub>R</sub></em> = 9.15 × 10<sup>-5</sup>,",
+  "latex": "\\Omega_{R} = 9.15 \\times 10^{-5},"
+ },
+ {
+  "id": "eq-6-5-6",
+  "number": "6.5.6",
+  "original_html": "<em>Ω<sub>D</sub></em> = 0.264 ± .006",
+  "latex": "\\Omega_{D} = 0.264 \\pm . 006"
+ },
+ {
+  "id": "eq-6-5-7",
+  "number": "6.5.7",
+  "original_html": "<em>Ω<sub>N</sub></em> = 0.050 ± .001,",
+  "latex": "\\Omega_{N} = 0.050 \\pm . 001,"
+ },
+ {
+  "id": "eq-6-5-8",
+  "number": "6.5.8",
+  "original_html": "<em>H</em><sub>0</sub> = [(14.5 ± 0.1)\nGyr]<sup>-1</sup>.",
+  "latex": "H_{0} = [ ( 14.5 \\pm 0.1 ) \\text{ Gyr} ]^{-1}."
+ },
+ {
+  "id": "eq-6-5-9",
+  "number": "6.5.9",
+  "original_html": "<em>H</em><sup>2</sup>/<em>H</em><sub>0</sub><sup>2</sup> =\n<em>Ω<sub>Λ</sub></em> +\n<em>Ω<sub>M</sub></em>(<em>a</em><sub>0</sub>/<em>a</em>)<sup>3</sup> +\n<em>Ω<sub>R</sub></em>(<em>a</em><sub>0</sub>/<em>a</em>)<sup>4</sup>.",
+  "latex": "\\frac{H^{2}}{H_{0}^{2}} = \\Omega_{\\Lambda } + \\Omega_{M} ( a_{0} / a )^{3} + \\Omega_{R} ( a_{0} / a )^{4}."
+ },
+ {
+  "id": "eq-6-5-10",
+  "number": "6.5.10",
+  "original_html": "<em>H</em><sup>2</sup> =\n8<em>πGρ<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub><em>/a</em>)<sup>3</sup>/3\n– <em>ε</em>(<em>c</em>/<em>a</em>)<sup>2</sup>.",
+  "latex": "H^{2} = \\frac{8 \\pi G \\rho_{M0} ( a_{0} / a )^{3}}{3} - \\varepsilon ( c / a )^{2}."
+ },
+ {
+  "id": "eq-6-5-11",
+  "number": "6.5.11",
+  "original_html": "<em>H</em><sup>2</sup> =\n8<em>πGρ<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub><em>/a</em>)<sup>3</sup>/3,",
+  "latex": "H^{2} = \\frac{8 \\pi G \\rho_{M0} ( a_{0} / a )^{3}}{3},"
+ },
+ {
+  "id": "eq-6-5-12",
+  "number": "6.5.12",
+  "original_html": "<em>ρ<sub>cr</sub></em><sub>0</sub> ≡\n3<em>H</em><sub>0</sub><sup>2</sup>/8<em>πG</em>.",
+  "latex": "\\rho_{cr0} \\equiv \\frac{3 H_{0}^{2}}{8 \\pi G}."
+ },
+ {
+  "id": "eq-6-5-13",
+  "number": "6.5.13",
+  "original_html": "<em>Ω</em><sub>X</sub> =\n<em>ρ</em><sub>X0</sub>/<em>ρ<sub>cr</sub></em><sub>0</sub>.",
+  "latex": "\\Omega_{\\mathrm{X}} = \\frac{\\rho_{\\mathrm{X}0}}{\\rho_{cr0}}."
+ },
+ {
+  "id": "eq-7-2-1",
+  "number": "7.2.1",
+  "original_html": "<em>θ</em> =\n180°<em>D</em>/<em>πχ</em><sub>em</sub>.",
+  "latex": "\\theta = \\frac{180^{\\circ} D}{\\pi \\chi_{\\text{em}}}."
+ },
+ {
+  "id": "eq-7-2-2",
+  "number": "7.2.2",
+  "original_html": "1 rad = 360°/2<em>π</em> ≈ 57.3°,",
+  "latex": "1 \\text{ rad } = \\frac{360^{\\circ}}{2 \\pi} \\approx 57.3^{\\circ},"
+ },
+ {
+  "id": "eq-7-2-3",
+  "number": "7.2.3",
+  "original_html": "<em>θ</em> = <em>D</em>/<em>χ</em><sub>em</sub>\nrad.",
+  "latex": "\\theta = \\frac{D}{\\chi_{\\text{em}}} \\text{ rad}."
+ },
+ {
+  "id": "eq-7-2-4",
+  "number": "7.2.4",
+  "original_html": "<em>θ</em> =\n<em>D</em>/<em>χ</em><sub>em</sub>,",
+  "latex": "\\theta = \\frac{D}{\\chi_{\\text{em}}},"
+ },
+ {
+  "id": "eq-7-2-5",
+  "number": "7.2.5",
+  "original_html": "<em>c</em>(<em>τ</em><sub>0</sub> − <em>τ</em><sub>em</sub>) =\n<em>χ</em><sub>em</sub> = <em>vτ</em><sub>em</sub>.",
+  "latex": "c ( \\tau_{0} - \\tau_{\\text{em}} ) = \\chi_{\\text{em}} = v \\tau_{\\text{em}}."
+ },
+ {
+  "id": "eq-7-2-6",
+  "number": "7.2.6",
+  "original_html": "<em>τ</em><sub>em</sub> = <em>τ</em><sub>0</sub>/(1 +\n<em>v</em>/<em>c</em>),",
+  "latex": "\\tau_{\\text{em}} = \\frac{\\tau_{0}}{1 + v / c},"
+ },
+ {
+  "id": "eq-7-2-7",
+  "number": "7.2.7",
+  "original_html": "<em>χ</em><sub>em</sub> = <em>vτ</em><sub>0</sub>/(1 +\n<em>v</em>/<em>c</em>).",
+  "latex": "\\chi_{\\text{em}} = \\frac{v \\tau_{0}}{1 + v / c}."
+ },
+ {
+  "id": "eq-7-2-8",
+  "number": "7.2.8",
+  "original_html": "<em>θ</em> = <em>D</em>(1/<em>v</em> +\n1/<em>c</em>)/<em>τ</em><sub>0</sub>.",
+  "latex": "\\theta = \\frac{D ( 1 / v + 1 / c )}{\\tau_{0}}."
+ },
+ {
+  "id": "eq-7-2-9",
+  "number": "7.2.9",
+  "original_html": "<em>v</em>/<em>c</em> = [(1 + <em>z</em>)<sup>2</sup> − 1]/[(1 +\n<em>z</em>)<sup>2</sup> + 1].",
+  "latex": "\\frac{v}{c} = \\frac{( 1 + z )^{2} - 1}{( 1 + z )^{2} + 1}."
+ },
+ {
+  "id": "eq-7-2-10",
+  "number": "7.2.10",
+  "original_html": "<em>θ</em> = 2<em>D</em>/<em>cτ</em><sub>0</sub>[1 − (1 +\n<em>z</em>)<sup>-2</sup>].",
+  "latex": "\\theta = \\frac{2 D}{c \\tau_{0} [ 1 - ( 1 + z )^{-2} ]}."
+ },
+ {
+  "id": "eq-7-2-11",
+  "number": "7.2.11",
+  "original_html": "<em>θ</em> = (<em>DH</em><sub>0</sub>/<em>2c</em>)(1 +\n<em>z</em>)<sup>3/2</sup>/[(1 + <em>z</em>)<sup>1/2</sup> − 1]<b class=\"gap\"></b>flat\nNEWTON",
+  "latex": "\\theta = \\frac{( D H_{0} / 2 c ) ( 1 + z )^{3/2}}{( 1 + z )^{1/2} - 1} \\qquad \\text{flat NEWTON}"
+ },
+ {
+  "id": "eq-7-2-11-c1",
+  "number": null,
+  "original_html": "→ <em>DH</em><sub>0</sub>/<em>cz</em><b class=\"gap\"></b><em>z</em> &lt;&lt; 1",
+  "latex": "\\to \\frac{D H_{0}}{c z} \\qquad z\\ll 1"
+ },
+ {
+  "id": "eq-7-2-11-c2",
+  "number": null,
+  "original_html": "→ <em>DH</em><sub>0</sub><em>z</em>/2<em>c</em><b class=\"gap\"></b><em>z</em>\n&gt;&gt; 1",
+  "latex": "\\to \\frac{D H_{0} z}{2 c} \\qquad z\\gg 1"
+ },
+ {
+  "id": "eq-7-2-12",
+  "number": "7.2.12",
+  "original_html": "<em>θ</em> = (<em>DH</em><sub>0</sub>/<em>cz</em>)(1 + <em>z</em>)\n<b class=\"gap\"></b>flat DARK",
+  "latex": "\\theta = ( D H_{0} / c z ) ( 1 + z ) \\qquad \\text{flat DARK}"
+ },
+ {
+  "id": "eq-7-2-12-c1",
+  "number": null,
+  "original_html": "→ <em>DH</em><sub>0</sub>/<em>cz</em><b class=\"gap\"></b><em>z</em> &lt;&lt; 1",
+  "latex": "\\to \\frac{D H_{0}}{c z} \\qquad z\\ll 1"
+ },
+ {
+  "id": "eq-7-2-12-c2",
+  "number": null,
+  "original_html": "→ <em>DH</em><sub>0</sub>/<em>c</em><b class=\"gap\"></b><em>z</em> &gt;&gt; 1,",
+  "latex": "\\to \\frac{D H_{0}}{c} \\qquad z\\gg 1,"
+ },
+ {
+  "id": "eq-7-2-13",
+  "number": "7.2.13",
+  "original_html": "<em>θ</em> = (<em>DH</em><sub>0</sub>/<em>cz</em>)(1 +\n<em>z</em>)<sup>2</sup>/(1 + <em>z</em>/2)<b class=\"gap\"></b>KINEMATIC",
+  "latex": "\\theta = \\frac{( D H_{0} / c z ) ( 1 + z )^{2}}{1 + z / 2} \\qquad \\text{KINEMATIC}"
+ },
+ {
+  "id": "eq-7-2-13-c1",
+  "number": null,
+  "original_html": "→ <em>DH</em><sub>0</sub>/<em>cz</em><b class=\"gap\"></b><em>z</em> &lt;&lt; 1",
+  "latex": "\\to \\frac{D H_{0}}{c z} \\qquad z\\ll 1"
+ },
+ {
+  "id": "eq-7-2-13-c2",
+  "number": null,
+  "original_html": "→ 2<em>DH</em><sub>0</sub>/<em>c</em><b class=\"gap\"></b><em>z</em> &gt;&gt; 1.",
+  "latex": "\\to \\frac{2 D H_{0}}{c} \\qquad z\\gg 1."
+ },
+ {
+  "id": "eq-7-3-1",
+  "number": "7.3.1",
+  "original_html": "<em>Φ</em> = <em>L</em>/4<em>πχ</em><sup>2</sup>",
+  "latex": "\\Phi = \\frac{L}{4 \\pi \\chi^{2}}"
+ },
+ {
+  "id": "eq-7-3-2",
+  "number": "7.3.2",
+  "original_html": "<em>Φ</em> = <em>L</em>/4<em>πχ</em>′<sub>0</sub><sup>2</sup>(1 +\n<em>z</em>)<sup>2</sup>,",
+  "latex": "\\Phi = \\frac{L}{4 \\pi {\\chi'}_{0}^{2} ( 1 + z )^{2}},"
+ },
+ {
+  "id": "eq-7-3-3",
+  "number": "7.3.3",
+  "original_html": "<em>Φ</em> ≈\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup><em>z</em><sup>2</sup><b class=\"gap\"></b><em>z</em>\n&lt;&lt; 1",
+  "latex": "\\Phi \\approx \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{2}} \\qquad z\\ll 1"
+ },
+ {
+  "id": "eq-7-3-4",
+  "number": "7.3.4",
+  "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πγ</em><sup>2</sup><em>v</em><sup>2</sup>(1\n+ <em>z</em>)<sup>2</sup>.",
+  "latex": "\\Phi = \\frac{L H_{0}^{2}}{4 \\pi \\gamma^{2} v^{2} ( 1 + z )^{2}}."
+ },
+ {
+  "id": "eq-7-3-5",
+  "number": "7.3.5",
+  "original_html": "<em>γ</em><sup>2</sup> = [(1 + <em>z</em>)<sup>2</sup> +\n1]<sup>2</sup>/4(1 + <em>z</em>)<sup>2</sup>.",
+  "latex": "\\gamma^{2} = \\frac{[ ( 1 + z )^{2} + 1 ]^{2}}{4 ( 1 + z )^{2}}."
+ },
+ {
+  "id": "eq-7-3-6",
+  "number": "7.3.6",
+  "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup><em>z</em><sup>2</sup>(1\n+ <em>z</em>/2)<sup>2</sup>.",
+  "latex": "\\Phi = \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{2} ( 1 + z / 2 )^{2}}."
+ },
+ {
+  "id": "eq-7-3-7",
+  "number": "7.3.7",
+  "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/16<em>πc</em><sup>2</sup>(1 +\n<em>z</em>)[2 + <em>z</em> − 2(1 + <em>z</em>)<sup>1/2</sup>]<b class=\"gap\"></b>flat\nNEWTON",
+  "latex": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 ( 1 + z )^{1/2} ]} \\qquad \\text{flat NEWTON}"
+ },
+ {
+  "id": "eq-7-3-7-c1",
+  "number": null,
+  "original_html": "→\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup><em>z</em><sup>2</sup><b class=\"gap\"></b><em>z</em>\n&lt;&lt; 1",
+  "latex": "\\to \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{2}} \\qquad z\\ll 1"
+ },
+ {
+  "id": "eq-7-3-7-c2",
+  "number": null,
+  "original_html": "→ <em>LH</em><sub>0</sub><sup>2</sup>/16<em>πc</em><sup>2</sup><em>z</em><sup>2</sup><b class=\"gap\"></b><em>z</em>\n&gt;&gt; 1,",
+  "latex": "\\to \\frac{L H_{0}^{2}}{16 \\pi c^{2} z^{2}} \\qquad z\\gg 1,"
+ },
+ {
+  "id": "eq-7-3-8",
+  "number": "7.3.8",
+  "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup><em>z</em><sup>2</sup>(1\n+ <em>z</em>)<sup>2</sup><b class=\"gap\"></b>flat DARK",
+  "latex": "\\Phi = \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{2} ( 1 + z )^{2}} \\qquad \\text{flat DARK}"
+ },
+ {
+  "id": "eq-7-3-8-c1",
+  "number": null,
+  "original_html": "→\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup><em>z</em><sup>2</sup>\n<b class=\"gap\"></b><em>z</em> &lt;&lt; 1",
+  "latex": "\\to \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{2}} \\qquad z\\ll 1"
+ },
+ {
+  "id": "eq-7-3-8-c2",
+  "number": null,
+  "original_html": "→\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup><em>z</em><sup>4</sup><b class=\"gap\"></b><em>z</em>\n&gt;&gt; 1,",
+  "latex": "\\to \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{4}} \\qquad z\\gg 1,"
+ },
+ {
+  "id": "eq-7-3-9",
+  "number": "7.3.9",
+  "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup><em>z</em><sup>2</sup>(1\n+ <em>z</em>/2)<sup>2</sup> <b class=\"gap\"></b>KINEMATIC",
+  "latex": "\\Phi = \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{2} ( 1 + z / 2 )^{2}} \\qquad \\text{KINEMATIC}"
+ },
+ {
+  "id": "eq-7-3-9-c1",
+  "number": null,
+  "original_html": "→\n<em>LH</em><sub>0</sub><sup>2</sup>/4<em>πc</em><sup>2</sup>z<sup>2</sup><b class=\"gap\"></b><em>z</em>\n&lt;&lt; 1",
+  "latex": "\\to \\frac{L H_{0}^{2}}{4 \\pi c^{2} z^{2}} \\qquad z\\ll 1"
+ },
+ {
+  "id": "eq-7-3-9-c2",
+  "number": null,
+  "original_html": "→\n<em>LH</em><sub>0</sub><sup>2</sup>/<em>πc</em><sup>2</sup><em>z</em><sup>4</sup><b class=\"gap\"></b><em>z</em>\n&gt;&gt; 1.",
+  "latex": "\\to \\frac{L H_{0}^{2}}{\\pi c^{2} z^{4}} \\qquad z\\gg 1."
+ },
+ {
+  "id": "eq-8-4-1",
+  "number": "8.4.1",
+  "original_html": "<em>a</em>/<em>a</em><sub>R</sub> ≈\n(<em>t</em>/<em>t</em><sub>R</sub>)<sup>1/2<b class=\"gap\"></b></sup><em>H</em> ≈\n1/2<em>t</em><b class=\"gap\"></b><em>t</em><sub>R</sub> = 3.8 × 10<sup>5</sup>\nyr<b class=\"gap\"></b><em>a</em><sub>I</sub> ≤ <em>a</em> ≤\n<em>a</em><sub>R</sub>.",
+  "latex": "\\frac{a}{a_{\\mathrm{R}}} \\approx ( t / t_{\\mathrm{R}} )^{1/2} \\qquad H \\approx \\frac{1}{2 t} \\qquad t_{\\mathrm{R}}=3.8\\times 10^{5}\\text{ yr} \\qquad a_{\\mathrm{I}}\\le a\\le a_{\\mathrm{R}}."
+ },
+ {
+  "id": "eq-8-4-2",
+  "number": "8.4.2",
+  "original_html": "<em>a</em><sub>R</sub>/<em>a</em><sub>I</sub> ≈\n(<em>t</em><sub>R</sub>/<em>t</em><sub>I</sub>)<sup>1/2</sup>.",
+  "latex": "\\frac{a_{\\mathrm{R}}}{a_{\\mathrm{I}}} \\approx ( t_{\\mathrm{R}} / t_{\\mathrm{I}} )^{1/2}."
+ },
+ {
+  "id": "eq-8-4-3",
+  "number": "8.4.3",
+  "original_html": "<em>H</em><sub>R</sub>/<em>H</em><sub>I</sub> ≈\n<em>t</em><sub>I</sub>/<em>t</em><sub>R</sub>,",
+  "latex": "\\frac{H_{\\mathrm{R}}}{H_{\\mathrm{I}}} \\approx \\frac{t_{\\mathrm{I}}}{t_{\\mathrm{R}}},"
+ },
+ {
+  "id": "eq-8-4-4",
+  "number": "8.4.4",
+  "original_html": "<em>v</em><sub>R</sub>/<em>v</em><sub>I</sub> ≈\n<em>M</em><sub>R</sub>/<em>M</em><sub>I</sub> ≈\n<em>a</em><sub>I</sub>/<em>a</em><sub>R</sub> ≈\n(<em>t</em><sub>I</sub>/<em>t</em><sub>R</sub>)<sup>1/2</sup>",
+  "latex": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx \\frac{a_{\\mathrm{I}}}{a_{\\mathrm{R}}} \\approx ( t_{\\mathrm{I}} / t_{\\mathrm{R}} )^{1/2}"
+ },
+ {
+  "id": "eq-8-4-5",
+  "number": "8.4.5",
+  "original_html": "<em>ρ</em><sub>R</sub>/<em>ρ</em><sub>I</sub> ≈\n(<em>t</em><sub>I</sub>/<em>t</em><sub>R</sub>)<sup>2</sup>,",
+  "latex": "\\frac{\\rho_{\\mathrm{R}}}{\\rho_{\\mathrm{I}}} \\approx ( t_{\\mathrm{I}} / t_{\\mathrm{R}} )^{2},"
+ },
+ {
+  "id": "eq-8-4-6",
+  "number": "8.4.6",
+  "original_html": "<em>a</em><sub>R</sub>/<em>a</em><sub>I</sub> ≈ 3 ×\n10<sup>22</sup>/<em>α</em><sub>I</sub><sup>1/2</sup>,",
+  "latex": "\\frac{a_{\\mathrm{R}}}{a_{\\mathrm{I}}} \\approx 3 \\times \\frac{10^{22}}{\\alpha_{\\mathrm{I}}^{1/2}},"
+ },
+ {
+  "id": "eq-8-4-7",
+  "number": "8.4.7",
+  "original_html": "<em>H</em><sub>R</sub>/<em>H</em><sub>I</sub> ≈ 1 ×\n10<sup>-45</sup><em>α</em><sub>I</sub>,",
+  "latex": "\\frac{H_{\\mathrm{R}}}{H_{\\mathrm{I}}} \\approx 1 \\times 10^{-45} \\alpha_{\\mathrm{I}},"
+ },
+ {
+  "id": "eq-8-4-8",
+  "number": "8.4.8",
+  "original_html": "<em>v</em><sub>R</sub>/<em>v</em><sub>I</sub> ≈\n<em>M</em><sub>R</sub>/<em>M</em><sub>I</sub> ≈ 3 ×\n10<sup>-23</sup><em>α</em><sub>I</sub><sup>1/2</sup>,",
+  "latex": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx 3 \\times 10^{-23} \\alpha_{\\mathrm{I}}^{1/2},"
+ },
+ {
+  "id": "eq-8-4-9",
+  "number": "8.4.9",
+  "original_html": "<em>ρ</em><sub>R</sub>/<em>ρ</em><sub>I</sub> ≈ 1 ×\n10<sup>-90</sup><em>α</em><sub>I</sub><sup>2</sup>",
+  "latex": "\\frac{\\rho_{\\mathrm{R}}}{\\rho_{\\mathrm{I}}} \\approx 1 \\times 10^{-90} \\alpha_{\\mathrm{I}}^{2}"
+ },
+ {
+  "id": "eq-8-4-10",
+  "number": "8.4.10",
+  "original_html": "<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub> ≈ 1 ×\n10<sup>3</sup>,",
+  "latex": "\\frac{a_{0}}{a_{\\mathrm{R}}} \\approx 1 \\times 10^{3},"
+ },
+ {
+  "id": "eq-8-4-11",
+  "number": "8.4.11",
+  "original_html": "<em>H</em><sub>0</sub>/<em>H</em><sub>R</sub> ≈\n[<em>Ω<sub>R</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>4</sup>\n+\n<em>Ω<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>3</sup>]<sup>-1/2</sup>\n≈ 5 × 10<sup>-5</sup>,",
+  "latex": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx [ \\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3} ]^{-1/2} \\approx 5 \\times 10^{-5},"
+ },
+ {
+  "id": "eq-8-4-12",
+  "number": "8.4.12",
+  "original_html": "<em>v</em><sub>0</sub>/<em>v</em><sub>R</sub> ≈ 5 ×\n10<sup>-2</sup>,",
+  "latex": "\\frac{v_{0}}{v_{\\mathrm{R}}} \\approx 5 \\times 10^{-2},"
+ },
+ {
+  "id": "eq-8-4-13",
+  "number": "8.4.13",
+  "original_html": "<em>M</em><sub>0</sub>/<em>M</em><sub>R</sub> =\n<em>ρ</em><sub>0</sub><em>a</em><sub>0</sub><sup>3</sup>/<em>ρ</em><sub>R</sub><em>a</em><sub>R</sub><sup>3</sup>\n≈ 2,",
+  "latex": "\\frac{M_{0}}{M_{\\mathrm{R}}} = \\frac{\\rho_{0} a_{0}^{3}}{\\rho_{\\mathrm{R}} a_{\\mathrm{R}}^{3}} \\approx 2,"
+ },
+ {
+  "id": "eq-8-4-14",
+  "number": "8.4.14",
+  "original_html": "<em>ρ</em><sub>0</sub>/<em>ρ</em><sub>R</sub> =\n<em>H</em><sub>0</sub><sup>2</sup>/<em>H</em><sub>R</sub><sup>2</sup> ≈\n2 × 10<sup>-9</sup>.",
+  "latex": "\\frac{\\rho_{0}}{\\rho_{\\mathrm{R}}} = \\frac{H_{0}^{2}}{H_{\\mathrm{R}}^{2}} \\approx 2 \\times 10^{-9}."
+ },
+ {
+  "id": "eq-8-4-15",
+  "number": "8.4.15",
+  "original_html": "<em>v</em><sub>0</sub> =\n30<em>β</em><sub>0</sub><em>c<b class=\"gap\"></b>β</em><sub>0</sub> &gt;&gt;\n1.",
+  "latex": "v_{0} = 30 \\beta_{0} c \\qquad \\beta _{0}\\gg 1."
+ },
+ {
+  "id": "eq-8-4-16",
+  "number": "8.4.16",
+  "original_html": "<em>a</em><sub>I</sub> ≈ 3 ×\n10<sup>-26</sup><em>α</em><sub>I</sub><sup>1/2</sup><em>a</em><sub>0</sub>.",
+  "latex": "a_{\\mathrm{I}} \\approx 3 \\times 10^{-26} \\alpha_{\\mathrm{I}}^{1/2} a_{0}."
+ },
+ {
+  "id": "eq-8-4-17",
+  "number": "8.4.17",
+  "original_html": "<em>a</em><sub>0</sub> =\n<em>v</em><sub>0</sub>/<em>H</em><sub>0</sub> =\n410<em>β</em><sub>0</sub> Glyr.",
+  "latex": "a_{0} = \\frac{v_{0}}{H_{0}} = 410 \\beta_{0} \\text{ Glyr}."
+ },
+ {
+  "id": "eq-8-4-18",
+  "number": "8.4.18",
+  "original_html": "<em>a</em><sub>I</sub> ≈ 1 ×\n10<sup>-14</sup><em>α</em><sub>I</sub><sup>1/2</sup><em>β</em><sub>0</sub>\nlyr ≈ 100<em>α</em><sub>I</sub><sup>1/2</sup><em>β</em><sub>0</sub>\nm,",
+  "latex": "a_{\\mathrm{I}} \\approx 1 \\times 10^{-14} \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ lyr } \\approx 100 \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ m},"
+ }
+]

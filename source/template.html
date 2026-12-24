@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Layman's Guide to Cosmology</title>
+<meta name="claude:search" content="The free open web edition of the book A Layman's Guide to the Dynamics of Cosmology, an anonymous popular-science primer on how the Universe expands, from Hubble's law through relativity to the eras of the Big Bang. Read every chapter online with its equations and figures, see the hardcover edition, and find the public-domain terms for copying and teaching. A dark, starry book site with an animated field of receding galaxies.">
+<meta name="description" content="A free, public-domain primer on the dynamics of the expanding Universe. Read online or order the hardcover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0b0a12;--deep:#06050b;--panel:#14121f;--line:#2a2638;--ink:#ebe8f2;--soft:#b3adc4;--star:#a9c1ff;--accent:#ff6a55;--plate:#fbfbfd}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Newsreader,Georgia,serif;overflow-x:clip}
+a{color:var(--star)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.ui{font-family:Inter,system-ui,sans-serif}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+
+/* top bar */
+#bar{position:sticky;top:0;z-index:20;background:rgba(11,10,18,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:600 14px/1 Inter,system-ui,sans-serif}
+#bar .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:56px}
+#bar .brand{font:600 17px Fraunces,serif;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar nav{display:flex;gap:4px}
+#bar nav a{color:var(--soft);text-decoration:none;padding:12px 10px;border-radius:8px}
+#bar nav a:hover{color:var(--ink);background:var(--panel)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0}
+@media(max-width:620px){#bar nav a.hide{display:none}}
+
+/* hero */
+#hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;background:var(--deep);overflow:hidden;isolation:isolate}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#hero .wrap{width:100%;padding:clamp(80px,14vh,160px) max(5vw,16px) clamp(40px,8vh,80px)}
+#hero h1{font-size:clamp(38px,6.2vw,76px);max-width:13ch;letter-spacing:-.01em}
+.ded{font-style:italic;color:var(--soft);font-size:20px;margin:0 0 18px}
+.lede{max-width:52ch;font-size:clamp(18px,2vw,21px);color:#d9d5e4;margin:22px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:var(--accent);color:#1a0703;border-color:var(--accent)}
+.btn.alt{background:rgba(20,18,31,.7);color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.pd{margin-top:26px;font:14px Inter,system-ui,sans-serif;color:var(--soft)}
+.pd b{color:var(--ink)}
+.skylabel{position:absolute;right:max(5vw,16px);top:76px;font:13px Inter,system-ui,sans-serif;color:var(--soft);max-width:30ch;text-align:right}
+@media(max-width:700px){.skylabel{display:none}}
+
+/* facts */
+#facts{background:var(--panel);border-block:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px}
+.facts div{font:15px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
+.facts strong{display:block;font:600 clamp(30px,4vw,44px)/1.05 Fraunces,serif;color:var(--ink);margin-bottom:6px}
+
+/* contents */
+#contents h2,#order h2,#free h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px}
+.intro{color:var(--soft);max-width:60ch;margin:0 0 36px}
+#toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#toc .c{background:var(--bg);padding:22px 22px 18px;box-shadow:0 0 0 .5px var(--line)}
+#toc .c a.t{display:block;color:var(--ink);text-decoration:none;font:600 20px/1.2 Fraunces,serif;margin-bottom:10px}
+#toc .c a.t:hover{color:var(--accent)}
+#toc .c .n{display:block;font:600 13px Inter,system-ui,sans-serif;color:var(--accent);margin-bottom:6px}
+#toc ul{list-style:none;margin:0;padding:0;font:14px/1.45 Inter,system-ui,sans-serif}
+#toc li a{color:var(--soft);text-decoration:none;display:block;padding:3px 0}
+#toc li a:hover{color:var(--ink)}
+
+/* reader */
+#read{border-top:1px solid var(--line)}
+.reader{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;max-width:1240px;margin:0 auto}
+#side{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font:14px/1.4 Inter,system-ui,sans-serif;padding-right:6px}
+#side a{display:block;color:var(--soft);text-decoration:none;padding:7px 10px;border-radius:8px}
+#side a.on{color:var(--ink);background:var(--panel);box-shadow:inset 2px 0 var(--accent)}
+#side .tools{display:flex;gap:8px;margin:0 0 14px;align-items:center;color:var(--soft)}
+#side button,.mtools button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.mtools{display:none}
+@media(max-width:980px){.reader{grid-template-columns:minmax(0,1fr)}#side{display:none}.mtools{display:flex;gap:8px;align-items:center;justify-content:flex-end;font:14px Inter,system-ui,sans-serif;color:var(--soft);margin-bottom:12px}}
+#book{max-width:44em;font-size:var(--fs,17px)}
+#book p{margin:0 0 1em;text-align:left;hyphens:auto}
+#book .chap{padding-bottom:40px}
+#book header.ch{padding:56px 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+#book .chap:first-child header.ch{padding-top:0}
+#book header .num{display:block;font:600 14px Inter,system-ui,sans-serif;color:var(--accent);margin-bottom:10px}
+#book h2{font-size:clamp(30px,4vw,46px)}
+#book h3{font-size:clamp(21px,2.4vw,26px);margin:2em 0 .8em}
+#book h3 span{color:var(--accent);margin-right:.3em}
+.eq{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:.3em 0 1em;padding:6px 18px;background:var(--panel);border-radius:10px;overflow-x:auto;overflow-y:hidden}
+.eq .katex-display{margin:.5em 0;text-align:left;flex:1 1 auto}.eq .katex-display>.katex{text-align:left;font-size:1.12em}.eq .katex{color:var(--ink)}
+.eq sub,.eq sup,#book sub,#book sup{font-size:.72em;line-height:0}.fig .orig{display:block;margin-top:6px;color:var(--soft);font-style:italic}
+.eq .gap{display:inline-block;width:2.2em}
+.eq i{font:13px Inter,system-ui,sans-serif;color:var(--soft);font-style:normal;white-space:nowrap}
+.orn{text-align:center;color:var(--accent);letter-spacing:1em}
+.fig{margin:2em 0;}
+.plate{background:var(--plate);border-radius:12px;padding:clamp(10px,2vw,22px)}
+.plate img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+.ph{display:grid;place-content:center;text-align:center;gap:8px;min-height:190px;border-radius:12px;padding:24px;border:1px dashed #4a4360;font-family:Inter,system-ui,sans-serif}
+.ph span{font-weight:600;color:var(--ink)}
+.ph small{color:var(--soft);font-size:14px;max-width:44ch}
+.ph.photo{background:radial-gradient(ellipse at 30% 40%,#2b2140 0,transparent 55%),radial-gradient(ellipse at 75% 65%,#1b2a48 0,transparent 50%),#0f0d18}
+.ph.draw{background:repeating-linear-gradient(0deg,transparent 0 23px,#1d1a2a 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#1d1a2a 23px 24px),#100e19}
+figcaption{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:12px}
+figcaption b{color:var(--ink)}
+.tbl{margin:1.5em 0}
+table{border-collapse:collapse;width:100%;font:14px/1.45 Inter,system-ui,sans-serif}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{color:var(--ink)}td{color:#d4cfe0}
+td p,th p{margin:0!important}
+
+/* order */
+#order{background:var(--deep);border-top:1px solid var(--line)}
+.order{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:820px){.order{grid-template-columns:minmax(0,1fr)}}
+.bookart{display:grid;place-items:center;padding:20px}
+.bookart svg{width:min(100%,380px);height:auto;filter:drop-shadow(28px 34px 30px rgba(0,0,0,.6))}
+.opts{display:grid;gap:14px;margin:26px 0 18px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.opt h3{font-size:22px}
+.opt p{grid-column:1;margin:0;color:var(--soft);font:15px/1.5 Inter,system-ui,sans-serif}
+.opt .st{grid-row:1/3;grid-column:2;font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:#2a2033;color:var(--accent);white-space:nowrap}
+.opt.rec{border-color:var(--accent)}
+.note{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
+@media(max-width:520px){.opt{grid-template-columns:minmax(0,1fr)}.opt .st{grid-row:auto;grid-column:1;justify-self:start}}
+
+/* free */
+#free{background:var(--panel);border-top:1px solid var(--line)}
+.free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:820px){.free{grid-template-columns:minmax(0,1fr)}}
+blockquote.pre{margin:0;font-size:clamp(20px,2.2vw,25px);line-height:1.45;font-style:italic;border-left:2px solid var(--accent);padding-left:22px}
+blockquote.pre cite{display:block;margin-top:14px;font:14px Inter,system-ui,sans-serif;font-style:normal;color:var(--soft)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;font:15px/1.5 Inter,system-ui,sans-serif}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.steps b{display:block;color:var(--ink);font-size:16px}
+.steps span{color:var(--soft)}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--star)}
+.dot.wait{background:transparent;border:2px solid var(--soft)}
+footer{padding:36px max(5vw,16px);font:14px Inter,system-ui,sans-serif;color:var(--soft);border-top:1px solid var(--line);background:var(--deep)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div id="bar"><div class="wrap"><a class="brand" href="#hero">A Layman's Guide to the Dynamics of Cosmology</a><nav><a href="#contents" class="hide">Contents</a><a href="#read">Read</a><a href="#order">Hardcover</a><a href="#free" class="hide">Free use</a></nav></div><div id="prog"></div></div>
+
+<section id="hero">
+<canvas id="sky" aria-hidden="true"></canvas>
+<p class="skylabel">Every galaxy recedes from every other, faster the farther it is: Hubble's law, chapter 2.</p>
+<div class="wrap">
+<p class="ded">In honor of Lucretius</p>
+<h1>A Layman's Guide to the Dynamics of Cosmology</h1>
+<p class="lede">How the Universe expands, why it began in a Big Bang, and what dark energy has to do with its future, explained with nothing more than high-school algebra and geometry.</p>
+<div class="btns"><a class="btn main" href="#read">Read the book free</a><a class="btn alt" href="#order">Hardcover edition</a></div>
+<p class="pd"><b>Public domain.</b> Copy, adapt and teach from it freely, no citation needed. The author has chosen to remain anonymous.</p>
+</div>
+</section>
+
+<section id="facts" class="band" style="padding-block:clamp(28px,4vw,48px)"><div class="wrap facts">
+<div><strong>8 chapters</strong>plus a preface, introduction and epilog</div>
+<div><strong>13.8 billion</strong>years of cosmic expansion, followed from the first instant</div>
+<div><strong>32 figures</strong>diagrams, plots and the great deep-sky photographs</div>
+<div><strong>$0</strong>to read, copy, translate or put on a syllabus</div>
+</div></section>
+
+<section id="contents" class="band"><div class="wrap">
+<h2>Contents</h2>
+<p class="intro">From the Moon's phases and the parallax of nearby stars to Minkowski's spacetime, the Friedmann energy equation and the first three minutes. Each chapter builds on the last.</p>
+<div id="toc"></div>
+</div></section>
+
+<section id="read" class="band"><div class="reader">
+<aside id="side" aria-label="Chapters"><div class="tools"><span>Text size</span><button id="fsm" aria-label="Smaller text">A−</button><button id="fsp" aria-label="Larger text">A+</button></div><div id="sidelist"></div></aside>
+<article id="book">
+<div class="mtools"><span>Text size</span><button id="fsm2" aria-label="Smaller text">A−</button><button id="fsp2" aria-label="Larger text">A+</button></div>
+%%BOOK%%
+</article>
+</div></section>
+
+<section id="order" class="band"><div class="wrap order">
+<div class="bookart">
+<svg viewBox="0 0 360 480" role="img" aria-label="The hardcover edition">
+<defs>
+<linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1730"/><stop offset="1" stop-color="#07060d"/></linearGradient>
+<linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#0a0812"/><stop offset="1" stop-color="#2a2340"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9cf"/><stop offset=".25" stop-color="#ff6a55" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a55" stop-opacity="0"/></radialGradient>
+<clipPath id="cc"><rect x="22" y="0" width="338" height="480" rx="4"/></clipPath>
+</defs>
+<rect x="0" y="4" width="30" height="472" rx="4" fill="url(#sp)"/>
+<rect x="22" y="0" width="338" height="480" rx="4" fill="url(#cv)"/>
+<g clip-path="url(#cc)">
+<g fill="none" stroke="#a9c1ff" stroke-opacity=".35">
+<circle cx="191" cy="430" r="40"/><circle cx="191" cy="430" r="90"/><circle cx="191" cy="430" r="150"/><circle cx="191" cy="430" r="220"/><circle cx="191" cy="430" r="300"/>
+</g>
+<path d="M191 430 L-40 199 M191 430 L422 199" stroke="#ff6a55" stroke-width="2"/>
+<path d="M60 150 Q191 300 322 150" fill="none" stroke="#ebe8f2" stroke-opacity=".5"/>
+<circle cx="191" cy="430" r="70" fill="url(#gl)"/>
+<g fill="#ebe8f2"><circle cx="70" cy="260" r="1.4"/><circle cx="300" cy="300" r="1.2"/><circle cx="250" cy="215" r="1"/><circle cx="120" cy="330" r="1.1"/><circle cx="330" cy="380" r="1.3"/><circle cx="52" cy="400" r="1"/></g>
+</g>
+<text x="50" y="58" fill="#ff6a55" font-family="Inter,sans-serif" font-size="12" font-weight="600">IN HONOR OF LUCRETIUS</text>
+<text font-family="Fraunces,Georgia,serif" font-weight="600" fill="#ebe8f2" font-size="31"><tspan x="50" y="104">A Layman's Guide</tspan><tspan x="50" y="140">to the Dynamics</tspan><tspan x="50" y="176">of Cosmology</tspan></text>
+<rect x="22" y="0" width="5" height="480" fill="#fff" opacity=".08"/>
+</svg>
+</div>
+<div>
+<h2>The hardcover edition</h2>
+<p class="intro" style="margin-bottom:0">A large-format, cloth-feel hardcover for the shelf or the coffee table, with every diagram redrawn for print. It is printed on demand and sold at close to the printer's cost.</p>
+<div class="opts">
+<div class="opt rec"><h3>Lulu hardcover</h3><p>Casewrap hardcover printed to order and shipped worldwide. Our recommended way to buy.</p><span class="st">Coming soon</span></div>
+<div class="opt"><h3>Premium photo-book edition</h3><p>Lay-flat pages on heavier stock, for the full-page plates. Printed by Blurb.</p><span class="st">Coming soon</span></div>
+<div class="opt"><h3>Print it yourself</h3><p>Because the book is in the public domain, any print shop or library may print and bind its own copies.</p><span class="st" style="color:var(--star)">Allowed now</span></div>
+</div>
+<p class="note">Ordering opens once the print files are finished. Printers, formats and prices here are proposals, not final.</p>
+</div>
+</div></section>
+
+<section id="free" class="band"><div class="wrap">
+<h2>Free for everyone, forever</h2>
+<div class="free">
+<div>
+<blockquote class="pre">“This book is offered gratis to everyone. Any interested party is invited to copy all or part of this work, add or subtract material in any amount and in any way, freely distribute to students or others in any form or in any part without citation, fix errors, change emphases… In this spirit, I, the author, elect to be anonymous.”<cite>From the author's preface</cite></blockquote>
+</div>
+<div>
+<p style="margin-top:0">To make the author's wish legally clear everywhere, the work is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0</a>. Teachers, students and publishers can use it without asking, crediting, or paying.</p>
+<ol class="steps">
+<li><i class="dot"></i><div><b>Read and share online</b><span>The full text, equations and figures are on this page.</span></div></li>
+<li><i class="dot wait"></i><div><b>Permanent academic record</b><span>An archived copy with a DOI for citation and course reading lists. In progress.</span></div></li>
+<li><i class="dot"></i><div><b>E-book for Kindle, Apple Books and Kobo</b><span>An EPUB edition is ready. Kindle readers can send it with Amazon's Send to Kindle. The download link goes live with the public site.</span></div></li>
+<li><i class="dot wait"></i><div><b>Printable PDF</b><span>Typeset to match the hardcover. In progress.</span></div></li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>A Layman's Guide to the Dynamics of Cosmology · Author anonymous</span><span>Dedicated to the public domain (CC0 1.0)</span></div></footer>
+
+<script>
+{
+const TOC=%%TOC%%;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('toc').innerHTML=TOC.map(c=>`<div class="c">${c.n?`<span class="n">Chapter ${esc(c.n)}</span>`:'<span class="n">&nbsp;</span>'}<a class="t" href="#${esc(c.id)}">${esc(c.t)}</a>${c.s.length?`<ul>${c.s.map(s=>`<li><a href="#${esc(s.id)}">${s.h}</a></li>`).join('')}</ul>`:''}</div>`).join('');
+document.getElementById('sidelist').innerHTML=TOC.map(c=>`<a href="#${esc(c.id)}" data-id="${esc(c.id)}">${c.n?esc(c.n)+'. ':''}${esc(c.t)}</a>`).join('');
+
+// text size
+const book=document.getElementById('book');
+let fs=17;try{fs=+localStorage.getItem('fs')||17}catch(e){}
+const setFs=v=>{fs=Math.max(15,Math.min(23,v));book.style.setProperty('--fs',fs+'px');try{localStorage.setItem('fs',fs)}catch(e){}};
+setFs(fs);
+for(const[id,d]of[['fsm',-1],['fsp',1],['fsm2',-1],['fsp2',1]])document.getElementById(id).addEventListener('click',()=>setFs(fs+d));
+
+// progress + current chapter
+const prog=document.getElementById('prog'),chaps=[...document.querySelectorAll('#book .chap')],links=[...document.querySelectorAll('#sidelist a')];
+const onScroll=()=>{const r=book.getBoundingClientRect(),h=r.height-innerHeight;prog.style.width=Math.max(0,Math.min(1,-r.top/Math.max(h,1)))*100+'%';
+let cur=null;for(const c of chaps){if(c.getBoundingClientRect().top<160)cur=c.id}
+for(const a of links)a.classList.toggle('on',a.dataset.id===cur)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// sky: homologous expansion of a galaxy field
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,stars=[],gals=[];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const mkGal=(r)=>({a:Math.random()*Math.PI*2,r,size:rnd(1.8,6.5),tilt:rnd(.25,1),rot:Math.random()*Math.PI,hue:Math.random()<.7?'255,226,205':'190,210,255',b:rnd(.4,1)});
+const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+stars=Array.from({length:Math.round(W*H/2600)},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.1+.2,o:Math.random()*.6+.15}));
+gals=Array.from({length:200},()=>mkGal(Math.sqrt(Math.random())));};
+const ro=new ResizeObserver(resize);ro.observe(cv);resize();
+const draw=(dt)=>{const cx=W*.68,cy=H*.42,R=Math.hypot(W,H)*.62;
+ctx.fillStyle='#06050b';ctx.fillRect(0,0,W,H);
+const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.55);g.addColorStop(0,'rgba(255,106,85,.24)');g.addColorStop(.5,'rgba(120,110,200,.06)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+for(const s of stars){ctx.fillStyle=`rgba(235,232,242,${s.o})`;ctx.fillRect(s.x,s.y,s.s,s.s)}
+const k=1+dt*0.045;
+for(const q of gals){q.r*=k;if(q.r>1.05)Object.assign(q,mkGal(rnd(.02,.12)));
+const x=cx+Math.cos(q.a)*q.r*R,y=cy+Math.sin(q.a)*q.r*R*.8,sz=q.size*(.55+q.r*.9),al=q.b*Math.min(1,q.r*6)*(1.1-q.r*.6);
+ctx.save();ctx.translate(x,y);ctx.rotate(q.rot);ctx.scale(1,q.tilt);
+const gg=ctx.createRadialGradient(0,0,0,0,0,sz*2.6);gg.addColorStop(0,`rgba(${q.hue},${al})`);gg.addColorStop(.35,`rgba(${q.hue},${al*.35})`);gg.addColorStop(1,`rgba(${q.hue},0)`);
+ctx.fillStyle=gg;ctx.beginPath();ctx.arc(0,0,sz*2.6,0,Math.PI*2);ctx.fill();ctx.restore();}
+};
+let last=performance.now(),vis=true;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(vis)draw(dt);requestAnimationFrame(loop)};
+if(still)draw(0);else requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
