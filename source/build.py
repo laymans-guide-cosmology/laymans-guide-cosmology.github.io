@@ -230,7 +230,7 @@ body = re.sub(r'[ \u2001]*\u2001[ \u2001]*', ' ', body)
 
 cred_html = ''
 if CREDITS:
-    cred_html = '<details class="credits"><summary>Image credits</summary><p>The photographs are not part of the public-domain dedication. Each is used under the Creative Commons Attribution 4.0 licence (CC BY 4.0) with the credit shown.</p><ul>' + ''.join(f'<li><b>Figure {n}.</b> {html.escape(a["long"])}</li>' for n, a in CREDITS) + '</ul></details>'
+    cred_html = '<details class="credits"><summary>Image credits</summary><p>The photographs are not part of the public-domain dedication. Each is used under the Creative Commons licence named in its credit (most are CC BY 4.0) and keeps that licence.</p><ul>' + ''.join(f'<li><b>Figure {n}.</b> {html.escape(a["long"])}</li>' for n, a in CREDITS) + '</ul></details>'
 nfig = body.count('<figure')
 PUBLIC = os.environ.get('PUBLIC') == '1'
 EPUB = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub'
