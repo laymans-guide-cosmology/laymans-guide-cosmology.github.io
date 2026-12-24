@@ -110,6 +110,17 @@ if AJ:
             open(os.path.join(fdir, dst), 'w', encoding='utf-8').write(sv)
             note = 'Redrawn as vector art from the manuscript\'s original. Draft, awaiting the editor\'s review.' if 'redrawn' in v.get('status', '') else 'New plot of published data, added for this edition. Draft, awaiting the editor\'s review.'
             ASSETS[n] = {'kind': 'svg', 'src': 'fig/' + dst, 'note': note}
+AP = os.environ.get('APPROVED')
+if AP:
+    fdir = os.path.join(os.path.dirname(out), 'fig')
+    for n, rel in json.load(open(AP)).get('approved_drawings', {}).items():
+        src = os.path.join('/mnt/project-files', rel)
+        sv = open(src, encoding='utf-8').read()
+        sv = re.sub(r'<metadata>.*?</metadata>', '', sv, flags=re.S)
+        sv = re.sub(r'\s*xmlns:c2pa="[^"]*"', '', sv)
+        dst = 'd-%s.svg' % n.replace('.', '-')
+        open(os.path.join(fdir, dst), 'w', encoding='utf-8').write(sv)
+        ASSETS[n] = {'kind': 'svg', 'src': 'fig/' + dst, 'note': 'Redrawn as vector art from the manuscript\'s original.'}
 outh = []
 chap = None
 def eqsplit(inner):
