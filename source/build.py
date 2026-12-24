@@ -10,6 +10,16 @@ src = src[i:].replace('\uf8f5','|').replace('\uf8f4','|')
 # split into top-level blocks
 blocks = re.findall(r'<(p|table|blockquote|ul|ol|div|h\d)\b.*?</\1>', src, flags=re.S)
 blocks = [m.group(0) for m in re.finditer(r'<(p|table|blockquote|ul|ol|div|h\d)\b.*?</\1>', src, flags=re.S)]
+# a caption that sits inside a paragraph after a run of line breaks becomes its own block
+_b = []
+for b in blocks:
+    m = re.search(r'(?:<br />\s*){2,}(Figure \d+(?:\.\d+)*\.\s.*</p>)$', b, re.S)
+    if b.startswith('<p') and m:
+        head = re.sub(r'(?:<br />\s*)+$', '', b[:m.start()])
+        _b += [head + '</p>', '<p>' + m.group(1)]
+    else:
+        _b.append(b)
+blocks = _b
 
 def text(b):
     return html.unescape(re.sub(r'<[^>]+>', '', b)).strip()
@@ -76,6 +86,30 @@ for it in items:
 items = merged
 
 toc = []
+ASSETS = {}; CREDITS = []
+AJ = os.environ.get('ASSETS')
+if AJ:
+    import shutil
+    from PIL import Image
+    adir = os.path.dirname(AJ); fdir = os.path.join(os.path.dirname(out), 'fig')
+    KEEP_ORIG = {'7.3.1'}  # figures whose original plot is kept until an approved redraw replaces it
+    for n, v in json.load(open(AJ)).items():
+        src = os.path.normpath(os.path.join(adir, v['file']))
+        if n in KEEP_ORIG or not os.path.exists(src): continue
+        if src.endswith('.jpg'):
+            dst = 'photo-%s.jpg' % n.replace('.', '-'); shutil.copy(src, os.path.join(fdir, dst))
+            w, h = Image.open(src).size
+            url = v.get('url') or (v.get('source_urls') or [''])[0] or ''
+            if isinstance(url, list): url = url[0]
+            ASSETS[n] = {'kind': 'photo', 'src': 'fig/' + dst, 'w': w, 'h': h, 'credit': v.get('credit', ''), 'long': v.get('credit_long', v.get('credit', '')), 'url': url, 'license': v.get('license', 'CC BY 4.0')}
+        else:
+            dst = 'd-%s.svg' % n.replace('.', '-')
+            sv = open(src, encoding='utf-8').read()
+            sv = re.sub(r'<metadata>.*?</metadata>', '', sv, flags=re.S)
+            sv = re.sub(r'\s*xmlns:c2pa="[^"]*"', '', sv)
+            open(os.path.join(fdir, dst), 'w', encoding='utf-8').write(sv)
+            note = 'Redrawn as vector art from the manuscript\'s original. Draft, awaiting the editor\'s review.' if 'redrawn' in v.get('status', '') else 'New plot of published data, added for this edition. Draft, awaiting the editor\'s review.'
+            ASSETS[n] = {'kind': 'svg', 'src': 'fig/' + dst, 'note': note}
 outh = []
 chap = None
 def eqsplit(inner):
@@ -119,8 +153,19 @@ for kind, b in items:
     if kind == 'fig':
         num, img, cap = b
         fid = 'fig-' + num.replace('.', '-')
-        if img:
-            pic = f'<div class="plate"><img src="{img[0]}" alt="Figure {num}" loading="lazy"></div>'
+        alt = html.escape(re.sub(r'\s+', ' ', text(cap)))[:300]
+        a = ASSETS.get(num)
+        if a and a['kind'] == 'photo':
+            pic = f'<div class="photo-plate"><img src="{a["src"]}" alt="{alt}" loading="lazy" width="{a["w"]}" height="{a["h"]}"></div>'
+            cls = ' photo'
+            cap += f'<small class="credit">{html.escape(a["credit"])} · <a href="{html.escape(a["url"])}">source</a></small>'
+            CREDITS.append((num, a))
+        elif a and a['kind'] == 'svg':
+            pic = f'<div class="plate"><img src="{a["src"]}" alt="{alt}" loading="lazy"></div>'
+            cls = ''
+            cap += '<span class="orig">' + a['note'] + '</span>'
+        elif img:
+            pic = f'<div class="plate"><img src="{img[0]}" alt="{alt}" loading="lazy"></div>'
             cls = ''
             if img[0].startswith('fig/f'):
                 cap += '<span class="orig">Original drawing, reproduced from the manuscript. A clean redraw is planned for print.</span>'
@@ -183,6 +228,9 @@ body = re.sub(r'(<b class="gap"></b>\s*)+', '<b class="gap"></b>', body)
 body = re.sub(r'<b class="gap"></b>\s*</span>', '</span>', body)
 body = re.sub(r'[ \u2001]*\u2001[ \u2001]*', ' ', body)
 
+cred_html = ''
+if CREDITS:
+    cred_html = '<details class="credits"><summary>Image credits</summary><p>The photographs are not part of the public-domain dedication. Each is used under the Creative Commons Attribution 4.0 licence (CC BY 4.0) with the credit shown.</p><ul>' + ''.join(f'<li><b>Figure {n}.</b> {html.escape(a["long"])}</li>' for n, a in CREDITS) + '</ul></details>'
 nfig = body.count('<figure')
 PUBLIC = os.environ.get('PUBLIC') == '1'
 EPUB = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub'
@@ -195,7 +243,37 @@ if PUBLIC and KEY:
     tpl = tpl.replace('%%CONTACT%%', open(os.path.join(os.path.dirname(__file__), 'contact.html'), encoding='utf-8').read().replace('%%KEY%%', KEY))
 else:
     tpl = tpl.replace('%%CONTACT%%', '')
-res = tpl.replace('%%BOOK%%', body).replace('%%TOC%%', json.dumps(toc, ensure_ascii=False))
+SITE = 'https://laymans-guide-cosmology.github.io/'
+if PUBLIC:
+    desc = "Free online book explaining the dynamics of the expanding Universe: Hubble's law, special and general relativity, the Big Bang, inflation and dark energy, using only high-school algebra and geometry. Read it online or download the EPUB. Public domain (CC0)."
+    ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': "A Layman's Guide to the Dynamics of Cosmology",
+          'alternateName': "A Layman's Guide to Cosmology", 'url': SITE, 'inLanguage': 'en',
+          'author': {'@type': 'Person', 'name': 'Anonymous'}, 'description': desc,
+          'about': ['Cosmology', 'Expansion of the universe', "Hubble's law", 'Special relativity', 'General relativity', 'Big Bang', 'Dark energy'],
+          'genre': 'Popular science', 'isAccessibleForFree': True, 'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
+          'copyrightNotice': 'Dedicated to the public domain under CC0 1.0 Universal', 'image': SITE + 'og.jpg',
+          'workExample': [{'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/epub+zip', 'url': SITE + EPUB, 'isAccessibleForFree': True},
+                          {'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'text/html', 'url': SITE, 'isAccessibleForFree': True}],
+          'hasPart': [{'@type': 'Chapter', 'name': (('Chapter %s: ' % c['n']) if c['n'] else '') + c['t'], 'url': SITE + '#' + c['id']} for c in toc]}
+    seo = f'''<link rel="canonical" href="{SITE}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="A Layman's Guide to the Dynamics of Cosmology">
+<meta property="og:title" content="A Layman's Guide to the Dynamics of Cosmology">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{SITE}">
+<meta property="og:image" content="{SITE}og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of A Layman's Guide to the Dynamics of Cosmology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="keywords" content="cosmology, expanding universe, Hubble's law, Big Bang, dark energy, general relativity, special relativity, free book, public domain, popular science">
+%%VERIFY%%
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script>'''
+    seo = seo.replace('%%VERIFY%%', ''.join(f'<meta name="{k}" content="{html.escape(v)}">' for k, v in (('google-site-verification', os.environ.get('GSV', '')), ('msvalidate.01', os.environ.get('BSV', ''))) if v))
+    tpl = tpl.replace('%%SEO%%', seo).replace('<title>A Layman\'s Guide to Cosmology</title>', '<title>A Layman\'s Guide to the Dynamics of Cosmology: free online book</title>').replace('content="A free, public-domain primer on the dynamics of the expanding Universe. Read online or order the hardcover."', 'content="' + html.escape(desc) + '"')
+else:
+    tpl = tpl.replace('%%SEO%%', '')
+res = tpl.replace('%%BOOK%%', body).replace('%%CREDITS%%', cred_html).replace('%%TOC%%', json.dumps(toc, ensure_ascii=False))
 open(out, 'w', encoding='utf-8').write(res)
 print('figs', nfig, 'chapters', len(toc), 'dropped:', file=sys.stderr)
 for d in dropped: print('   ', repr(d[:70]), file=sys.stderr)
