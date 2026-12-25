@@ -42,8 +42,10 @@ HTML_NEW = {
            'by a factor of 7 ×\n10<sup>23</sup>/<em>α</em><sub>I</sub><sup>1/2</sup> from'),
     '8': ('is to grow as the\nuniverse expands (i.e., as <em>a</em>/<em>a<sub>I</sub></em><sub>0</sub>\ngrows), then we must have',
           'is to grow faster than <em>a</em>/<em>a</em><sub>I0</sub> as the\nuniverse expands, then we must have'),
+    'A': ('must increase exactly as the Lorentz\ncontraction factor: <em>ρ\u00a0=\u00a0γρ</em><sub>0</sub>,',
+          'must increase exactly as the fourth power of the Lorentz\ncontraction factor: <em>ρ\u00a0=\u00a0γ</em><sup>4</sup><em>ρ</em><sub>0</sub>,'),
 }
-FORCE = {'6', '7b', '8'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
+FORCE = {'6', '7b', '8', 'A'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
 for k, it in json.load(open(corr))['approved'].items():
     o = ' '.join(it['old'].split()); n = ' '.join(it['new'].split())
     if k in FORCE:
