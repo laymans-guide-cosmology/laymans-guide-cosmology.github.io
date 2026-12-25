@@ -7,6 +7,9 @@ src, corr, out = sys.argv[1:4]
 s = open(src, encoding='utf-8').read()
 SUP = {'2': '²', '3': '³'}
 SUPRE = re.compile(r'<sup>([23])</sup>'); ENTRE = re.compile(r'&(#?\w+);')
+DIGSUP = re.compile(r'([0-9-]+)</sup>')
+TOSUP = str.maketrans('0123456789-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻')
+FROMSUP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻', '0123456789-')
 DASH = str.maketrans({'-': '–', '−': '–', "'": '′'})
 
 def project(s):
@@ -19,7 +22,13 @@ def project(s):
         if s[i] == '<':
             j = s.index('>', i) + 1; tag = s[i:j]
             if tag == '<sub>': chars.append('_'); pos.append((i, j))
-            elif tag == '<sup>': chars += ['^', '(']; pos += [(i, j), (i, j)]
+            elif tag == '<sup>':
+                m = DIGSUP.match(s, j)
+                if m:  # numeric superscript: read as Unicode superscript digits, each mapped to its own character
+                    for c in range(m.start(1), m.end(1)):
+                        chars.append(s[c].translate(TOSUP)); pos.append((c, c + 1))
+                    i = m.end(); continue
+                chars += ['^', '(']; pos += [(i, j), (i, j)]
             elif tag == '</sup>': chars.append(')'); pos.append((i, j))
             i = j; continue
         m = ENTRE.match(s, i)
@@ -74,6 +83,8 @@ for k, it in json.load(open(corr))['approved'].items():
         hs, he = pos[a][0], pos[b - 1][1]
     else:
         hs = he = pos[a][0]
+    if s.rfind('<sup>', 0, hs) > s.rfind('</sup>', 0, hs):  # inside a superscript: write plain digits
+        ins = ins.translate(FROMSUP)
     if k in HTML_NEW:  # changes that need new markup: replace the whole changed run, tags included
         hs = s.rfind('>', 0, hs) + 1 if s[hs - 1:hs] == '>' else hs
         old_html, new_html = HTML_NEW[k]
