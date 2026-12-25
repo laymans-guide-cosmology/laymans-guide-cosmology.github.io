@@ -6,24 +6,25 @@ import json, re, sys, html
 src, corr, out = sys.argv[1:4]
 s = open(src, encoding='utf-8').read()
 SUP = {'2': '²', '3': '³'}
+SUPRE = re.compile(r'<sup>([23])</sup>'); ENTRE = re.compile(r'&(#?\w+);')
 DASH = str.maketrans({'-': '–', '−': '–', "'": '′'})
 
 def project(s):
     chars, pos = [], []   # visible chars and their [start, end) span in s
     i = 0
     while i < len(s):
-        m = re.match(r'<sup>([23])</sup>', s[i:])
+        m = SUPRE.match(s, i)
         if m:
-            chars.append(SUP[m.group(1)]); pos.append((i, i + m.end())); i += m.end(); continue
+            chars.append(SUP[m.group(1)]); pos.append((i, m.end())); i = m.end(); continue
         if s[i] == '<':
             j = s.index('>', i) + 1; tag = s[i:j]
             if tag == '<sub>': chars.append('_'); pos.append((i, j))
             elif tag == '<sup>': chars += ['^', '(']; pos += [(i, j), (i, j)]
             elif tag == '</sup>': chars.append(')'); pos.append((i, j))
             i = j; continue
-        m = re.match(r'&(#?\w+);', s[i:])
+        m = ENTRE.match(s, i)
         if m:
-            chars.append(html.unescape(m.group(0))); pos.append((i, i + m.end())); i += m.end(); continue
+            chars.append(html.unescape(m.group(0))); pos.append((i, m.end())); i = m.end(); continue
         c = ' ' if s[i].isspace() else s[i]
         if c == ' ' and chars and chars[-1] == ' ':
             pos[-1] = (pos[-1][0], i + 1)
@@ -44,8 +45,10 @@ HTML_NEW = {
           'is to grow faster than <em>a</em>/<em>a</em><sub>I0</sub> as the\nuniverse expands, then we must have'),
     'A': ('must increase exactly as the Lorentz\ncontraction factor: <em>ρ\u00a0=\u00a0γρ</em><sub>0</sub>,',
           'must increase exactly as the fourth power of the Lorentz\ncontraction factor: <em>ρ\u00a0=\u00a0γ</em><sup>4</sup><em>ρ</em><sub>0</sub>,'),
+    'B1': ('<sub>0</sub> = 2.74 ×\n10<sup>-4</sup> and <em>Ω<sub>M</sub></em><sub>0</sub> = 0.309, from',
+           '<sub>0</sub> = 9.15 ×\n10<sup>-5</sup> and <em>Ω<sub>M</sub></em><sub>0</sub> = 0.315, from'),
 }
-FORCE = {'6', '7b', '8', 'A'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
+FORCE = {'6', '7b', '8', 'A', 'B1'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
 for k, it in json.load(open(corr))['approved'].items():
     o = ' '.join(it['old'].split()); n = ' '.join(it['new'].split())
     if k in FORCE:
