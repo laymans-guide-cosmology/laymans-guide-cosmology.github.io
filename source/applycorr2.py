@@ -47,8 +47,11 @@ HTML_NEW = {
           'must increase exactly as the fourth power of the Lorentz\ncontraction factor: <em>ρ\u00a0=\u00a0γ</em><sup>4</sup><em>ρ</em><sub>0</sub>,'),
     'B1': ('<sub>0</sub> = 2.74 ×\n10<sup>-4</sup> and <em>Ω<sub>M</sub></em><sub>0</sub> = 0.309, from',
            '<sub>0</sub> = 9.15 ×\n10<sup>-5</sup> and <em>Ω<sub>M</sub></em><sub>0</sub> = 0.315, from'),
+    'C2': ('<em>a</em><sub>0</sub>/<em>a</em> is about 1030).', '<em>a</em><sub>0</sub>/<em>a</em> is about 1090).'),
+    'C4': ('factor of (1030)<sup>3</sup> ≈ 1.1 × 10<sup>9</sup>', 'factor of (1090)<sup>3</sup> ≈ 1.3 × 10<sup>9</sup>'),
+    'C6': ('<sup>3</sup>]<sup>-1/2</sup>\n≈ 5 × 10<sup>-5</sup>,', '<sup>3</sup>]<sup>-1/2</sup>\n≈ 4 × 10<sup>-5</sup>,'),
 }
-FORCE = {'6', '7b', '8', 'A', 'B1'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
+FORCE = {'6', '7b', '8', 'A', 'B1', 'C2', 'C4', 'C6'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
 for k, it in json.load(open(corr))['approved'].items():
     o = ' '.join(it['old'].split()); n = ' '.join(it['new'].split())
     if k in FORCE:

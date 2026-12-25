@@ -995,8 +995,9 @@
  {
   "id": "eq-8-4-11",
   "number": "8.4.11",
-  "original_html": "<em>H</em><sub>0</sub>/<em>H</em><sub>R</sub> ≈\n[<em>Ω<sub>R</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>4</sup>\n+\n<em>Ω<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>3</sup>]<sup>-1/2</sup>\n≈ 5 × 10<sup>-5</sup>,",
-  "latex": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx [ \\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3} ]^{-1/2} \\approx 5 \\times 10^{-5},"
+  "original_html": "<em>H</em><sub>0</sub>/<em>H</em><sub>R</sub> ≈\n[<em>Ω<sub>R</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>4</sup>\n+\n<em>Ω<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>3</sup>]<sup>-1/2</sup>\n≈ 4 × 10<sup>-5</sup>,",
+  "latex": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx [ \\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3} ]^{-1/2} \\approx 4 \\times 10^{-5},",
+  "corrected": "approved 2026-12-24 (item C6)"
  },
  {
   "id": "eq-8-4-12",
