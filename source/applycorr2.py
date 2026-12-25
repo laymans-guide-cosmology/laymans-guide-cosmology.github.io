@@ -38,8 +38,10 @@ HTML_NEW = {
            '<em>R</em> =\n–<em>GM</em>/<em>E</em>′<em><sub>R</sub></em>.'),
     '6': ('<em>ρ</em><sub>I0</sub>(<em>a</em>/<em>a</em><sub>I0</sub>)<sup>2</sup>\u2001<em>M</em><sub>I</sub>\n= <em>M</em><sub>I0</sub><em>a</em>/<em>a<sub>S</sub></em><sub>0</sub>',
           '<em>ρ</em><sub>I0</sub>(<em>a</em><sub>I0</sub>/<em>a</em>)<sup>2</sup>\u2001<em>M</em><sub>I</sub>\n= <em>M</em><sub>I0</sub><em>a</em>/<em>a</em><sub>I0</sub>'),
+    '7b': ('by a factor of 1 ×\n10<sup>20</sup><em>α</em><sub>I</sub><sup>1/2</sup> from',
+           'by a factor of 7 ×\n10<sup>23</sup>/<em>α</em><sub>I</sub><sup>1/2</sup> from'),
 }
-FORCE = {'6'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
+FORCE = {'6', '7b'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
 for k, it in json.load(open(corr))['approved'].items():
     o = ' '.join(it['old'].split()); n = ' '.join(it['new'].split())
     if k in FORCE:
