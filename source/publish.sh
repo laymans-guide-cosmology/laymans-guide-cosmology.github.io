@@ -1,0 +1,19 @@
+#!/bin/bash
+# Full public rebuild: corrections -> site (KaTeX) -> EPUB. Run from ~/work.
+set -e
+R=/home/user/laymans-guide-cosmology.github.io
+A=/mnt/project-files/corrections/approved-2026-12-24.json
+python3 -I scripts/applycorr2.py src/body_corr.html $A src/body_corr2.html
+PUBLIC=1 APPROVED=$A ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
+python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
+APPROVED=$A python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
+python3 -I scripts/mkepub.py ebuild/pre.html ebuild/book.html
+cd ebuild
+for f in $(grep -o 'fig/d-[0-9-]*\.svg' book.html | sort -u); do
+  n=$(basename $f .svg | sed 's/^d-//; s/-/./g'); convert /mnt/project-files/figures/proposed-2026-12-24/fig-$n.png -strip ${f%.svg}.png; sed -i "s|$f|${f%.svg}.png|" book.html; done
+pandoc book.html -f html -o cosmology.epub --metadata-file meta.yaml --css epub.css --epub-cover-image cover.jpg --toc --split-level=1 --resource-path=.
+cp cosmology.epub $R/downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub
+cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamics of Cosmology.epub"
+cp book.html ../epub/book.html
+cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html $R/source/
+cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html /mnt/project-files/web-edition/build/
