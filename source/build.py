@@ -87,6 +87,7 @@ items = merged
 
 toc = []
 ASSETS = {}; CREDITS = []
+FULL_WIDTH = {'5.4.3'}  # tall drawings shown at the full column width (no height cap)
 AJ = os.environ.get('ASSETS')
 if AJ:
     import shutil
@@ -174,6 +175,7 @@ for kind, b in items:
         elif a and a['kind'] == 'svg':
             pic = f'<div class="plate"><img src="{a["src"]}" alt="{alt}" loading="lazy"></div>'
             cls = ''
+            if num in FULL_WIDTH: cls = ' full'
             cap += '<span class="orig">' + a['note'] + '</span>'
         elif img:
             pic = f'<div class="plate"><img src="{img[0]}" alt="{alt}" loading="lazy"></div>'

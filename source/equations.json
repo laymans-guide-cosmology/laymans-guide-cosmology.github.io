@@ -290,8 +290,9 @@
  {
   "id": "eq-5-2-6",
   "number": "5.2.6",
-  "original_html": "-1 ≤ <em>z</em> = [(1 + <em>v</em>/<em>c</em>)(1 –\n<em>v</em>/<em>c</em>)]<sup>1/2</sup> – 1 &lt; ∞.",
-  "latex": "- 1 \\le z = [ ( 1 + v / c ) ( 1 - v / c ) ]^{1/2} - 1 < \\infty."
+  "original_html": "-1 ≤ <em>z</em> = [(1 + <em>v</em>/<em>c</em>)/(1 –\n<em>v</em>/<em>c</em>)]<sup>1/2</sup> – 1 &lt; ∞.",
+  "latex": "- 1 \\le z = [ ( 1 + v / c ) / ( 1 - v / c ) ]^{1/2} - 1 < \\infty.",
+  "corrected": "approved 2026-12-24 (item 4)"
  },
  {
   "id": "eq-5-2-7",
@@ -380,8 +381,9 @@
  {
   "id": "eq-5-4-6",
   "number": "5.4.6",
-  "original_html": "tan<em>α</em> =\n(<em>ct</em><sub>BC</sub>/2)/(<em>vt</em><sub>AD</sub>/2) =\n<em>ct</em><sub>BC</sub>/<em>vt</em><sub>AB</sub>,",
-  "latex": "\\tan \\alpha = \\frac{c t_{\\mathrm{BC}} / 2}{v t_{\\mathrm{AD}} / 2} = \\frac{c t_{\\mathrm{BC}}}{v t_{\\mathrm{AB}}},"
+  "original_html": "tan<em>α</em> =\n(<em>ct</em><sub>BC</sub>/2)/(<em>vt</em><sub>AD</sub>/2) =\n<em>ct</em><sub>BC</sub>/<em>vt</em><sub>AD</sub>,",
+  "latex": "\\tan \\alpha = \\frac{c t_{\\mathrm{BC}} / 2}{v t_{\\mathrm{AD}} / 2} = \\frac{c t_{\\mathrm{BC}}}{v t_{\\mathrm{AD}}},",
+  "corrected": "approved 2026-12-24 (item 5a)"
  },
  {
   "id": "eq-5-4-7",

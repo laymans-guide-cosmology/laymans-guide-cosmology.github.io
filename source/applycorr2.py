@@ -1,11 +1,12 @@
 """Apply approved-2026-12-24.json style corrections to pandoc HTML.
 Matching is done on the visible text (tags removed, entities decoded, <sup>2</sup> read as ²,
-<sup>3</sup> as ³, whitespace collapsed). Only the characters that differ between old and
+<sup>3</sup> as ³, other <sup>x</sup> as ^(x), <sub>x</sub> as _x, whitespace collapsed). Only the characters that differ between old and
 new are replaced in the HTML, so the surrounding markup is kept."""
 import json, re, sys, html
 src, corr, out = sys.argv[1:4]
 s = open(src, encoding='utf-8').read()
 SUP = {'2': '²', '3': '³'}
+DASH = str.maketrans({'-': '–', '−': '–', "'": '′'})
 
 def project(s):
     chars, pos = [], []   # visible chars and their [start, end) span in s
@@ -15,7 +16,11 @@ def project(s):
         if m:
             chars.append(SUP[m.group(1)]); pos.append((i, i + m.end())); i += m.end(); continue
         if s[i] == '<':
-            i = s.index('>', i) + 1; continue
+            j = s.index('>', i) + 1; tag = s[i:j]
+            if tag == '<sub>': chars.append('_'); pos.append((i, j))
+            elif tag == '<sup>': chars += ['^', '(']; pos += [(i, j), (i, j)]
+            elif tag == '</sup>': chars.append(')'); pos.append((i, j))
+            i = j; continue
         m = re.match(r'&(#?\w+);', s[i:])
         if m:
             chars.append(html.unescape(m.group(0))); pos.append((i, i + m.end())); i += m.end(); continue
@@ -28,10 +33,16 @@ def project(s):
     return ''.join(chars), pos
 
 bad = 0
+HTML_NEW = {
+    '3b': ('<em>R</em> =\n-2<em>E</em>′<em><sub>R</sub></em>/<em>GM</em>.',
+           '<em>R</em> =\n–<em>GM</em>/<em>E</em>′<em><sub>R</sub></em>.'),
+}
 for k, it in json.load(open(corr))['approved'].items():
     o = ' '.join(it['old'].split()); n = ' '.join(it['new'].split())
     text, pos = project(s)
     hits = [m.start() for m in re.finditer(re.escape(o), text)]
+    if not hits:  # the manuscript writes minus signs as en dashes, primes sometimes as '
+        hits = [m.start() for m in re.finditer(re.escape(o.translate(DASH)), text.translate(DASH))]
     if len(hits) != 1:
         print(f'MISMATCH {k}: found {len(hits)}', file=sys.stderr); bad += 1; continue
     p = 0
@@ -44,6 +55,14 @@ for k, it in json.load(open(corr))['approved'].items():
         hs, he = pos[a][0], pos[b - 1][1]
     else:
         hs = he = pos[a][0]
+    if k in HTML_NEW:  # changes that need new markup: replace the whole changed run, tags included
+        hs = s.rfind('>', 0, hs) + 1 if s[hs - 1:hs] == '>' else hs
+        old_html, new_html = HTML_NEW[k]
+        assert s.count(old_html) == 1, k
+        s = s.replace(old_html, new_html); print(f'ok {k} (markup)', file=sys.stderr); continue
+    # a number that replaces an italic letter is set upright
+    if s[hs - 4:hs] == '<em>' and s[he:he + 5] == '</em>' and not re.search(r'[A-Za-zα-ωΑ-Ω]', ins):
+        hs -= 4; he += 5
     s = s[:hs] + ins + s[he:]
     print(f'ok {k}', file=sys.stderr)
 open(out, 'w', encoding='utf-8').write(s)
