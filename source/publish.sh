@@ -20,3 +20,4 @@ cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamic
 cp book.html ../epub/book.html
 cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html $R/source/
 cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html /mnt/project-files/web-edition/build/
+~/work/private/namecheck.sh   # private pre-push check, kept outside the repo
