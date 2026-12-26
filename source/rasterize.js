@@ -11,7 +11,7 @@ for (const w of ['400','500','600','700']) for (const st of ['','-italic']) {
     let svg=fs.readFileSync(path.join(SRC,f),'utf8').replace(/<metadata>[\s\S]*?<\/metadata>/g,'');
     const m=svg.match(/viewBox=['"]([\d.\s-]+)['"]/); const [,, w, h]=m[1].trim().split(/\s+/).map(Number);
     await p.setViewportSize({width:Math.ceil(w), height:Math.ceil(h)});
-    fs.writeFileSync('/tmp/raster.html',`<html><head><style>${css} html,body{margin:0;padding:0;background:transparent} svg{display:block;width:${w}px;height:${h}px}</style></head><body>${svg}</body></html>`);
+    fs.writeFileSync('/tmp/raster.html',`<html><head><meta charset="utf-8"><style>${css} html,body{margin:0;padding:0;background:transparent} svg{display:block;width:${w}px;height:${h}px}</style></head><body>${svg}</body></html>`);
     await p.goto('file:///tmp/raster.html',{waitUntil:'load'});
     await p.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)));await document.fonts.ready;});
     await p.waitForTimeout(150);
