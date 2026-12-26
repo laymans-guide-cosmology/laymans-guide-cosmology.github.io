@@ -4,7 +4,9 @@ set -e
 R=/home/user/laymans-guide-cosmology.github.io
 A=/mnt/project-files/corrections/approved-2026-12-24.json
 AD=$A:/mnt/project-files/corrections/approved-2026-12-25.json
-python3 -I scripts/applycorr2.py src/body_corr.html $A /tmp/bc_a.html
+# Symbol-font absolute-value bars (private-use U+F8F4/U+F8F5) become a plain |
+python3 -I -c "import sys;s=open(sys.argv[1],encoding='utf-8').read();open(sys.argv[2],'w',encoding='utf-8').write(s.replace(chr(0xF8F5),'|').replace(chr(0xF8F4),'|'))" src/body_corr.html /tmp/bc_0.html
+python3 -I scripts/applycorr2.py /tmp/bc_0.html $A /tmp/bc_a.html
 B=/mnt/project-files/corrections/approved-2026-12-25.json
 python3 -I scripts/applycorr2.py /tmp/bc_a.html $B /tmp/bc_b.html
 ONLY=P1,P2,P3,P4 python3 -I scripts/applycorr2.py /tmp/bc_b.html /mnt/project-files/corrections/approved-2026-12-26.json /tmp/bc_c.html   # only the keys cleared for building
@@ -22,4 +24,6 @@ cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamic
 cp book.html ../epub/book.html
 cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js $R/source/
 cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js /mnt/project-files/web-edition/build/
+# drop figure files the page no longer uses
+(cd $R && for f in fig/*; do grep -q "$f" index.html || rm -f "$f"; done)
 ~/work/private/namecheck.sh   # private pre-push check, kept outside the repo
