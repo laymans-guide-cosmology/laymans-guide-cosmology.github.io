@@ -63,11 +63,14 @@
   "review": "matches (editor's equation review 2026-12-25)"
  },
  {
-  "id": "eq-2-1-6-dup2",
-  "number": "2.1.6",
+  "id": "eq-2-1-10",
+  "number": "2.1.10",
   "original_html": "<em>r</em> ≈ 3.3(arcsec/<em>α</em>) lyr.",
   "latex": "r \\approx 3.3 ( \\text{arcsec} / \\alpha ) \\text{ lyr}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-2-1-6-dup2",
+  "number_before_renumber": "2.1.6",
+  "renumbered": "approved 2026-12-26 (W-C)"
  },
  {
   "id": "eq-2-2-1",
@@ -80,8 +83,12 @@
   "id": "eq-2-2-2",
   "number": "2.2.2",
   "original_html": "<em>∆λ</em>/<em>λ</em> = (1 + <em>v</em>/<em>c</em>)<sup>1/2</sup>/(1 –\n<em>v</em>/<em>c</em>)<sup>1/2</sup> – 1.",
-  "latex": "\\frac{\\Delta \\lambda}{\\lambda} = \\frac{( 1 + v / c )^{1/2}}{( 1 - v / c )^{1/2}} - 1.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "\\frac{\\Delta \\lambda}{\\lambda} = \\frac{\\sqrt{1 + v / c}}{\\sqrt{1 - v / c}} - 1.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "\\frac{\\Delta \\lambda}{\\lambda} = \\frac{( 1 + v / c )^{1/2}}{( 1 - v / c )^{1/2}} - 1.",
+  "latex_before_sqrt": "\\frac{\\Delta \\lambda}{\\lambda} = \\frac{( 1 + v / c )^{1/2}}{( 1 - v / c )^{1/2}} - 1.",
+  "latex_layout": "\\frac{\\Delta \\lambda}{\\lambda} = \\frac{\\sqrt{1 + v / c}}{\\sqrt{1 - v / c}} - 1.",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-2-2-3",
@@ -175,25 +182,34 @@
   "review": "matches (editor's equation review 2026-12-25)"
  },
  {
-  "id": "eq-3-2-4-dup2",
-  "number": "3.2.4",
-  "original_html": "<em>E</em>′ = (<em>H</em><sup>2</sup> –\n8<em>πGρ</em>/3)<em>r</em><sup>2</sup>/2.",
-  "latex": "{E'} = \\frac{( H^{2} - 8 \\pi G \\rho / 3 ) r^{2}}{2}.",
-  "review": "matches (editor's equation review 2026-12-25)"
- },
- {
   "id": "eq-3-2-5",
   "number": "3.2.5",
-  "original_html": "<em>H</em><sup>2</sup> – 8<em>πGρ</em>/3 =\n2<em>E</em>′<em><sub>R</sub></em>/<em>R</em><sup>2</sup>,",
-  "latex": "H^{2} - \\frac{8 \\pi G \\rho}{3} = \\frac{2 {E'}_{R}}{R^{2}},",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "original_html": "<em>E</em>′ = (<em>H</em><sup>2</sup> –\n8<em>πGρ</em>/3)<em>r</em><sup>2</sup>/2.",
+  "latex": "{E'} = \\frac{( H^{2} - 8 \\pi G \\rho / 3 ) r^{2}}{2}.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-3-2-4-dup2",
+  "number_before_renumber": "3.2.4",
+  "renumbered": "approved 2026-12-26 (W-C)"
  },
  {
   "id": "eq-3-2-6",
   "number": "3.2.6",
+  "original_html": "<em>H</em><sup>2</sup> – 8<em>πGρ</em>/3 =\n2<em>E</em>′<em><sub>R</sub></em>/<em>R</em><sup>2</sup>,",
+  "latex": "H^{2} - \\frac{8 \\pi G \\rho}{3} = \\frac{2 {E'}_{R}}{R^{2}},",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-3-2-5",
+  "number_before_renumber": "3.2.5",
+  "renumbered": "approved 2026-12-26 (W-C)"
+ },
+ {
+  "id": "eq-3-2-7",
+  "number": "3.2.7",
   "original_html": "v<em><sub>R</sub></em><sup>2</sup> – 2<em>GM</em>/<em>R</em> =\n2<em>E</em>′<em><sub>R</sub></em>,",
   "latex": "v_{R}^{2} - \\frac{2 G M}{R} = 2 {E'}_{R},",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-3-2-6",
+  "number_before_renumber": "3.2.6",
+  "renumbered": "approved 2026-12-26 (W-C)"
  },
  {
   "id": "eq-4-1-1",
@@ -311,8 +327,12 @@
   "id": "eq-5-2-2",
   "number": "5.2.2",
   "original_html": "<em>Δt</em> = <em>γΔt</em>′<b class=\"gap\"></b><em>γ</em> <span\nclass=\"math inline\">≡</span> (1 –\n<em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>)<sup>-1/2</sup> ≥\n1.",
-  "latex": "\\Delta t = \\gamma \\Delta {t'} \\qquad \\gamma \\equiv ( 1 - v^{2} / c^{2} )^{-1/2} \\ge 1.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "\\Delta t = \\gamma \\Delta {t'} \\qquad \\gamma \\equiv \\frac{1}{\\sqrt{1 - v^{2}/c^{2}}} \\ge 1.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "\\Delta t = \\gamma \\Delta {t'} \\qquad \\gamma \\equiv ( 1 - v^{2} / c^{2} )^{-1/2} \\ge 1.",
+  "latex_before_sqrt": "\\Delta t = \\gamma \\Delta {t'} \\qquad \\gamma \\equiv ( 1 - v^{2} / c^{2} )^{-1/2} \\ge 1.",
+  "latex_layout": "\\Delta t = \\gamma \\Delta {t'} \\qquad \\gamma \\equiv \\frac{1}{\\sqrt{1 - v^{2}/c^{2}}} \\ge 1.",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-5-2-3",
@@ -332,16 +352,24 @@
   "id": "eq-5-2-5",
   "number": "5.2.5",
   "original_html": "<em>f ʹ</em> = <em>γf</em>(1 – <em>v</em>/<em>c</em>) = <em>f</em>(1\n– <em>v/c</em>)<sup>1/2</sup>(1 + <em>v</em>/<em>c</em>)<sup>-1/2</sup>.",
-  "latex": "{f'} = \\gamma f ( 1 - v / c ) = f ( 1 - v / c )^{1/2} ( 1 + v / c )^{-1/2}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "{f'} = \\gamma f ( 1 - v / c ) = f\\, \\frac{\\sqrt{1 - v/c}}{\\sqrt{1 + v/c}}.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "{f'} = \\gamma f ( 1 - v / c ) = f ( 1 - v / c )^{1/2} ( 1 + v / c )^{-1/2}.",
+  "latex_before_sqrt": "{f'} = \\gamma f ( 1 - v / c ) = f ( 1 - v / c )^{1/2} ( 1 + v / c )^{-1/2}.",
+  "latex_layout": "{f'} = \\gamma f ( 1 - v / c ) = f\\, \\frac{\\sqrt{1 - v/c}}{\\sqrt{1 + v/c}}.",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-5-2-6",
   "number": "5.2.6",
   "original_html": "-1 ≤ <em>z</em> = [(1 + <em>v</em>/<em>c</em>)/(1 –\n<em>v</em>/<em>c</em>)]<sup>1/2</sup> – 1 &lt; ∞.",
-  "latex": "- 1 \\le z = [ ( 1 + v / c ) / ( 1 - v / c ) ]^{1/2} - 1 < \\infty.",
+  "latex": "-1 \\le z = \\sqrt{\\frac{1+v/c}{1-v/c}} - 1 < \\infty.",
   "corrected": "approved 2026-12-24 (item 4)",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "- 1 \\le z = [ ( 1 + v / c ) / ( 1 - v / c ) ]^{1/2} - 1 < \\infty.",
+  "latex_before_sqrt": "- 1 \\le z = [ ( 1 + v / c ) / ( 1 - v / c ) ]^{1/2} - 1 < \\infty.",
+  "latex_layout": "-1 \\le z = \\sqrt{\\frac{1+v/c}{1-v/c}} - 1 < \\infty.",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-5-2-7",
@@ -407,11 +435,14 @@
   "review": "matches (editor's equation review 2026-12-25)"
  },
  {
-  "id": "eq-5-3-2-dup2",
-  "number": "5.3.2",
+  "id": "eq-5-3-7",
+  "number": "5.3.7",
   "original_html": "<em>c</em><sup>2</sup>(<em>∆t</em><sub>0</sub>)<sup>2</sup> =\n<em>c</em><sup>2</sup>(<em>∆t</em>)<sup>2</sup> –\n(<em>∆l</em>)<sup>2</sup>.",
   "latex": "c^{2} ( \\Delta t_{0} )^{2} = c^{2} ( \\Delta t )^{2} - ( \\Delta l )^{2}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-5-3-2-dup2",
+  "number_before_renumber": "5.3.2",
+  "renumbered": "approved 2026-12-26 (W-C)"
  },
  {
   "id": "eq-5-4-1",
@@ -682,10 +713,12 @@
   "id": "eq-6-4-9",
   "number": "6.4.9",
   "original_html": "<em>a</em>/<em>a</em><sub>R0</sub> =\n(<em>t</em>/<em>t</em><sub>R0</sub>)<sup>1/2</sup><b class=\"gap\"></b><em>w</em> =\n1/3<b class=\"gap\"></b>RELATIVISTIC,",
-  "latex": "\\frac{a}{a_{\\mathrm{R}0}} = \\left( \\frac{t}{t_{\\mathrm{R}0}} \\right)^{1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
-  "latex_layout": "\\frac{a}{a_{\\mathrm{R}0}} = \\left( \\frac{t}{t_{\\mathrm{R}0}} \\right)^{1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "latex": "\\frac{a}{a_{\\mathrm{R}0}} = \\sqrt{\\frac{t}{t_{\\mathrm{R}0}}} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "latex_layout": "\\frac{a}{a_{\\mathrm{R}0}} = \\sqrt{\\frac{t}{t_{\\mathrm{R}0}}} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
   "review": "layout fixed per editor's equation review 2026-12-25 (math unchanged)",
-  "latex_before_review": "\\frac{a}{a_{\\mathrm{R}0}} = ( t / t_{\\mathrm{R}0} )^{1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},"
+  "latex_before_review": "\\frac{a}{a_{\\mathrm{R}0}} = ( t / t_{\\mathrm{R}0} )^{1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "latex_before_sqrt": "\\frac{a}{a_{\\mathrm{R}0}} = \\left( \\frac{t}{t_{\\mathrm{R}0}} \\right)^{1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-6-4-10",
@@ -718,10 +751,12 @@
   "id": "eq-6-4-13",
   "number": "6.4.13",
   "original_html": "<em>M</em><sub>R</sub>/<em>M</em><sub>R0</sub> =\n(<em>t</em>/<em>t</em><sub>R0</sub>)<sup>-1/2</sup><b class=\"gap\"></b><em>w</em> =\n1/3<b class=\"gap\"></b>RELATIVISTIC,",
-  "latex": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = \\left( \\frac{t}{t_{\\mathrm{R}0}} \\right)^{-1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
-  "latex_layout": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = \\left( \\frac{t}{t_{\\mathrm{R}0}} \\right)^{-1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "latex": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = \\sqrt{\\frac{t_{\\mathrm{R}0}}{t}} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "latex_layout": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = \\sqrt{\\frac{t_{\\mathrm{R}0}}{t}} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
   "review": "layout fixed per editor's equation review 2026-12-25 (math unchanged)",
-  "latex_before_review": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = ( t / t_{\\mathrm{R}0} )^{-1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},"
+  "latex_before_review": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = ( t / t_{\\mathrm{R}0} )^{-1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "latex_before_sqrt": "\\frac{M_{\\mathrm{R}}}{M_{\\mathrm{R}0}} = \\left( \\frac{t}{t_{\\mathrm{R}0}} \\right)^{-1/2} \\qquad w=1/3 \\qquad \\text{RELATIVISTIC},",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-6-4-14",
@@ -1048,8 +1083,12 @@
   "id": "eq-7-3-7",
   "number": "7.3.7",
   "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/16<em>πc</em><sup>2</sup>(1 +\n<em>z</em>)[2 + <em>z</em> − 2(1 + <em>z</em>)<sup>1/2</sup>]<b class=\"gap\"></b>flat\nNEWTON",
-  "latex": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 ( 1 + z )^{1/2} ]} \\qquad \\text{flat NEWTON}",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 \\sqrt{1 + z} ]} \\qquad \\text{flat NEWTON}",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 ( 1 + z )^{1/2} ]} \\qquad \\text{flat NEWTON}",
+  "latex_before_sqrt": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 ( 1 + z )^{1/2} ]} \\qquad \\text{flat NEWTON}",
+  "latex_layout": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 \\sqrt{1 + z} ]} \\qquad \\text{flat NEWTON}",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-7-3-7-c1",
@@ -1118,8 +1157,12 @@
   "id": "eq-8-4-2",
   "number": "8.4.2",
   "original_html": "<em>a</em><sub>R</sub>/<em>a</em><sub>I</sub> ≈\n(<em>t</em><sub>R</sub>/<em>t</em><sub>I</sub>)<sup>1/2</sup>.",
-  "latex": "\\frac{a_{\\mathrm{R}}}{a_{\\mathrm{I}}} \\approx ( t_{\\mathrm{R}} / t_{\\mathrm{I}} )^{1/2}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "\\frac{a_{\\mathrm{R}}}{a_{\\mathrm{I}}} \\approx \\sqrt{\\frac{t_{\\mathrm{R}}}{t_{\\mathrm{I}}}}.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "\\frac{a_{\\mathrm{R}}}{a_{\\mathrm{I}}} \\approx ( t_{\\mathrm{R}} / t_{\\mathrm{I}} )^{1/2}.",
+  "latex_before_sqrt": "\\frac{a_{\\mathrm{R}}}{a_{\\mathrm{I}}} \\approx ( t_{\\mathrm{R}} / t_{\\mathrm{I}} )^{1/2}.",
+  "latex_layout": "\\frac{a_{\\mathrm{R}}}{a_{\\mathrm{I}}} \\approx \\sqrt{\\frac{t_{\\mathrm{R}}}{t_{\\mathrm{I}}}}.",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-8-4-3",
@@ -1132,8 +1175,12 @@
   "id": "eq-8-4-4",
   "number": "8.4.4",
   "original_html": "<em>v</em><sub>R</sub>/<em>v</em><sub>I</sub> ≈\n<em>M</em><sub>R</sub>/<em>M</em><sub>I</sub> ≈\n<em>a</em><sub>I</sub>/<em>a</em><sub>R</sub> ≈\n(<em>t</em><sub>I</sub>/<em>t</em><sub>R</sub>)<sup>1/2</sup>",
-  "latex": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx \\frac{a_{\\mathrm{I}}}{a_{\\mathrm{R}}} \\approx ( t_{\\mathrm{I}} / t_{\\mathrm{R}} )^{1/2}",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx \\frac{a_{\\mathrm{I}}}{a_{\\mathrm{R}}} \\approx \\sqrt{\\frac{t_{\\mathrm{I}}}{t_{\\mathrm{R}}}}",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx \\frac{a_{\\mathrm{I}}}{a_{\\mathrm{R}}} \\approx ( t_{\\mathrm{I}} / t_{\\mathrm{R}} )^{1/2}",
+  "latex_before_sqrt": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx \\frac{a_{\\mathrm{I}}}{a_{\\mathrm{R}}} \\approx ( t_{\\mathrm{I}} / t_{\\mathrm{R}} )^{1/2}",
+  "latex_layout": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx \\frac{a_{\\mathrm{I}}}{a_{\\mathrm{R}}} \\approx \\sqrt{\\frac{t_{\\mathrm{I}}}{t_{\\mathrm{R}}}}",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-8-4-5",
@@ -1160,8 +1207,12 @@
   "id": "eq-8-4-8",
   "number": "8.4.8",
   "original_html": "<em>v</em><sub>R</sub>/<em>v</em><sub>I</sub> ≈\n<em>M</em><sub>R</sub>/<em>M</em><sub>I</sub> ≈ 3 ×\n10<sup>-23</sup><em>α</em><sub>I</sub><sup>1/2</sup>,",
-  "latex": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx 3 \\times 10^{-23} \\alpha_{\\mathrm{I}}^{1/2},",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx 3 \\times 10^{-23} \\sqrt{\\alpha_{\\mathrm{I}}},",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx 3 \\times 10^{-23} \\alpha_{\\mathrm{I}}^{1/2},",
+  "latex_before_sqrt": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx 3 \\times 10^{-23} \\alpha_{\\mathrm{I}}^{1/2},",
+  "latex_layout": "\\frac{v_{\\mathrm{R}}}{v_{\\mathrm{I}}} \\approx \\frac{M_{\\mathrm{R}}}{M_{\\mathrm{I}}} \\approx 3 \\times 10^{-23} \\sqrt{\\alpha_{\\mathrm{I}}},",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-8-4-9",
@@ -1181,9 +1232,13 @@
   "id": "eq-8-4-11",
   "number": "8.4.11",
   "original_html": "<em>H</em><sub>0</sub>/<em>H</em><sub>R</sub> ≈\n[<em>Ω<sub>R</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>4</sup>\n+\n<em>Ω<sub>M</sub></em><sub>0</sub>(<em>a</em><sub>0</sub>/<em>a</em><sub>R</sub>)<sup>3</sup>]<sup>-1/2</sup>\n≈ 4 × 10<sup>-5</sup>,",
-  "latex": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx [ \\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3} ]^{-1/2} \\approx 4 \\times 10^{-5},",
+  "latex": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx \\frac{1}{\\sqrt{\\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3}}} \\approx 4 \\times 10^{-5},",
   "corrected": "approved 2026-12-24 (item C6)",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx [ \\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3} ]^{-1/2} \\approx 4 \\times 10^{-5},",
+  "latex_before_sqrt": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx [ \\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3} ]^{-1/2} \\approx 4 \\times 10^{-5},",
+  "latex_layout": "\\frac{H_{0}}{H_{\\mathrm{R}}} \\approx \\frac{1}{\\sqrt{\\Omega_{R0} ( a_{0} / a_{\\mathrm{R}} )^{4} + \\Omega_{M0} ( a_{0} / a_{\\mathrm{R}} )^{3}}} \\approx 4 \\times 10^{-5},",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-8-4-12",
@@ -1217,8 +1272,12 @@
   "id": "eq-8-4-16",
   "number": "8.4.16",
   "original_html": "<em>a</em><sub>I</sub> ≈ 3 ×\n10<sup>-26</sup><em>α</em><sub>I</sub><sup>1/2</sup><em>a</em><sub>0</sub>.",
-  "latex": "a_{\\mathrm{I}} \\approx 3 \\times 10^{-26} \\alpha_{\\mathrm{I}}^{1/2} a_{0}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "a_{\\mathrm{I}} \\approx 3 \\times 10^{-26} \\sqrt{\\alpha_{\\mathrm{I}}} a_{0}.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "a_{\\mathrm{I}} \\approx 3 \\times 10^{-26} \\alpha_{\\mathrm{I}}^{1/2} a_{0}.",
+  "latex_before_sqrt": "a_{\\mathrm{I}} \\approx 3 \\times 10^{-26} \\alpha_{\\mathrm{I}}^{1/2} a_{0}.",
+  "latex_layout": "a_{\\mathrm{I}} \\approx 3 \\times 10^{-26} \\sqrt{\\alpha_{\\mathrm{I}}} a_{0}.",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {
   "id": "eq-8-4-17",
@@ -1231,7 +1290,11 @@
   "id": "eq-8-4-18",
   "number": "8.4.18",
   "original_html": "<em>a</em><sub>I</sub> ≈ 1 ×\n10<sup>-14</sup><em>α</em><sub>I</sub><sup>1/2</sup><em>β</em><sub>0</sub>\nlyr ≈ 100<em>α</em><sub>I</sub><sup>1/2</sup><em>β</em><sub>0</sub>\nm,",
-  "latex": "a_{\\mathrm{I}} \\approx 1 \\times 10^{-14} \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ lyr } \\approx 100 \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ m},",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "latex": "a_{\\mathrm{I}} \\approx 1 \\times 10^{-14} \\sqrt{\\alpha_{\\mathrm{I}}} \\beta_{0} \\text{ lyr } \\approx 100 \\sqrt{\\alpha_{\\mathrm{I}}} \\beta_{0} \\text{ m},",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "latex_before_review": "a_{\\mathrm{I}} \\approx 1 \\times 10^{-14} \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ lyr } \\approx 100 \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ m},",
+  "latex_before_sqrt": "a_{\\mathrm{I}} \\approx 1 \\times 10^{-14} \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ lyr } \\approx 100 \\alpha_{\\mathrm{I}}^{1/2} \\beta_{0} \\text{ m},",
+  "latex_layout": "a_{\\mathrm{I}} \\approx 1 \\times 10^{-14} \\sqrt{\\alpha_{\\mathrm{I}}} \\beta_{0} \\text{ lyr } \\approx 100 \\sqrt{\\alpha_{\\mathrm{I}}} \\beta_{0} \\text{ m},",
+  "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  }
 ]

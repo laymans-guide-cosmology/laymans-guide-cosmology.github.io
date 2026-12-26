@@ -82,6 +82,11 @@ for k, it in json.load(open(corr))['approved'].items():
     hits = [m.start() for m in re.finditer(re.escape(o), text)]
     if not hits:  # the manuscript writes minus signs as en dashes, primes sometimes as '
         hits = [m.start() for m in re.finditer(re.escape(o.translate(DASH)), text.translate(DASH))]
+    alln = it.get('all_occurrences')
+    if alln and len(hits) == alln and o.replace(' ', '').isalpha() and n.replace(' ', '').isalpha():
+        # a plain word replaced everywhere it occurs (count checked against the approval)
+        s = re.sub(r'(?<![A-Za-z])' + re.escape(o) + r'(?![A-Za-z])', n, s)
+        print(f'ok {k} (x{alln})', file=sys.stderr); continue
     if len(hits) != 1:
         print(f'MISMATCH {k}: found {len(hits)}', file=sys.stderr); bad += 1; continue
     p = 0
