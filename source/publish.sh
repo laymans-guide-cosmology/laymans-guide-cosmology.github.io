@@ -3,10 +3,13 @@
 set -e
 R=/home/user/laymans-guide-cosmology.github.io
 A=/mnt/project-files/corrections/approved-2026-12-24.json
-python3 -I scripts/applycorr2.py src/body_corr.html $A src/body_corr2.html
-PUBLIC=1 APPROVED=$A ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
+AD=$A:/mnt/project-files/corrections/approved-2026-12-25.json
+python3 -I scripts/applycorr2.py src/body_corr.html $A /tmp/bc_a.html
+B=/mnt/project-files/corrections/approved-2026-12-25.json
+if [ -f $B ]; then python3 -I scripts/applycorr2.py /tmp/bc_a.html $B src/body_corr2.html; else cp /tmp/bc_a.html src/body_corr2.html; fi
+PUBLIC=1 APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
-APPROVED=$A python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
+APPROVED=$AD python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
 python3 -I scripts/mkepub.py ebuild/pre.html ebuild/book.html
 cd ebuild
 for f in $(grep -o 'fig/d-[0-9-]*\.svg' book.html | sort -u); do

@@ -114,7 +114,7 @@ if AJ:
 AP = os.environ.get('APPROVED')
 if AP:
     fdir = os.path.join(os.path.dirname(out), 'fig')
-    for n, rel in json.load(open(AP)).get('approved_drawings', {}).items():
+    for n, rel in [kv for f in AP.split(':') if os.path.exists(f) for kv in json.load(open(f)).get('approved_drawings', {}).items()]:
         src = os.path.join('/mnt/project-files', rel)
         sv = open(src, encoding='utf-8').read()
         sv = re.sub(r'<metadata>.*?</metadata>', '', sv, flags=re.S)
