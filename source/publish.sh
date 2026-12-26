@@ -33,8 +33,8 @@ python3 -I ../scripts/epubmath.py restore book.html cosmology.epub
 cp cosmology.epub $R/downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub
 cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamics of Cosmology.epub"
 cp book.html ../epub/book.html
-cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py $R/source/
-cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py /mnt/project-files/web-edition/build/
+cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py scripts/contact.html $R/source/
+cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py scripts/contact.html /mnt/project-files/web-edition/build/
 # drop figure files the page no longer uses
 (cd $R && for f in fig/*; do grep -q "$f" index.html || rm -f "$f"; done)
 ~/work/private/namecheck.sh   # private pre-push check, kept outside the repo

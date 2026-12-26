@@ -184,17 +184,46 @@ def eqsplit(inner):
             res.append(f'<p>{s}</p>')
     return res
 
+# Short text alternatives (site text, not the book's): the figcaption carries the full caption, so the alt says
+# what the picture shows. Figures whose pictures hold information the caption leaves out get their own description.
+ALT = {
+    '1.2.2': 'Galaxy types arranged as a tuning fork: four ellipticals, from round to elongated, lead to a lenticular galaxy, '
+             'which branches into four spirals (top) and four barred spirals (bottom).',
+    '3.1.1': 'Plot of relative size against relative time from 0 to 2. With more than enough impetus the size grows almost in a straight line, '
+             'reaching about 4; with just enough impetus it grows ever more slowly, to about 2.8; with too little impetus it rises to 1 '
+             'at time 1 and falls back to 0 at time 2.',
+    '6.4.1': 'Plot of a(t)/a0 from 0 to 1.5 against time t from 0 to 20 billion years. Our Universe (blue) starts at 0, follows the NEWTONIAN '
+             'curve (orange) at early times, passes 1 today at 13.8 billion years, and later bends upward toward the DARK curve (green), '
+             'which starts at 0.5.',
+    '7.2.1': 'Log-log plot of normalized angular size [c/(H0 D)] θ, from 1 to 100, against redshift z from 0.01 to 10. All four models fall '
+             'together until z is about 0.5. Then flat NEWTONIAN and ΛCDM reach a minimum near z = 1 and rise again, while KINEMATIC '
+             'levels off near 2 and flat DARK keeps falling toward 1.',
+    '7.3.1': 'Log-log plot of LH0²/(4πc²Φ), from 0.0001 to 10,000, against redshift z from 0.01 to 10. All four models rise together '
+             'until z is about 0.5, then spread: flat DARK highest, then KINEMATIC, ΛCDM and flat NEWTONIAN lowest.',
+    '7.3.2': 'Log-log plot of LH0²/(4πc²Φ) against redshift z from 0.01 to about 2 for 1,590 exploding stars from the Pantheon+ '
+             'observations. The points lie tightly along the best-fitting ΛCDM line.',
+    '9.1': 'Plot of the microwave background power spectrum from the Planck satellite against multipole from 2 to 2,500 '
+           '(angular scale about 180° divided by the multipole). The measurements follow the ΛCDM best fit: a high first peak of '
+           'about 5,800 μK² near multipole 220, smaller peaks after it, and a slow fall toward 2,500.',
+}
+def short_alt(t):
+    t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'^Figure\s+[\d.]+\.?\s*', '', t)
+    m = re.match(r'(.+?[.!?])(\s|$)', t)
+    t = m.group(1) if m and len(m.group(1)) > 25 else t
+    return t if len(t) <= 400 else t[:t.rfind(' ', 0, 400)] + '…'
 if TS: apply_two_styles()
 for kind, b in items:
     if kind == 'fig':
         num, img, cap = b
         fid = 'fig-' + num.replace('.', '-')
-        alt = html.escape(re.sub(r'\s+', ' ', text(cap)))[:300]
+        alt = html.escape(ALT.get(num) or short_alt(text(cap)))
         a = ASSETS.get(FIGMAP.get(num, num))  # renumbered figures keep their old asset keys
         if a and a['kind'] == 'photo':
             pic = f'<div class="photo-plate"><img src="{a["src"]}" alt="{alt}" loading="lazy" width="{a["w"]}" height="{a["h"]}"></div>'
             cls = ' photo'
-            cap += f'<small class="credit">{html.escape(a["credit"])} · <a href="{html.escape(a["url"])}">source</a></small>'
+            host = re.sub(r'^https?://(www\.)?([^/]+).*', r'\2', a['url'])
+            cap += f'<small class="credit">{html.escape(a["credit"])} · <a href="{html.escape(a["url"])}" aria-label="Source of Figure {num} ({html.escape(host)})">source</a></small>'
             CREDITS.append((num, a))
         elif a and a['kind'] == 'drawing':
             pic = f'<div class="photo-plate drawing"><img src="{a["src"]}" alt="{alt}" loading="lazy" width="{a["w"]}" height="{a["h"]}"></div>'

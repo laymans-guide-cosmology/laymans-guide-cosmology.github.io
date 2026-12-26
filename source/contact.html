@@ -24,8 +24,10 @@
 <script>
 {
 const f=document.getElementById('cf'),m=document.getElementById('cfmsg'),b=document.getElementById('cf-send');
+f.message.addEventListener('input',()=>{f.message.removeAttribute('aria-invalid');f.message.removeAttribute('aria-describedby')});
 f.addEventListener('submit',async e=>{e.preventDefault();
-if(!f.message.value.trim()){m.textContent='Please write a note first.';f.message.focus();return}
+if(!f.message.value.trim()){m.textContent='Please write a note first.';f.message.setAttribute('aria-invalid','true');f.message.setAttribute('aria-describedby','cfmsg');f.message.focus();return}
+f.message.removeAttribute('aria-invalid');f.message.removeAttribute('aria-describedby');
 b.disabled=true;m.textContent='Sending…';
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json();
 if(j.success){f.reset();m.textContent='Thank you. Your note has been sent to the editors.'}else{m.textContent='It did not send: '+(j.message||'please try again.')}}

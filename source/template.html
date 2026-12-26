@@ -22,7 +22,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Newsreader,Georgia,serif;overflow-x:clip}
 a{color:var(--star)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a:focus-visible,button:focus-visible,.eq:focus-visible,.scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
 .ui{font-family:Inter,system-ui,sans-serif}
 .band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
@@ -53,7 +53,12 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;mar
 .btn:hover{filter:brightness(1.08)}
 .pd{margin-top:26px;font:14px Inter,system-ui,sans-serif;color:var(--soft)}
 .pd b{color:var(--ink)}
-.skylabel{position:absolute;right:max(5vw,16px);top:76px;font:13px Inter,system-ui,sans-serif;color:var(--soft);max-width:30ch;text-align:right}
+.skylabel{position:absolute;right:max(5vw,16px);top:76px;font:13px Inter,system-ui,sans-serif;color:var(--soft);max-width:30ch;text-align:right;text-shadow:0 0 6px #06050b,0 0 2px #06050b,0 0 12px #06050b}
+#skypause{position:absolute;right:max(5vw,16px);bottom:18px;z-index:2;font:13px Inter,system-ui,sans-serif;color:var(--ink);background:rgba(20,18,31,.75);border:1px solid #807a99;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--panel);color:var(--ink);padding:10px 16px;border-radius:8px;border:1px solid #807a99}.skip:focus{top:12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#bar nav a{flex:none;white-space:nowrap}
+@media(max-width:400px){#bar .brand .long{display:none}}
 @media(max-width:700px){.skylabel{display:none}}
 
 /* facts */
@@ -144,7 +149,8 @@ td p,th p{margin:0!important}
 #write h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px}
 form.cf{display:grid;gap:14px;font-family:Inter,system-ui,sans-serif}
 form.cf label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
-form.cf input,form.cf textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+form.cf ::placeholder{color:var(--soft);opacity:1}
+form.cf input,form.cf textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #807a99;border-radius:10px;padding:12px 14px;min-height:48px}
 form.cf textarea{min-height:170px;resize:vertical}
 form.cf .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 form.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -168,10 +174,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </style>
 </head>
 <body>
-<div id="bar"><div class="wrap"><a class="brand" href="#hero">A Layman's Guide to the Dynamics of Cosmology</a><nav><a href="#contents" class="hide">Contents</a><a href="#read">Read</a><a href="#order">Hardcover</a><a href="#free" class="hide">Free use</a></nav></div><div id="prog"></div></div>
+<a class="skip" href="#read">Skip to the book</a>
+<header id="bar"><div class="wrap"><a class="brand" href="#hero">A Layman's Guide<span class="long"> to the Dynamics of Cosmology</span></a><nav aria-label="Site"><a href="#contents" class="hide">Contents</a><a href="#read">Read</a><a href="#order">Hardcover</a><a href="#free" class="hide">Free use</a></nav></div><div id="prog"></div></header>
+<main>
 
 <section id="hero">
 <canvas id="sky" aria-hidden="true"></canvas>
+<button id="skypause" type="button" aria-pressed="false">Pause animation</button>
 <p class="skylabel">Every galaxy recedes from every other, faster the farther it is: Hubble's law, chapter 2.</p>
 <div class="wrap">
 <p class="ded">In honor of Lucretius</p>
@@ -196,9 +205,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></section>
 
 <section id="read" class="band"><div class="reader">
-<aside id="side" aria-label="Chapters"><div class="tools"><span>Text size</span><button id="fsm" aria-label="Smaller text">A−</button><button id="fsp" aria-label="Larger text">A+</button></div><div id="sidelist"></div></aside>
+<aside id="side" aria-label="Chapters"><div class="tools"><span id="tsl">Text size</span><span role="group" aria-labelledby="tsl"><button id="fsm">A−<span class="vh"> smaller text</span></button><button id="fsp">A+<span class="vh"> larger text</span></button></span></div><div id="sidelist"></div></aside>
 <article id="book">
-<div class="mtools"><span>Text size</span><button id="fsm2" aria-label="Smaller text">A−</button><button id="fsp2" aria-label="Larger text">A+</button></div>
+<div class="mtools"><span id="tsl2">Text size</span><span role="group" aria-labelledby="tsl2"><button id="fsm2">A−<span class="vh"> smaller text</span></button><button id="fsp2">A+<span class="vh"> larger text</span></button></span><span id="fsnote" class="vh" aria-live="polite"></span></div>
 %%BOOK%%
 </article>
 </div></section>
@@ -261,6 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></section>
 
 %%CONTACT%%
+</main>
 <footer><div class="wrap"><span>A Layman's Guide to the Dynamics of Cosmology · Author anonymous</span><span>Dedicated to the public domain under <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></span></div></footer>
 
 <script>
@@ -275,7 +285,15 @@ const book=document.getElementById('book');
 let fs=17;try{fs=+localStorage.getItem('fs')||17}catch(e){}
 const setFs=v=>{fs=Math.max(15,Math.min(23,v));book.style.setProperty('--fs',fs+'px');try{localStorage.setItem('fs',fs)}catch(e){}};
 setFs(fs);
-for(const[id,d]of[['fsm',-1],['fsp',1],['fsm2',-1],['fsp2',1]])document.getElementById(id).addEventListener('click',()=>setFs(fs+d));
+let fsUser=false;const fsNote=document.getElementById('fsnote');
+for(const[id,d]of[['fsm',-1],['fsp',1],['fsm2',-1],['fsp2',1]])document.getElementById(id).addEventListener('click',()=>{setFs(fs+d);fsNote.textContent='Text size '+fs+' pixels'});
+
+// wide equations and tables that scroll sideways get a keyboard stop and a name
+const markScroll=()=>{for(const e of document.querySelectorAll('.eq,.scroll')){const o=e.scrollWidth>e.clientWidth+1;
+if(o){e.tabIndex=0;e.setAttribute('role','group');const n=e.querySelector(':scope>i');e.setAttribute('aria-label',e.classList.contains('eq')?(n?'Equation '+n.textContent.replace(/[()]/g,''):'Equation'):'Table')}
+else if(e.hasAttribute('tabindex')){e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}}};
+markScroll();addEventListener('resize',()=>{clearTimeout(markScroll.t);markScroll.t=setTimeout(markScroll,200)});
+addEventListener('load',markScroll);
 
 // progress + current chapter
 const prog=document.getElementById('prog'),chaps=[...document.querySelectorAll('#book .chap')],links=[...document.querySelectorAll('#sidelist a')];
@@ -305,10 +323,13 @@ ctx.save();ctx.translate(x,y);ctx.rotate(q.rot);ctx.scale(1,q.tilt);
 const gg=ctx.createRadialGradient(0,0,0,0,0,sz*2.6);gg.addColorStop(0,`rgba(${q.hue},${al})`);gg.addColorStop(.35,`rgba(${q.hue},${al*.35})`);gg.addColorStop(1,`rgba(${q.hue},0)`);
 ctx.fillStyle=gg;ctx.beginPath();ctx.arc(0,0,sz*2.6,0,Math.PI*2);ctx.fill();ctx.restore();}
 };
-let last=performance.now(),vis=true;
+let last=performance.now(),vis=true,paused=false;try{paused=localStorage.getItem('skypause')==='1'}catch(e){}
+const pb=document.getElementById('skypause');
+const setP=v=>{paused=v;pb.setAttribute('aria-pressed',v);pb.textContent=v?'Play animation':'Pause animation';try{localStorage.setItem('skypause',v?'1':'0')}catch(e){}};
+if(still)pb.hidden=true;else{setP(paused);pb.addEventListener('click',()=>setP(!paused))}
 new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
-const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(vis)draw(dt);requestAnimationFrame(loop)};
-if(still)draw(0);else requestAnimationFrame(loop);
+const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(vis&&!paused)draw(dt);requestAnimationFrame(loop)};
+if(still||paused)draw(0);if(!still)requestAnimationFrame(loop);
 }
 </script>
 </body>
