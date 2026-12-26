@@ -17,7 +17,8 @@ python3 -I scripts/inlinemath.py /tmp/bc_c.html /mnt/project-files/corrections/s
 # formula readability (2026-12-26): inline layouts, then upright letter styles; displayed layouts come from equations.json
 FR=/mnt/project-files/corrections/formula-readability-2026-12-26
 python3 -I scripts/inlinemath.py /tmp/bc_d.html $FR/approved.json /tmp/bc_e.html
-python3 -I scripts/letters.py /tmp/bc_e.html $FR/approved-letters.json src/body_corr2.html
+python3 -I scripts/letters.py /tmp/bc_e.html $FR/approved-letters.json /tmp/bc_f.html
+python3 -I scripts/parens.py /tmp/bc_f.html $FR/approved-parentheses.json src/body_corr2.html
 PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
 TWOSTYLE=epub APPROVED=$AD python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
@@ -32,8 +33,8 @@ python3 -I ../scripts/epubmath.py restore book.html cosmology.epub
 cp cosmology.epub $R/downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub
 cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamics of Cosmology.epub"
 cp book.html ../epub/book.html
-cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py $R/source/
-cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py /mnt/project-files/web-edition/build/
+cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py $R/source/
+cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py /mnt/project-files/web-edition/build/
 # drop figure files the page no longer uses
 (cd $R && for f in fig/*; do grep -q "$f" index.html || rm -f "$f"; done)
 ~/work/private/namecheck.sh   # private pre-push check, kept outside the repo
