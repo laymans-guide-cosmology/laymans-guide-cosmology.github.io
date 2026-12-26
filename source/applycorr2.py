@@ -2,7 +2,7 @@
 Matching is done on the visible text (tags removed, entities decoded, <sup>2</sup> read as ²,
 <sup>3</sup> as ³, other <sup>x</sup> as ^(x), <sub>x</sub> as _x, whitespace collapsed). Only the characters that differ between old and
 new are replaced in the HTML, so the surrounding markup is kept."""
-import json, re, sys, html
+import json, re, sys, html, os
 src, corr, out = sys.argv[1:4]
 s = open(src, encoding='utf-8').read()
 SUP = {'2': '²', '3': '³'}
@@ -70,7 +70,9 @@ HTML_NEW = {
     'C6': ('<sup>3</sup>]<sup>-1/2</sup>\n≈ 5 × 10<sup>-5</sup>,', '<sup>3</sup>]<sup>-1/2</sup>\n≈ 4 × 10<sup>-5</sup>,'),
 }
 FORCE = {'6', '7b', '8', 'A', 'B1', 'C2', 'C4', 'C6'}  # the visible-text form of these differs from the JSON (a_S_0), so use the markup pair directly
+ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))
 for k, it in json.load(open(corr))['approved'].items():
+    if ONLY and k not in ONLY: continue
     o = ' '.join(it['old'].split()); n = ' '.join(it['new'].split())
     if k in FORCE:
         old_html, new_html = HTML_NEW[k]
@@ -95,8 +97,10 @@ for k, it in json.load(open(corr))['approved'].items():
     ins = html.escape(n[p:len(n) - q], quote=False)
     if b > a:
         hs, he = pos[a][0], pos[b - 1][1]
-    else:
+    else:  # pure insertion: attach it to the end of the text before it, inside the same element
         hs = he = pos[a][0]
+        if a > 0 and re.search(r'</?(p|div|li|figcaption|h\d|blockquote)\b', s[pos[a - 1][1]:pos[a][0]]):
+            hs = he = pos[a - 1][1]  # do not let an insertion fall outside its paragraph
     for t in ('sup', 'sub'):  # take the whole tag group when the range starts or ends on one
         if b > a and text[a] in SS and s[hs - 5:hs] == f'<{t}>': hs -= 5
         if b > a and text[b - 1] in SS and s[he:he + 6] == f'</{t}>': he += 6

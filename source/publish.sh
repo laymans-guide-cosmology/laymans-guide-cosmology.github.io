@@ -6,10 +6,12 @@ A=/mnt/project-files/corrections/approved-2026-12-24.json
 AD=$A:/mnt/project-files/corrections/approved-2026-12-25.json
 python3 -I scripts/applycorr2.py src/body_corr.html $A /tmp/bc_a.html
 B=/mnt/project-files/corrections/approved-2026-12-25.json
-if [ -f $B ]; then python3 -I scripts/applycorr2.py /tmp/bc_a.html $B src/body_corr2.html; else cp /tmp/bc_a.html src/body_corr2.html; fi
-PUBLIC=1 APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
+python3 -I scripts/applycorr2.py /tmp/bc_a.html $B /tmp/bc_b.html
+ONLY=P1,P2,P3,P4 python3 -I scripts/applycorr2.py /tmp/bc_b.html /mnt/project-files/corrections/approved-2026-12-26.json /tmp/bc_c.html   # only the keys cleared for building
+python3 -I scripts/inlinemath.py /tmp/bc_c.html /mnt/project-files/corrections/square-roots-2026-12-26/square-roots-v2.json src/body_corr2.html
+PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
-APPROVED=$AD python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
+TWOSTYLE=epub APPROVED=$AD python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
 python3 -I scripts/mkepub.py ebuild/pre.html ebuild/book.html
 cd ebuild
 for f in $(grep -o 'fig/d-[0-9-]*\.svg' book.html | sort -u); do
@@ -18,6 +20,6 @@ pandoc book.html -f html -o cosmology.epub --metadata-file meta.yaml --css epub.
 cp cosmology.epub $R/downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub
 cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamics of Cosmology.epub"
 cp book.html ../epub/book.html
-cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html $R/source/
-cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html /mnt/project-files/web-edition/build/
+cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js $R/source/
+cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js /mnt/project-files/web-edition/build/
 ~/work/private/namecheck.sh   # private pre-push check, kept outside the repo

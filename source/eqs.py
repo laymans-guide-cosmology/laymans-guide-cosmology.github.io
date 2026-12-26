@@ -1,4 +1,4 @@
-import re, json, sys, subprocess, os
+import re, json, sys, subprocess, os, html
 sys.path.insert(0, os.path.dirname(__file__))
 import tolatex
 page, outjson, outpage = sys.argv[1:4]
@@ -23,7 +23,13 @@ if os.path.exists(SHARED):
     lay = {x['id']: x['latex_layout'] for x in json.load(open(SHARED, encoding='utf-8')) if x.get('latex_layout')}
     for e in eqs:
         if e['id'] in lay: e['latex'] = lay[e['id']]
-json.dump(eqs, open(outjson, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# approved inline math (marked by inlinemath.py) is rendered inline with KaTeX
+inl = []
+def grab_inl(m):
+    inl.append({'id': 'inl-%d' % (len(inl) + 1), 'number': '', 'latex': html.unescape(m.group(1)), 'display': False})
+    return '@@IN%d@@' % len(inl)
+s2 = re.sub(r'<span class="im" data-tex="([^"]*)">.*?</span>', grab_inl, s2, flags=re.S)
+json.dump(eqs + inl, open(outjson, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'render.js'), os.path.expanduser('~/work/katex'), outjson, '/tmp/rendered.json'], check=True)
 R = {r['id']: r for r in json.load(open('/tmp/rendered.json'))}
 errs = [(r['id'], r['err']) for r in R.values() if r['err']]
@@ -31,6 +37,9 @@ for n, e in enumerate(eqs, 1):
     r = R[e['id']]
     num = f'<i>({e["number"]})</i>' if e['number'] else ''
     s2 = s2.replace('@@EQ%d@@' % n, f'<div class="eq" id="{e["id"]}">{r["html"]}{num}</div>', 1)
+for n, e in enumerate(inl, 1):
+    r = R[e['id']]
+    s2 = s2.replace('@@IN%d@@' % n, f'<span class="im">{r["html"]}</span>', 1)
 open(outpage, 'w', encoding='utf-8').write(s2)
 print(len(eqs), 'equations;', len(errs), 'errors', file=sys.stderr)
 for e in errs: print(e, file=sys.stderr)

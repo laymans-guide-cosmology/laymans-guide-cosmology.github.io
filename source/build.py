@@ -111,6 +111,28 @@ if AJ:
             open(os.path.join(fdir, dst), 'w', encoding='utf-8').write(sv)
             note = 'Redrawn as vector art from the manuscript\'s original. Draft, awaiting the editor\'s review.' if 'redrawn' in v.get('status', '') else 'New plot of published data, added for this edition. Draft, awaiting the editor\'s review.'
             ASSETS[n] = {'kind': 'svg', 'src': 'fig/' + dst, 'note': note}
+TS = os.environ.get('TWOSTYLE')  # 'web' (night-sky drawings) or 'epub' (ivory engraved drawings)
+TSJ = '/mnt/project-files/corrections/approved-2026-12-26.json'
+FIGS2 = os.path.expanduser('~/work/figs2')
+def apply_two_styles():
+    import shutil
+    from PIL import Image
+    fdir = os.path.join(os.path.dirname(out), 'fig')
+    for n, v in json.load(open(TSJ)).get('approved_drawings_two_styles', {}).items():
+        slug = n.replace('.', '-')
+        if TS == 'web' and v['coffee_table'].endswith('.jpg'):
+            src = os.path.join(FIGS2, 'web', n + '-photo.jpg'); dst = 'photo-%s.jpg' % slug
+            shutil.copy(src, os.path.join(fdir, dst)); w, h = Image.open(src).size
+            lic = v.get('license', 'CC BY 4.0'); url = re.search(r'https://\S+?(?=[;,\s]|$)', lic).group(0)
+            ASSETS[n] = {'kind': 'photo', 'src': 'fig/' + dst, 'w': w, 'h': h,
+                         'credit': 'Credit: %s, CC BY 4.0' % v['credit'],
+                         'long': 'Galaxy types arranged as a tuning fork. Credit: %s. ESA/Hubble, CC BY 4.0, %s (cropped, type names added)' % (v['credit'], url),
+                         'url': url, 'license': 'CC BY 4.0'}
+            continue
+        ext = 'webp' if TS == 'web' else 'jpg'
+        src = os.path.join(FIGS2, TS, '%s.%s' % (n, ext)); dst = '%s-%s.%s' % ('night' if TS == 'web' else 'ivory', slug, ext)
+        shutil.copy(src, os.path.join(fdir, dst)); w, h = Image.open(src).size
+        ASSETS[n] = {'kind': 'drawing', 'src': 'fig/' + dst, 'w': w, 'h': h}
 AP = os.environ.get('APPROVED')
 if AP:
     fdir = os.path.join(os.path.dirname(out), 'fig')
@@ -161,6 +183,7 @@ def eqsplit(inner):
             res.append(f'<p>{s}</p>')
     return res
 
+if TS: apply_two_styles()
 for kind, b in items:
     if kind == 'fig':
         num, img, cap = b
@@ -172,6 +195,9 @@ for kind, b in items:
             cls = ' photo'
             cap += f'<small class="credit">{html.escape(a["credit"])} · <a href="{html.escape(a["url"])}">source</a></small>'
             CREDITS.append((num, a))
+        elif a and a['kind'] == 'drawing':
+            pic = f'<div class="photo-plate drawing"><img src="{a["src"]}" alt="{alt}" loading="lazy" width="{a["w"]}" height="{a["h"]}"></div>'
+            cls = ' drawing'
         elif a and a['kind'] == 'svg':
             pic = f'<div class="plate"><img src="{a["src"]}" alt="{alt}" loading="lazy"></div>'
             cls = ''
