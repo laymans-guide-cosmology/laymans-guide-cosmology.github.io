@@ -13,20 +13,27 @@ C=/mnt/project-files/corrections/approved-2026-12-26.json
 # cleared for building: P1-P4 and batch 4 (W-), except the renumberings W-C*, which renumber.py applies
 ONLY=$(python3 -I -c "import json,sys;print(','.join(k for k in json.load(open(sys.argv[1]))['approved'] if k[0]=='P' or (k.startswith('W-') and not k.startswith(('W-C','W-E')))))" $C) python3 -I scripts/applycorr2.py /tmp/bc_b.html $C /tmp/bc_c0.html
 python3 -I scripts/renumber.py /tmp/bc_c0.html $C /tmp/bc_c.html
-python3 -I scripts/inlinemath.py /tmp/bc_c.html /mnt/project-files/corrections/square-roots-2026-12-26/square-roots-v2.json src/body_corr2.html
+python3 -I scripts/inlinemath.py /tmp/bc_c.html /mnt/project-files/corrections/square-roots-2026-12-26/square-roots-v2.json /tmp/bc_d.html
+# formula readability (2026-12-26): inline layouts, then upright letter styles; displayed layouts come from equations.json
+FR=/mnt/project-files/corrections/formula-readability-2026-12-26
+python3 -I scripts/inlinemath.py /tmp/bc_d.html $FR/approved.json /tmp/bc_e.html
+python3 -I scripts/letters.py /tmp/bc_e.html $FR/approved-letters.json src/body_corr2.html
 PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
 TWOSTYLE=epub APPROVED=$AD python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
-python3 -I scripts/mkepub.py ebuild/pre.html ebuild/book.html
+EQ_OUTPUT=mathml python3 -I scripts/eqs.py ebuild/pre.html /tmp/eq_ep.json ebuild/pre_mm.html
+python3 -I scripts/mkepub.py ebuild/pre_mm.html ebuild/book.html; rm ebuild/pre_mm.html
 cd ebuild
 for f in $(grep -o 'fig/d-[0-9-]*\.svg' book.html | sort -u); do
   n=$(basename $f .svg | sed 's/^d-//; s/-/./g'); convert /mnt/project-files/figures/proposed-2026-12-24/fig-$n.png -strip ${f%.svg}.png; sed -i "s|$f|${f%.svg}.png|" book.html; done
+python3 -I ../scripts/epubmath.py hide book.html
 pandoc book.html -f html -o cosmology.epub --metadata-file meta.yaml --css epub.css --epub-cover-image cover.jpg --toc --split-level=1 --resource-path=.
+python3 -I ../scripts/epubmath.py restore book.html cosmology.epub
 cp cosmology.epub $R/downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub
 cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamics of Cosmology.epub"
 cp book.html ../epub/book.html
-cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py $R/source/
-cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py /mnt/project-files/web-edition/build/
+cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py $R/source/
+cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py /mnt/project-files/web-edition/build/
 # drop figure files the page no longer uses
 (cd $R && for f in fig/*; do grep -q "$f" index.html || rm -f "$f"; done)
 ~/work/private/namecheck.sh   # private pre-push check, kept outside the repo

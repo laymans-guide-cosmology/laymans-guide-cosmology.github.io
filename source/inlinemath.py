@@ -19,12 +19,46 @@ def project(h):
         if m:
             chars.append(html.unescape(m.group(0))); pos.append((i, i + m.end())); i += m.end(); continue
         if not h[i].isspace():
-            chars.append(h[i].replace('–', '-').replace('−', '-')); pos.append((i, i + 1))
+            chars.append(h[i].replace('–', '-').replace('−', '-').replace('\u2126', 'Ω')); pos.append((i, i + 1))
         i += 1
     return ''.join(chars), pos
 
+REP = {r'\pi': 'π', r'\Omega': 'Ω', r'\lambda': 'λ', r'\theta': 'θ', r'\Delta': 'Δ', r'\Phi': 'Φ', r'\cos': 'cos',
+       r'\approx': '≈', r'\times': '×', r'\surd': '√', r'\,': ''}
+def vis(l):
+    l = re.sub(r'\\text\{([^}]*)\}', r'\1', l)
+    for k, v in REP.items(): l = l.replace(k, v)
+    return re.sub(r'\s+', '', l.replace('{', '').replace('}', '')).replace('–', '-')
+spec_d = json.load(open(spec, encoding='utf-8'))
+if 'approved' in spec_d:  # formula-readability file: inline entries carry only LaTeX; wrap every prose occurrence
+    for x in spec_d['approved']:
+        if not x.get('inline'): continue
+        want = vis(x['old_latex']); n = 0
+        text, pos = project(s)
+        def prev_char(i):
+            t = s[:i]
+            while True:
+                t2 = re.sub(r'<[^>]+>$', '', t)
+                if t2 == t: return t[-1:] if t else ''
+                t = t2
+        hits = [m.start() for m in re.finditer(re.escape(want), text)]
+        for a in reversed(hits):
+            b = a + len(want); hs, he = pos[a][0], pos[b - 1][1]
+            if prev_char(hs).isalpha(): continue      # part of a longer expression, e.g. LA/4πr² in (2.1.1)
+            while True:
+                m2 = re.match(r'</(em|sub|sup)>', s[he:])
+                if not m2: break
+                he += m2.end()
+            while True:
+                m2 = re.search(r'<(em|sub|sup)>$', s[:hs])
+                if not m2: break
+                hs = m2.start()
+            s = s[:hs] + f'<span class="im" data-tex="{html.escape(x["new_latex"])}">' + s[hs:he] + '</span>' + s[he:]
+            n += 1
+        print(f'inline {x["id"]}: {n}', file=sys.stderr)
+    open(out, 'w', encoding='utf-8').write(s); sys.exit(0)
 bad = 0
-for sec, h, tex in json.load(open(spec, encoding='utf-8'))['inl']:
+for sec, h, tex in spec_d['inl']:
     want, _ = project(h.replace('<i>', '<em>').replace('</i>', '</em>'))
     text, pos = project(s)
     hits = [m.start() for m in re.finditer(re.escape(want), text)]

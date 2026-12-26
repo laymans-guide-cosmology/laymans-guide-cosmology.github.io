@@ -29,14 +29,40 @@ def grab_inl(m):
     inl.append({'id': 'inl-%d' % (len(inl) + 1), 'number': '', 'latex': html.unescape(m.group(1)), 'display': False})
     return '@@IN%d@@' % len(inl)
 s2 = re.sub(r'<span class="im" data-tex="([^"]*)">.*?</span>', grab_inl, s2, flags=re.S)
-json.dump(eqs + inl, open(outjson, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# side notes after a top-level \qquad become their own pieces, so on a narrow screen they drop below the formula
+def split_qquad(t):
+    parts, depth, env, lr, last = [], 0, 0, 0, 0
+    for m in re.finditer(r'\\qquad|\\begin|\\end|\\left|\\right|[{}]', t):
+        g = m.group(0)
+        if g == '{': depth += 1
+        elif g == '}': depth -= 1
+        elif g == '\\begin': env += 1
+        elif g == '\\end': env -= 1
+        elif g == '\\left': lr += 1
+        elif g == '\\right': lr -= 1
+        elif depth == 0 and env == 0 and lr == 0:
+            parts.append(t[last:m.start()].strip()); last = m.end()
+    parts.append(t[last:].strip())
+    return [p for p in parts if p]
+pieces = []
+for e in eqs:
+    e['parts'] = split_qquad(e['latex'])
+    if len(e['parts']) > 1:
+        for k, p in enumerate(e['parts']): pieces.append({'id': f"{e['id']}~{k}", 'latex': p})
+json.dump(eqs + inl + pieces, open(outjson, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'render.js'), os.path.expanduser('~/work/katex'), outjson, '/tmp/rendered.json'], check=True)
 R = {r['id']: r for r in json.load(open('/tmp/rendered.json'))}
 errs = [(r['id'], r['err']) for r in R.values() if r['err']]
 for n, e in enumerate(eqs, 1):
     r = R[e['id']]
     num = f'<i>({e["number"]})</i>' if e['number'] else ''
-    s2 = s2.replace('@@EQ%d@@' % n, f'<div class="eq" id="{e["id"]}">{r["html"]}{num}</div>', 1)
+    if os.environ.get('EQ_OUTPUT') == 'mathml':   # EPUB: MathML, whole formula, readers wrap it themselves
+        body = r['html']
+    elif len(e['parts']) > 1 and not any(R[f"{e['id']}~{k}"]['err'] for k in range(len(e['parts']))):
+        body = '<span class="eqparts">' + ''.join(R[f"{e['id']}~{k}"]['html'] for k in range(len(e['parts']))) + '</span>'
+    else:
+        body = r['html']
+    s2 = s2.replace('@@EQ%d@@' % n, f'<div class="eq" id="{e["id"]}">{body}{num}</div>', 1)
 for n, e in enumerate(inl, 1):
     r = R[e['id']]
     s2 = s2.replace('@@IN%d@@' % n, f'<span class="im">{r["html"]}</span>', 1)
