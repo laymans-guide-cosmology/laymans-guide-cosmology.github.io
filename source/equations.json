@@ -1303,9 +1303,10 @@
  {
   "id": "eq-8-4-17",
   "number": "8.4.17",
-  "original_html": "<em>a</em><sub>0</sub> =\n<em>v</em><sub>0</sub>/<em>H</em><sub>0</sub> =\n410<em>β</em><sub>0</sub> Glyr.",
-  "latex": "a_{0} = \\frac{v_{0}}{H_{0}} = 410 \\beta_{0} \\text{ Glyr}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "original_html": "<em>a</em><sub>0</sub> =\n<em>v</em><sub>0</sub>/<em>H</em><sub>0</sub> =\n435<em>β</em><sub>0</sub> Glyr.",
+  "latex": "a_{0} = \\frac{v_{0}}{H_{0}} = 435 \\beta_{0} \\text{ Glyr}.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "corrected": "approved 2026-12-25 (item M17b)"
  },
  {
   "id": "eq-8-4-18",
