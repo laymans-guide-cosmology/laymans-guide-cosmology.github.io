@@ -87,6 +87,7 @@ items = merged
 
 toc = []
 ASSETS = {}; CREDITS = []
+FIGMAP = {'2.1.2': '2.1.3', '2.1.3': '2.1.4', '3.1.1': '3.1.2'}  # new figure number -> asset key (approved W-E4, W-E5)
 FULL_WIDTH = {'5.4.3'}  # tall drawings shown at the full column width (no height cap)
 AJ = os.environ.get('ASSETS')
 if AJ:
@@ -189,7 +190,7 @@ for kind, b in items:
         num, img, cap = b
         fid = 'fig-' + num.replace('.', '-')
         alt = html.escape(re.sub(r'\s+', ' ', text(cap)))[:300]
-        a = ASSETS.get(num)
+        a = ASSETS.get(FIGMAP.get(num, num))  # renumbered figures keep their old asset keys
         if a and a['kind'] == 'photo':
             pic = f'<div class="photo-plate"><img src="{a["src"]}" alt="{alt}" loading="lazy" width="{a["w"]}" height="{a["h"]}"></div>'
             cls = ' photo'

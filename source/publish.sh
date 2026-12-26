@@ -11,7 +11,7 @@ B=/mnt/project-files/corrections/approved-2026-12-25.json
 python3 -I scripts/applycorr2.py /tmp/bc_a.html $B /tmp/bc_b.html
 C=/mnt/project-files/corrections/approved-2026-12-26.json
 # cleared for building: P1-P4 and batch 4 (W-), except the renumberings W-C*, which renumber.py applies
-ONLY=$(python3 -I -c "import json,sys;print(','.join(k for k in json.load(open(sys.argv[1]))['approved'] if k[0]=='P' or (k.startswith('W-') and not k.startswith('W-C'))))" $C) python3 -I scripts/applycorr2.py /tmp/bc_b.html $C /tmp/bc_c0.html
+ONLY=$(python3 -I -c "import json,sys;print(','.join(k for k in json.load(open(sys.argv[1]))['approved'] if k[0]=='P' or (k.startswith('W-') and not k.startswith(('W-C','W-E')))))" $C) python3 -I scripts/applycorr2.py /tmp/bc_b.html $C /tmp/bc_c0.html
 python3 -I scripts/renumber.py /tmp/bc_c0.html $C /tmp/bc_c.html
 python3 -I scripts/inlinemath.py /tmp/bc_c.html /mnt/project-files/corrections/square-roots-2026-12-26/square-roots-v2.json src/body_corr2.html
 PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1

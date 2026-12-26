@@ -126,25 +126,34 @@
   "review": "matches (editor's equation review 2026-12-25)"
  },
  {
-  "id": "eq-2-4-2",
-  "number": "2.4.2",
+  "id": "eq-2-4-1",
+  "number": "2.4.1",
   "original_html": "<em>H</em> = 1/<em>t</em>.",
   "latex": "H = \\frac{1}{t}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-2-4-2",
+  "number_before_renumber": "2.4.2",
+  "renumbered": "approved 2026-12-26 (W-C/W-E)"
+ },
+ {
+  "id": "eq-2-4-2",
+  "number": "2.4.2",
+  "original_html": "<em>H</em> &lt; 1/<em>t</em>,",
+  "latex": "H < \\frac{1}{t},",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-2-4-3",
+  "number_before_renumber": "2.4.3",
+  "renumbered": "approved 2026-12-26 (W-C/W-E)"
  },
  {
   "id": "eq-2-4-3",
   "number": "2.4.3",
-  "original_html": "<em>H</em> &lt; 1/<em>t</em>,",
-  "latex": "H < \\frac{1}{t},",
-  "review": "matches (editor's equation review 2026-12-25)"
- },
- {
-  "id": "eq-2-4-4",
-  "number": "2.4.4",
   "original_html": "<em>t</em> &lt; 1/<em>H</em>.",
   "latex": "t < \\frac{1}{H}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-2-4-4",
+  "number_before_renumber": "2.4.4",
+  "renumbered": "approved 2026-12-26 (W-C/W-E)"
  },
  {
   "id": "eq-3-1-1",
@@ -473,33 +482,45 @@
   "review": "matches (editor's equation review 2026-12-25)"
  },
  {
-  "id": "eq-5-4-6",
-  "number": "5.4.6",
+  "id": "eq-5-4-5",
+  "number": "5.4.5",
   "original_html": "tan<em>α</em> =\n(<em>ct</em><sub>BC</sub>/2)/(<em>vt</em><sub>AD</sub>/2) =\n<em>ct</em><sub>BC</sub>/<em>vt</em><sub>AD</sub>,",
   "latex": "\\tan \\alpha = \\frac{c t_{\\mathrm{BC}} / 2}{v t_{\\mathrm{AD}} / 2} = \\frac{c t_{\\mathrm{BC}}}{v t_{\\mathrm{AD}}},",
   "corrected": "approved 2026-12-24 (item 5a)",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-5-4-6",
+  "number_before_renumber": "5.4.6",
+  "renumbered": "approved 2026-12-26 (W-C/W-E)"
+ },
+ {
+  "id": "eq-5-4-6",
+  "number": "5.4.6",
+  "original_html": "<em>t</em><sub>BC</sub> =\n(<em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>)<em>t</em><sub>AD</sub>.",
+  "latex": "t_{\\mathrm{BC}} = ( v^{2} / c^{2} ) t_{\\mathrm{AD}}.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-5-4-7",
+  "number_before_renumber": "5.4.7",
+  "renumbered": "approved 2026-12-26 (W-C/W-E)"
  },
  {
   "id": "eq-5-4-7",
   "number": "5.4.7",
-  "original_html": "<em>t</em><sub>BC</sub> =\n(<em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>)<em>t</em><sub>AD</sub>.",
-  "latex": "t_{\\mathrm{BC}} = ( v^{2} / c^{2} ) t_{\\mathrm{AD}}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "original_html": "<em>t</em><sub>AB</sub> =\n<em>t</em><sub>AD</sub>/2<em>γ</em><sup>2</sup>.",
+  "latex": "t_{\\mathrm{AB}} = \\frac{t_{\\mathrm{AD}}}{2 \\gamma^{2}}.",
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-5-4-8",
+  "number_before_renumber": "5.4.8",
+  "renumbered": "approved 2026-12-26 (W-C/W-E)"
  },
  {
   "id": "eq-5-4-8",
   "number": "5.4.8",
-  "original_html": "<em>t</em><sub>AB</sub> =\n<em>t</em><sub>AD</sub>/2<em>γ</em><sup>2</sup>.",
-  "latex": "t_{\\mathrm{AB}} = \\frac{t_{\\mathrm{AD}}}{2 \\gamma^{2}}.",
-  "review": "matches (editor's equation review 2026-12-25)"
- },
- {
-  "id": "eq-5-4-9",
-  "number": "5.4.9",
   "original_html": "<em>l</em>′<sub>BE</sub> = <em>vt</em>′<sub>AE</sub> =\n<em>vt</em><sub>AD</sub>/2<em>γ</em>.",
   "latex": "{l'}_{\\mathrm{BE}} = v {t'}_{\\mathrm{AE}} = \\frac{v t_{\\mathrm{AD}}}{2 \\gamma}.",
-  "review": "matches (editor's equation review 2026-12-25)"
+  "review": "matches (editor's equation review 2026-12-25)",
+  "id_before_renumber": "eq-5-4-9",
+  "number_before_renumber": "5.4.9",
+  "renumbered": "approved 2026-12-26 (W-C/W-E)"
  },
  {
   "id": "eq-5-5-1",
@@ -977,8 +998,8 @@
  {
   "id": "eq-7-2-11",
   "number": "7.2.11",
-  "original_html": "<em>θ</em> = (<em>DH</em><sub>0</sub>/<em>2c</em>)(1 +\n<em>z</em>)<sup>3/2</sup>/[(1 + <em>z</em>)<sup>1/2</sup> − 1]<b class=\"gap\"></b>flat\nNEWTON",
-  "latex": "\\theta = \\frac{( D H_{0} / 2 c ) ( 1 + z )^{3/2}}{( 1 + z )^{1/2} - 1} \\qquad \\text{flat NEWTON}",
+  "original_html": "<em>θ</em> = (<em>DH</em><sub>0</sub>/<em>2c</em>)(1 +\n<em>z</em>)<sup>3/2</sup>/[(1 + <em>z</em>)<sup>1/2</sup> − 1]<b class=\"gap\"></b>flat\nNEWTONIAN",
+  "latex": "\\theta = \\frac{( D H_{0} / 2 c ) ( 1 + z )^{3/2}}{( 1 + z )^{1/2} - 1} \\qquad \\text{flat NEWTONIAN}",
   "review": "matches (editor's equation review 2026-12-25)"
  },
  {
@@ -1082,12 +1103,12 @@
  {
   "id": "eq-7-3-7",
   "number": "7.3.7",
-  "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/16<em>πc</em><sup>2</sup>(1 +\n<em>z</em>)[2 + <em>z</em> − 2(1 + <em>z</em>)<sup>1/2</sup>]<b class=\"gap\"></b>flat\nNEWTON",
-  "latex": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 \\sqrt{1 + z} ]} \\qquad \\text{flat NEWTON}",
+  "original_html": "<em>Φ</em> =\n<em>LH</em><sub>0</sub><sup>2</sup>/16<em>πc</em><sup>2</sup>(1 +\n<em>z</em>)[2 + <em>z</em> − 2(1 + <em>z</em>)<sup>1/2</sup>]<b class=\"gap\"></b>flat\nNEWTONIAN",
+  "latex": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 \\sqrt{1 + z} ]} \\qquad \\text{flat NEWTONIAN}",
   "review": "matches (editor's equation review 2026-12-25)",
   "latex_before_review": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 ( 1 + z )^{1/2} ]} \\qquad \\text{flat NEWTON}",
   "latex_before_sqrt": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 ( 1 + z )^{1/2} ]} \\qquad \\text{flat NEWTON}",
-  "latex_layout": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 \\sqrt{1 + z} ]} \\qquad \\text{flat NEWTON}",
+  "latex_layout": "\\Phi = \\frac{L H_{0}^{2}}{16 \\pi c^{2} ( 1 + z ) [ 2 + z - 2 \\sqrt{1 + z} ]} \\qquad \\text{flat NEWTONIAN}",
   "sqrt": "square-root layout approved by the editor 2026-12-26 (math unchanged)"
  },
  {

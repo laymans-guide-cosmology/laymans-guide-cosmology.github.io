@@ -52,5 +52,22 @@ for key, it in json.load(open(corr, encoding='utf-8'))['approved'].items():
     for sec, ctx, n in it.get('references', []):
         bad += not renum(ctx, old if old in ctx else re.search(r'\(\d+\.\d+\.\d+\)', ctx).group(0), n, f'{key} ref {sec}')
     bad += not renum(it['passage_before'], old, new, f'{key} equation')
+for key, it in json.load(open(corr, encoding='utf-8'))['approved'].items():
+    if key == 'W-E1' or (it.get('whole_word_only') and key.startswith('W-E')):
+        pat = r'(?<![A-Za-z])' + re.escape(it['old']) + r'(?![A-Za-z])'
+        n = len(re.findall(pat, s)); s = re.sub(pat, it['new'], s)
+        print(f'renumber ok {key}: {it["old"]} -> {it["new"]} x{n}', file=sys.stderr)
+    elif 'map' in it:  # renumber a run in one pass, so nothing moves twice
+        m = it['map']
+        if all(k.startswith('(') for k in m):
+            nums = {k.strip('()'): v.strip('()') for k, v in m.items()}
+            pat = r'\(\s*(' + '|'.join(re.escape(k) for k in nums) + r')\s*\)'
+            rep = lambda x: '(' + nums[x.group(1)] + ')'
+        else:
+            nums = {k.split()[-1]: v.split()[-1] for k, v in m.items()}
+            pat = r'(Figures?\s+)(' + '|'.join(re.escape(k) for k in nums) + r')(?![\d])'
+            rep = lambda x: x.group(1) + nums[x.group(2)]
+        n = len(re.findall(pat, s)); s = re.sub(pat, rep, s)
+        print(f'renumber ok {key}: {n} changed', file=sys.stderr)
 open(out, 'w', encoding='utf-8').write(s)
 sys.exit(1 if bad else 0)
