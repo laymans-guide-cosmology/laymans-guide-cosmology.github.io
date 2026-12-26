@@ -7,10 +7,13 @@ src, corr, out = sys.argv[1:4]
 s = open(src, encoding='utf-8').read()
 SUP = {'2': '²', '3': '³'}
 SUPRE = re.compile(r'<sup>([23])</sup>'); ENTRE = re.compile(r'&(#?\w+);')
+DIGSUB = re.compile(r'([0-9]+)</sub>')
+TOSUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
 DIGSUP = re.compile(r'([0-9-]+)</sup>')
 TOSUP = str.maketrans('0123456789-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻')
+FROMSUB = str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')
 FROMSUP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻', '0123456789-')
-DASH = str.maketrans({'-': '–', '−': '–', "'": '′'})
+DASH = str.maketrans({'-': '–', '−': '–', "'": '′', '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9'})
 
 def project(s):
     chars, pos = [], []   # visible chars and their [start, end) span in s
@@ -21,7 +24,13 @@ def project(s):
             chars.append(SUP[m.group(1)]); pos.append((i, m.end())); i = m.end(); continue
         if s[i] == '<':
             j = s.index('>', i) + 1; tag = s[i:j]
-            if tag == '<sub>': chars.append('_'); pos.append((i, j))
+            if tag == '<sub>':
+                m = DIGSUB.match(s, j)
+                if m:  # numeric subscript: read as Unicode subscript digits, each mapped to its own character
+                    for c in range(m.start(1), m.end(1)):
+                        chars.append(s[c].translate(TOSUB)); pos.append((c, c + 1))
+                    i = m.end(); continue
+                chars.append('_'); pos.append((i, j))
             elif tag == '<sup>':
                 m = DIGSUP.match(s, j)
                 if m:  # numeric superscript: read as Unicode superscript digits, each mapped to its own character
@@ -77,14 +86,22 @@ for k, it in json.load(open(corr))['approved'].items():
     while p < min(len(o), len(n)) and o[p] == n[p]: p += 1
     q = 0
     while q < min(len(o), len(n)) - p and o[-1-q] == n[-1-q]: q += 1
-    a, b = hits[0] + p, hits[0] + len(o) - q          # changed range in text
+    SS = set('⁰¹²³⁴⁵⁶⁷⁸⁹⁻₀₁₂₃₄₅₆₇₈₉')
+    h = hits[0]
+    # widen the changed range to whole super/subscript digit runs, in the text and in the new wording alike
+    while p > 0 and o[p - 1] in SS: p -= 1
+    while q > 0 and o[len(o) - q] in SS: q -= 1
+    a, b = h + p, h + len(o) - q          # changed range in text
     ins = html.escape(n[p:len(n) - q], quote=False)
     if b > a:
         hs, he = pos[a][0], pos[b - 1][1]
     else:
         hs = he = pos[a][0]
-    if s.rfind('<sup>', 0, hs) > s.rfind('</sup>', 0, hs):  # inside a superscript: write plain digits
-        ins = ins.translate(FROMSUP)
+    for t in ('sup', 'sub'):  # take the whole tag group when the range starts or ends on one
+        if b > a and text[a] in SS and s[hs - 5:hs] == f'<{t}>': hs -= 5
+        if b > a and text[b - 1] in SS and s[he:he + 6] == f'</{t}>': he += 6
+    ins = re.sub('[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+', lambda m: '<sup>' + m.group(0).translate(FROMSUP) + '</sup>', ins)
+    ins = re.sub('[₀₁₂₃₄₅₆₇₈₉]+', lambda m: '<sub>' + m.group(0).translate(FROMSUB) + '</sub>', ins)
     if k in HTML_NEW:  # changes that need new markup: replace the whole changed run, tags included
         hs = s.rfind('>', 0, hs) + 1 if s[hs - 1:hs] == '>' else hs
         old_html, new_html = HTML_NEW[k]
@@ -95,5 +112,6 @@ for k, it in json.load(open(corr))['approved'].items():
         hs -= 4; he += 5
     s = s[:hs] + ins + s[he:]
     print(f'ok {k}', file=sys.stderr)
+s = s.replace('<sub></sub>', '').replace('<sup></sup>', '')
 open(out, 'w', encoding='utf-8').write(s)
 sys.exit(1 if bad else 0)

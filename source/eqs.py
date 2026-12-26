@@ -17,6 +17,12 @@ for e in eqs:
         e['id'] = base = 'eq-' + e['number'].replace('.', '-') + ('' if k == 1 else '-dup%d' % k); c = 0
     else:
         c += 1; e['id'] = base + '-c%d' % c
+# layout fixes approved in the editor's equation review live in the shared file as latex_layout
+SHARED = '/mnt/project-files/web-edition/equations.json'
+if os.path.exists(SHARED):
+    lay = {x['id']: x['latex_layout'] for x in json.load(open(SHARED, encoding='utf-8')) if x.get('latex_layout')}
+    for e in eqs:
+        if e['id'] in lay: e['latex'] = lay[e['id']]
 json.dump(eqs, open(outjson, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'render.js'), os.path.expanduser('~/work/katex'), outjson, '/tmp/rendered.json'], check=True)
 R = {r['id']: r for r in json.load(open('/tmp/rendered.json'))}
