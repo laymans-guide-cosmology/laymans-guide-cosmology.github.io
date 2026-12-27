@@ -26,7 +26,14 @@ ONLY=H1,H2,H3,H6,H8 python3 -I scripts/applycorr2.py /tmp/bc_h.html /mnt/project
 python3 -I scripts/dropfig.py /tmp/bc_i.html /mnt/project-files/corrections/approved-2026-12-26-c.json /tmp/bc_j.html
 # the increment sign U+2206 becomes the Greek letter Delta U+0394, so screen readers say "Delta" (approved 2026-12-27)
 python3 -I -c "import sys; open(sys.argv[2],'w',encoding='utf-8').write(open(sys.argv[1],encoding='utf-8').read().replace(chr(0x2206),chr(0x394)))" /tmp/bc_j.html src/body_corr2.html
-PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
+# website only: Figure 1.2.6 caption fits its whole-sky photo (approved 2026-12-27); the e-book keeps the original
+python3 -I -c "
+import sys,re
+s=open(sys.argv[1],encoding='utf-8').read()
+s,k=re.subn(r'Milky Way galaxy taken\s+from the northern hemisphere\. The large glow to the right is the nuclear', 'Milky Way galaxy, covering the whole sky. The large glow at the center is the nuclear', s)
+assert k==1, 'caption 1.2.6 not found'
+open(sys.argv[2],'w',encoding='utf-8').write(s)" src/body_corr2.html src/body_web.html
+PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_web.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
 python3 -I scripts/animations.py $R/index.html ~/work/anim/manifest.json
 # e-book only: captions PH1-PH3 go with the public-domain photographs (old numbers 1.2.8, 1.2.12, 1.2.13 = new 1.2.7, 1.2.11, 1.2.12)
