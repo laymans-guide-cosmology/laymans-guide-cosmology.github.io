@@ -23,7 +23,9 @@ python3 -I scripts/parens.py /tmp/bc_f.html $FR/approved-parentheses.json /tmp/b
 python3 -I scripts/applycorr2.py /tmp/bc_g.html /mnt/project-files/corrections/approved-2026-12-26-b.json /tmp/bc_h.html
 # file c: drop Figure 1.2.6 (H1-H3, H6, H8 here; H5 and H7 share one old text, so dropfig.py does both), then renumber 1.2.7-1.2.13 in one pass; PH1-PH3 wait for the e-book photos
 ONLY=H1,H2,H3,H6,H8 python3 -I scripts/applycorr2.py /tmp/bc_h.html /mnt/project-files/corrections/approved-2026-12-26-c.json /tmp/bc_i.html
-python3 -I scripts/dropfig.py /tmp/bc_i.html /mnt/project-files/corrections/approved-2026-12-26-c.json src/body_corr2.html
+python3 -I scripts/dropfig.py /tmp/bc_i.html /mnt/project-files/corrections/approved-2026-12-26-c.json /tmp/bc_j.html
+# the increment sign U+2206 becomes the Greek letter Delta U+0394, so screen readers say "Delta" (approved 2026-12-27)
+python3 -I -c "import sys; open(sys.argv[2],'w',encoding='utf-8').write(open(sys.argv[1],encoding='utf-8').read().replace(chr(0x2206),chr(0x394)))" /tmp/bc_j.html src/body_corr2.html
 PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
 python3 -I scripts/animations.py $R/index.html ~/work/anim/manifest.json

@@ -19,7 +19,7 @@ for x in json.load(open(man, encoding='utf-8')):
              f'<source src="anim/{e(x["video_narrated"])}" type="video/mp4">'
              f'<track kind="captions" src="anim/{e(x["vtt_narrated"])}" srclang="en" label="English" default></video>'
              f'<figcaption><b>Animation.</b> {e(x["title"])} <span class="len">({round(x["seconds_narrated"])} s, narrated, with captions)</span>'
-             f'<details><summary>Text description</summary><p>{e(x["description"])}</p></details></figcaption></figure>\n')
+             f'<details><summary>Text description</summary><p>{e(x["description"].replace(chr(0x2206), chr(0x394)))}</p></details></figcaption></figure>\n')
     sec = x['anchor']; num = x['section'].split('–')[0]
     figs = re.findall(r'Figures? ([\d.]+)(?: and ([\d.]+))?', x.get('figure') or '')
     figs = [f for t in figs for f in t if f and f.startswith(num + '.') or (f and f == num)]
