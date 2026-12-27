@@ -145,6 +145,18 @@ if AP:
         dst = 'd-%s.svg' % n.replace('.', '-')
         open(os.path.join(fdir, dst), 'w', encoding='utf-8').write(sv)
         ASSETS[n] = {'kind': 'svg', 'src': 'fig/' + dst, 'note': 'Redrawn as vector art from the manuscript\'s original.'}
+# e-book: approved public-domain photographs (keys are the new figure numbers), scaled down for file size
+PD = os.environ.get('PD'); PDA = {}; PDJ = {}
+if TS == 'epub' and PD:
+    from PIL import Image
+    PDJ = json.load(open(os.path.join(PD, 'credits.json'), encoding='utf-8'))
+    fdir = os.path.join(os.path.dirname(out), 'fig')
+    for n, v in PDJ.items():
+        if not isinstance(v, dict): continue
+        im = Image.open(os.path.join(PD, v['file'])).convert('RGB')
+        if im.width > 1600: im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        dst = 'pd-%s.jpg' % n.replace('.', '-'); im.save(os.path.join(fdir, dst), quality=80, optimize=True)
+        PDA[n] = {'kind': 'pd', 'src': 'fig/' + dst, 'w': im.width, 'h': im.height, 'credit': v['credit']}
 outh = []
 chap = None
 def eqsplit(inner):
@@ -222,6 +234,12 @@ for kind, b in items:
         fid = 'fig-' + num.replace('.', '-')
         alt = html.escape(ALT.get(num) or short_alt(text(cap)))
         a = ASSETS.get(FIGMAP.get(num, num))  # renumbered figures keep their old asset keys
+        if num in PDA:
+            a = PDA[num]
+            pic = f'<div class="photo-plate"><img src="{a["src"]}" alt="{alt}" width="{a["w"]}" height="{a["h"]}"></div>'
+            if num == '1.2.5': cap += f'<small class="credit">Credit: {html.escape(a["credit"])}</small>'
+            outh.append(f'<figure id="{fid}" class="fig photo">{pic}<figcaption>{cap}</figcaption></figure>')
+            continue
         if a and a['kind'] == 'photo':
             pic = f'<div class="photo-plate"><img src="{a["src"]}" alt="{alt}" loading="lazy" width="{a["w"]}" height="{a["h"]}"></div>'
             cls = ' photo'
@@ -302,7 +320,7 @@ body = re.sub(r'[ \u2001]*\u2001[ \u2001]*', ' ', body)
 
 cred_html = ''
 if CREDITS:
-    cred_html = '<details class="credits"><summary>Image credits</summary><p>The photographs are not part of the public-domain dedication. Each is used under the Creative Commons licence named in its credit (most are CC BY 4.0) and keeps that licence.</p><ul>' + ''.join(f'<li><b>Figure {n}.</b> {html.escape(a["long"])}</li>' for n, a in CREDITS) + '</ul></details>'
+    cred_html = '<details class="credits"><summary>Image credits</summary><p>Editors&#8217; note: The photographs in this edition were added by the editors. Those with a credit line are not part of the public-domain dedication, and reusing them requires that credit.</p><p>The photographs are not part of the public-domain dedication. Each is used under the Creative Commons licence named in its credit (most are CC BY 4.0) and keeps that licence.</p><ul>' + ''.join(f'<li><b>Figure {n}.</b> {html.escape(a["long"])}</li>' for n, a in CREDITS) + '</ul></details>'
 nfig = body.count('<figure')
 PUBLIC = os.environ.get('PUBLIC') == '1'
 EPUB = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub'
@@ -348,6 +366,12 @@ if PUBLIC:
     tpl = tpl.replace('%%SEO%%', seo).replace('<title>A Layman\'s Guide to Cosmology</title>', '<title>A Layman\'s Guide to the Dynamics of Cosmology: free online book</title>').replace('content="A free, public-domain primer on the dynamics of the expanding Universe. Read online or order the hardcover."', 'content="' + html.escape(desc) + '"')
 else:
     tpl = tpl.replace('%%SEO%%', '')
+if PDA:   # e-book: courtesy credits for the public-domain photographs
+    body += ('<section class="chap" id="photo-credits"><h2>Photo credits</h2><p>The photographs in this e-book were added by the editors. '
+             'They are in the public domain, and no credit is required to reuse them, except Figure 1.2.5, which carries its NASA/ESA credit. '
+             'The credits below are given as a courtesy.</p><ul>'
+             + ''.join(f'<li><b>Figure {n}.</b> {html.escape(PDJ[n]["subject"])}: {html.escape(PDJ[n]["credit"])}.</li>'
+                       for n in sorted(PDA, key=lambda k: [int(x) for x in k.split('.')])) + '</ul></section>')
 res = tpl.replace('%%BOOK%%', body).replace('%%CREDITS%%', cred_html).replace('%%TOC%%', json.dumps(toc, ensure_ascii=False))
 open(out, 'w', encoding='utf-8').write(res)
 print('figs', nfig, 'chapters', len(toc), 'dropped:', file=sys.stderr)
