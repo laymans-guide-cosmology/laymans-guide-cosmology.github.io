@@ -306,7 +306,7 @@ EPUB = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub'
 PDF = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.pdf'
 PDF_MB = round(os.path.getsize(os.path.join('/home/user/laymans-guide-cosmology.github.io', PDF)) / 1e6) if os.path.exists(os.path.join('/home/user/laymans-guide-cosmology.github.io', PDF)) else 0
 if PUBLIC:
-    tpl = tpl.replace('%%DL%%', f'<a href="{EPUB}" download>Download the EPUB</a>. Kindle readers can send it to their device with Amazon\'s Send to Kindle.' + (f' For printing or reading page by page, <a href="{PDF}" download>download the PDF</a> (library edition, 7 × 10 in, {PDF_MB} MB).' if PDF_MB else '')).replace('%%DLBTN%%', f'<a class="btn alt" href="{EPUB}" download>Download e-book</a>' + (f'<a class="btn alt" href="{PDF}" download>Download PDF</a>' if PDF_MB else ''))
+    tpl = tpl.replace('%%DL%%', f'<a href="{EPUB}" download>Download the EPUB</a>. Kindle readers can send it to their device with Amazon\'s Send to Kindle. ISBN 979-8-9835597-2-1.' + (f' For printing or reading page by page, <a href="{PDF}" download>download the PDF</a> (library edition, 7 × 10 in, {PDF_MB} MB, ISBN 979-8-9835597-3-8).' if PDF_MB else '')).replace('%%DLBTN%%', f'<a class="btn alt" href="{EPUB}" download>Download e-book</a>' + (f'<a class="btn alt" href="{PDF}" download>Download PDF</a>' if PDF_MB else ''))
 else:
     tpl = tpl.replace('%%DL%%', "An EPUB edition is ready. Kindle readers can send it with Amazon's Send to Kindle. The download link goes live with the public site.").replace('%%DLBTN%%', '')
 KEY = os.environ.get('W3F_KEY', '')
@@ -323,8 +323,8 @@ if PUBLIC:
           'about': ['Cosmology', 'Expansion of the universe', "Hubble's law", 'Special relativity', 'General relativity', 'Big Bang', 'Dark energy'],
           'genre': 'Popular science', 'isAccessibleForFree': True, 'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
           'copyrightNotice': 'Dedicated to the public domain under CC0 1.0 Universal', 'image': SITE + 'og.jpg',
-          'workExample': [{'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/epub+zip', 'url': SITE + EPUB, 'isAccessibleForFree': True},
-                          *([{'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/pdf', 'url': SITE + PDF, 'isAccessibleForFree': True}] if PDF_MB else []),
+          'workExample': [{'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/epub+zip', 'url': SITE + EPUB, 'isbn': '9798983559721', 'isAccessibleForFree': True},
+                          *([{'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/pdf', 'url': SITE + PDF, 'isbn': '9798983559738', 'isAccessibleForFree': True}] if PDF_MB else []),
                           {'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'text/html', 'url': SITE, 'isAccessibleForFree': True}],
           'hasPart': [{'@type': 'Chapter', 'name': (('Chapter %s: ' % c['n']) if c['n'] else '') + c['t'], 'url': SITE + '#' + c['id']} for c in toc]}
     seo = f'''<link rel="canonical" href="{SITE}">
