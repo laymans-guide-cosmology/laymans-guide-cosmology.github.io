@@ -18,7 +18,9 @@ python3 -I scripts/inlinemath.py /tmp/bc_c.html /mnt/project-files/corrections/s
 FR=/mnt/project-files/corrections/formula-readability-2026-12-26
 python3 -I scripts/inlinemath.py /tmp/bc_d.html $FR/approved.json /tmp/bc_e.html
 python3 -I scripts/letters.py /tmp/bc_e.html $FR/approved-letters.json /tmp/bc_f.html
-python3 -I scripts/parens.py /tmp/bc_f.html $FR/approved-parentheses.json src/body_corr2.html
+python3 -I scripts/parens.py /tmp/bc_f.html $FR/approved-parentheses.json /tmp/bc_g.html
+# batch G1-G5 (approved 2026-12-26); G2 reverses W-B3, so it comes last
+python3 -I scripts/applycorr2.py /tmp/bc_g.html /mnt/project-files/corrections/approved-2026-12-26-b.json src/body_corr2.html
 PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_corr2.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
 TWOSTYLE=epub APPROVED=$AD python3 -I scripts/build.py src/body_corr2.html scripts/template.html ebuild/pre.html >/dev/null
