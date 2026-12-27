@@ -87,7 +87,7 @@ items = merged
 
 toc = []
 ASSETS = {}; CREDITS = []
-FIGMAP = {'2.1.2': '2.1.3', '2.1.3': '2.1.4', '3.1.1': '3.1.2'}  # new figure number -> asset key (approved W-E4, W-E5)
+FIGMAP = {'2.1.2': '2.1.3', '2.1.3': '2.1.4', '3.1.1': '3.1.2', **{f'1.2.{i}': f'1.2.{i + 1}' for i in range(6, 13)}}  # new figure number -> asset key (approved W-E4, W-E5)
 FULL_WIDTH = {'5.4.3'}  # tall drawings shown at the full column width (no height cap)
 AJ = os.environ.get('ASSETS')
 if AJ:
@@ -206,6 +206,9 @@ ALT = {
            '(angular scale about 180° divided by the multipole). The measurements follow the ΛCDM best fit: a high first peak of '
            'about 5,800 μK² near multipole 220, smaller peaks after it, and a slow fall toward 2,500.',
 }
+if TS == 'epub':   # the e-book shows the textbook drawing of 1.2.2, not the website's photo collage
+    ALT['1.2.2'] = ('Drawing of the galaxy types as a tuning fork: ellipticals E0, E3, E5 and E7 lead to a lenticular S0, which branches into '
+                    'spirals Sa, Sb and Sc (upper branch) and barred spirals SBa, SBb and SBc (lower branch), with an irregular galaxy between the branches.')
 def short_alt(t):
     t = re.sub(r'\s+', ' ', t).strip()
     t = re.sub(r'^Figure\s+[\d.]+\.?\s*', '', t)
