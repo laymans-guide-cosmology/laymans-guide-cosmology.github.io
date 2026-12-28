@@ -39,12 +39,12 @@ PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-a
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
 python3 -I scripts/animations.py $R/index.html ~/work/anim/manifest.json
 # house style, the last text step (approved 2026-12-28; held items stay as written)
-python3 -I scripts/finalstyle.py $R/index.html --held EQ3,G4,G6,G11,G14,G20a
+python3 -I scripts/finalstyle.py $R/index.html
 # e-book only: captions PH1-PH3 go with the public-domain photographs (old numbers 1.2.8, 1.2.12, 1.2.13 = new 1.2.7, 1.2.11, 1.2.12)
 ONLY=PH1,PH2,PH3 python3 -I scripts/applycorr2.py src/body_corr2.html /mnt/project-files/corrections/approved-2026-12-26-c.json src/body_epub.html
 PD=/mnt/project-files/figures/public-domain-2026-12-26/final TWOSTYLE=epub APPROVED=$AD python3 -I scripts/build.py src/body_epub.html scripts/template.html ebuild/pre.html >/dev/null
 EQ_OUTPUT=mathml python3 -I scripts/eqs.py ebuild/pre.html /tmp/eq_ep.json ebuild/pre_mm.html
-python3 -I scripts/finalstyle.py ebuild/pre_mm.html --held EQ3,G4,G6,G11,G14,G20a
+python3 -I scripts/finalstyle.py ebuild/pre_mm.html
 python3 -I scripts/mkepub.py ebuild/pre_mm.html ebuild/book.html; rm ebuild/pre_mm.html
 cd ebuild
 for f in $(grep -o 'fig/d-[0-9-]*\.svg' book.html | sort -u); do

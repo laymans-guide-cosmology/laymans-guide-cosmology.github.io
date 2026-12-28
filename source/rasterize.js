@@ -7,7 +7,8 @@ for (const w of ['400','500','600','700']) for (const st of ['','-italic']) {
 }
 (async()=>{
   const b=await chromium.launch(); const p=await b.newPage({deviceScaleFactor:2});
-  for (const f of fs.readdirSync(SRC).filter(f=>f.endsWith('.svg'))) {
+  const ONLY=(process.env.ONLY||'').split(',').filter(Boolean);
+  for (const f of fs.readdirSync(SRC).filter(f=>f.endsWith('.svg')&&(!ONLY.length||ONLY.includes(f.replace(/-(coffee-table|textbook)\.svg$/,''))))) {
     let svg=fs.readFileSync(path.join(SRC,f),'utf8').replace(/<metadata>[\s\S]*?<\/metadata>/g,'');
     const m=svg.match(/viewBox=['"]([\d.\s-]+)['"]/); const [,, w, h]=m[1].trim().split(/\s+/).map(Number);
     await p.setViewportSize({width:Math.ceil(w), height:Math.ceil(h)});
