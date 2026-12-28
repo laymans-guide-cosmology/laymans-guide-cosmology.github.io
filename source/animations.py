@@ -5,7 +5,7 @@ import json, re, sys, html, os, shutil
 
 import re as _re
 _US = {'labelled': 'labeled', 'labelling': 'labeling', 'centre': 'center', 'centred': 'centered', 'centres': 'centers',
-       'grey': 'gray', 'greys': 'grays', 'colour': 'color', 'colours': 'colors', 'coloured': 'colored', 'neighbour': 'neighbor', 'neighbours': 'neighbors'}
+       'grey': 'gray', 'greys': 'grays', 'colour': 'color', 'colours': 'colors', 'coloured': 'colored', 'neighbour': 'neighbor', 'neighbours': 'neighbors', 'travelling': 'traveling', 'travelled': 'traveled', 'traveller': 'traveler'}
 def us(t):
     """Editors' wording only: American spelling (W10) and curly quotes and apostrophes (S1)."""
     t = _re.sub(r'\b(' + '|'.join(_US) + r')\b', lambda m: _US[m.group(1).lower()] if m.group(1).islower() else _US[m.group(1).lower()].capitalize(), t, flags=_re.I)
