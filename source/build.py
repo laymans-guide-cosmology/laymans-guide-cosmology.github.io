@@ -296,7 +296,14 @@ for kind, b in items:
         continue
     if b.startswith('<table'):
         b = re.sub(r'<colgroup>.*?</colgroup>', '', b, flags=re.S)
-        outh.append(f'<div class="scroll tbl">{b.replace("<table>", "<table class=stack>")}</div>')
+        heads = [re.sub(r'<[^>]+>', '', h).strip() for h in re.findall(r'<th[^>]*>(.*?)</th>', b, re.S)]
+        if len(heads) >= 4:   # wide tables stack into one block per row on phones; each cell carries its column name
+            def lab(row):
+                cells = iter(heads)
+                return re.sub(r'<td([^>]*)>', lambda m: f'<td{m.group(1)} data-l="{html.escape(next(cells, ""))}">', row.group(0))
+            b = re.sub(r'<tr[^>]*>.*?</tr>', lambda r: lab(r) if '<td' in r.group(0) else r.group(0), b, flags=re.S)
+            b = b.replace('<table>', '<table class="stack">')
+        outh.append(f'<div class="scroll tbl">{b}</div>')
         continue
     if b.startswith('<p'):
         inner = re.sub(r'^<p[^>]*>|</p>$', '', b)
@@ -304,7 +311,9 @@ for kind, b in items:
             continue
         if t.replace('*', '').replace(' ', '') == '':
             outh.append('<p class="orn">✦</p>'); continue
-        outh.extend(eqsplit(inner))
+        if re.match(r'^–––.*–––$', t.strip()):   # the author's small subheadings in 6.3 (T10/W7)
+            outh.append(f'<p class="subhd">{inner.strip()}</p>'); continue
+        outh.extend('<p class="orn">✦</p>' if re.fullmatch(r'<p>[\s\u2001*]*\*[\s*]*</p>', x) else x for x in eqsplit(inner))   # rows of asterisks after a line break (T9/W8)
         continue
     outh.append(b)
 outh.append('</section>')
@@ -327,9 +336,9 @@ EPUB = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub'
 PDF = 'downloads/a-laymans-guide-to-the-dynamics-of-cosmology.pdf'
 PDF_MB = round(os.path.getsize(os.path.join('/home/user/laymans-guide-cosmology.github.io', PDF)) / 1e6) if os.path.exists(os.path.join('/home/user/laymans-guide-cosmology.github.io', PDF)) else 0
 if PUBLIC:
-    tpl = tpl.replace('%%DL%%', f'<a href="{EPUB}" download>Download the EPUB</a>. Kindle readers can send it to their device with Amazon\'s Send to Kindle. ISBN 979-8-9835597-2-1.' + (f' For printing or reading page by page, <a href="{PDF}" download>download the PDF</a> (library edition, 7 × 10 in, {PDF_MB} MB, ISBN 979-8-9835597-3-8).' if PDF_MB else '')).replace('%%DLBTN%%', f'<a class="btn alt" href="{EPUB}" download>Download e-book</a>' + (f'<a class="btn alt" href="{PDF}" download>Download PDF</a>' if PDF_MB else ''))
+    tpl = tpl.replace('%%DL%%', f'<a href="{EPUB}" download>Download the EPUB</a>. Kindle readers can send it to their device with Amazon’s Send to Kindle. ISBN 979-8-9835597-2-1.' + (f' For printing or reading page by page, <a href="{PDF}" download>download the PDF</a> (library edition, 7 × 10 in, {PDF_MB} MB, ISBN 979-8-9835597-3-8).' if PDF_MB else '')).replace('%%DLBTN%%', f'<a class="btn alt" href="{EPUB}" download>Download e-book</a>' + (f'<a class="btn alt" href="{PDF}" download>Download PDF</a>' if PDF_MB else ''))
 else:
-    tpl = tpl.replace('%%DL%%', "An EPUB edition is ready. Kindle readers can send it with Amazon's Send to Kindle. The download link goes live with the public site.").replace('%%DLBTN%%', '')
+    tpl = tpl.replace('%%DL%%', "An EPUB edition is ready. Kindle readers can send it with Amazon’s Send to Kindle. The download link goes live with the public site.").replace('%%DLBTN%%', '')
 KEY = os.environ.get('W3F_KEY', '')
 if PUBLIC and KEY:
     tpl = tpl.replace('%%CONTACT%%', open(os.path.join(os.path.dirname(__file__), 'contact.html'), encoding='utf-8').read().replace('%%KEY%%', KEY))
@@ -337,11 +346,11 @@ else:
     tpl = tpl.replace('%%CONTACT%%', '')
 SITE = 'https://laymans-guide-cosmology.github.io/'
 if PUBLIC:
-    desc = "Free online book explaining the dynamics of the expanding Universe: Hubble's law, special and general relativity, the Big Bang, inflation and dark energy, using only high-school algebra and geometry. Read it online or download the EPUB. Public domain (CC0)."
-    ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': "A Layman's Guide to the Dynamics of Cosmology",
-          'alternateName': "A Layman's Guide to Cosmology", 'url': SITE, 'inLanguage': 'en',
+    desc = "Free online book explaining the dynamics of the expanding Universe: Hubble’s law, special and general relativity, the Big Bang, inflation and dark energy, using only high-school algebra and geometry. Read it online or download the EPUB. Public domain (CC0)."
+    ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': "A Layman’s Guide to the Dynamics of Cosmology",
+          'alternateName': "A Layman’s Guide to Cosmology", 'url': SITE, 'inLanguage': 'en',
           'author': {'@type': 'Person', 'name': 'Anonymous'}, 'description': desc,
-          'about': ['Cosmology', 'Expansion of the universe', "Hubble's law", 'Special relativity', 'General relativity', 'Big Bang', 'Dark energy'],
+          'about': ['Cosmology', 'Expansion of the universe', "Hubble’s law", 'Special relativity', 'General relativity', 'Big Bang', 'Dark energy'],
           'genre': 'Popular science', 'isAccessibleForFree': True, 'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
           'copyrightNotice': 'Dedicated to the public domain under CC0 1.0 Universal', 'image': SITE + 'og.jpg',
           'workExample': [{'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/epub+zip', 'url': SITE + EPUB, 'isbn': '9798983559721', 'isAccessibleForFree': True},
@@ -351,15 +360,15 @@ if PUBLIC:
     seo = f'''<link rel="canonical" href="{SITE}">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="book">
-<meta property="og:site_name" content="A Layman's Guide to the Dynamics of Cosmology">
-<meta property="og:title" content="A Layman's Guide to the Dynamics of Cosmology">
+<meta property="og:site_name" content="A Layman’s Guide to the Dynamics of Cosmology">
+<meta property="og:title" content="A Layman’s Guide to the Dynamics of Cosmology">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}">
 <meta property="og:image" content="{SITE}og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cover of A Layman's Guide to the Dynamics of Cosmology">
+<meta property="og:image:alt" content="Cover of A Layman’s Guide to the Dynamics of Cosmology">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="keywords" content="cosmology, expanding universe, Hubble's law, Big Bang, dark energy, general relativity, special relativity, free book, public domain, popular science">
+<meta name="keywords" content="cosmology, expanding universe, Hubble’s law, Big Bang, dark energy, general relativity, special relativity, free book, public domain, popular science">
 %%VERIFY%%
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script>'''
     seo = seo.replace('%%VERIFY%%', ''.join(f'<meta name="{k}" content="{html.escape(v)}">' for k, v in (('google-site-verification', os.environ.get('GSV', '')), ('msvalidate.01', os.environ.get('BSV', ''))) if v))
@@ -367,7 +376,7 @@ if PUBLIC:
 else:
     tpl = tpl.replace('%%SEO%%', '')
 if PDA:   # e-book: courtesy credits for the public-domain photographs
-    body += ('<section class="chap" id="photo-credits"><h2>Photo credits</h2><p>The photographs in this e-book were added by the editors. '
+    body += ('<section class="chap" id="photo-credits"><h2>Image credits</h2><p>The photographs in this e-book were added by the editors. '
              'They are in the public domain, and no credit is required to reuse them, except Figure 1.2.5, which carries its NASA/ESA credit. '
              'The credits below are given as a courtesy.</p><ul>'
              + ''.join(f'<li><b>Figure {n}.</b> {html.escape(PDJ[n]["subject"])}: {html.escape(PDJ[n]["credit"])}.</li>'

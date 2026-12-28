@@ -10,10 +10,12 @@ body = re.sub(r'</?section[^>]*>', '', body)
 body = body.replace('<i>(', '<span class="num">(').replace(')</i></div>', ')</span></div>')
 body = re.sub(r'(<span class="num">\([^<]*\))</i>', r'\1</span>', body)
 body = body.replace(' loading="lazy"', '')
-front = ('<h1 class="unnumbered">In honor of Lucretius</h1>\n<p>This book is in the public domain. To the extent possible under law, '
+front = ('<div class="legal"><p>This book is in the public domain. To the extent possible under law, '
          'the author has waived all copyright and related rights to this work (Creative Commons CC0 1.0). The author has chosen to remain anonymous.</p>\n'
          '<p>Published by Lucretius Press. E-book ISBN 979-8-9835597-2-1. DOI 10.5281/zenodo.25672562. '
-         'Library of Congress Control Number 2026974352.</p>')
+         'Library of Congress Control Number 2026974352.</p></div>\n<h1 class="unnumbered unlisted dedication">In honor of Lucretius</h1>')
 out = ('<!DOCTYPE html><html><head><meta charset="utf-8"><title>A Layman\'s Guide to the Dynamics of Cosmology</title></head><body>'
        + front + body + '</body></html>')
+# pandoc drops classes on <p>, so the ornament and the small subheadings travel in a classed <div>
+out = re.sub(r'<p class="(orn|subhd)">(.*?)</p>', r'<div class="\1"><p>\2</p></div>', out)
 open(sys.argv[2], 'w', encoding='utf-8').write(out)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Layman's Guide to Cosmology</title>
+<title>A Layman’s Guide to Cosmology</title>
 <meta name="claude:search" content="The free open web edition of the book A Layman's Guide to the Dynamics of Cosmology, an anonymous popular-science primer on how the Universe expands, from Hubble's law through relativity to the eras of the Big Bang. Read every chapter online with its equations and figures, see the hardcover edition, and find the public-domain terms for copying and teaching. A dark, starry book site with an animated field of receding galaxies.">
 <meta name="description" content="A free, public-domain primer on the dynamics of the expanding Universe. Read online or order the hardcover.">
 %%SEO%%
@@ -37,7 +37,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;mar
 #bar nav a{color:var(--soft);text-decoration:none;padding:12px 10px;border-radius:8px}
 #bar nav a:hover{color:var(--ink);background:var(--panel)}
 #prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0}
-@media(max-width:620px){#bar nav a.hide{display:none}}
+@media(max-width:620px){#bar nav a.hide{display:none}}@media(max-width:400px){#bar nav a.hard{display:none}}
 
 /* hero */
 #hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;background:var(--deep);overflow:hidden;isolation:isolate}
@@ -104,6 +104,11 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;mar
 .eq .gap{display:inline-block;width:2.2em}
 .eqparts{display:flex;flex-wrap:wrap;align-items:center;column-gap:2em;flex:1 1 auto;min-width:0}.eqparts .katex-display{flex:0 0 auto;margin:.5em 0}.eqparts .katex-display>.katex{text-align:left;font-size:1.12em}
 .up{font-style:normal}
+#book td{vertical-align:top}
+#book .orn{text-align:center;text-indent:0}#book .subhd{text-indent:0;font:600 15px Inter,system-ui,sans-serif;color:var(--soft);text-align:center;margin:2em 0 .8em}
+@media(max-width:620px){.eq .katex-display>.katex{font-size:1em}.eq.ovf{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.tbl.scroll{overflow:visible}table.stack thead{display:none}table.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}table.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}table.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--soft);font-weight:600}}
+@media(max-width:400px){.eq .katex-display>.katex{font-size:.92em}}
 .anim{margin:1.6em 0}.anim video{display:block;width:100%;height:auto;border-radius:12px;background:#000;aspect-ratio:16/9}.anim figcaption{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:8px}.anim .len{white-space:nowrap}.anim summary{cursor:pointer;color:var(--star);padding:8px 0;min-height:44px;display:flex;align-items:center}.anim details p{margin:.2em 0 .6em}
 @media(max-width:620px){.eq{display:block}.eq>i{display:block;text-align:right;position:sticky;left:0;margin-top:2px}}
 .eq i{font:13px Inter,system-ui,sans-serif;color:var(--soft);font-style:normal;white-space:nowrap}
@@ -176,16 +181,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </head>
 <body>
 <a class="skip" href="#read">Skip to the book</a>
-<header id="bar"><div class="wrap"><a class="brand" href="#hero">A Layman's Guide<span class="long"> to the Dynamics of Cosmology</span></a><nav aria-label="Site"><a href="#contents" class="hide">Contents</a><a href="#read">Read</a><a href="#order">Hardcover</a><a href="#free" class="hide">Free use</a></nav></div><div id="prog"></div></header>
+<header id="bar"><div class="wrap"><a class="brand" href="#hero">A Layman’s Guide<span class="long"> to the Dynamics of Cosmology</span></a><nav aria-label="Site"><a href="#contents">Contents</a><a href="#read">Read</a><a href="#order" class="hard">Hardcover</a><a href="#free" class="hide">Free use</a></nav></div><div id="prog"></div></header>
 <main>
 
 <section id="hero">
 <canvas id="sky" aria-hidden="true"></canvas>
 <button id="skypause" type="button" aria-pressed="false">Pause animation</button>
-<p class="skylabel">Every galaxy recedes from every other, faster the farther it is: Hubble's law, chapter 2.</p>
+<p class="skylabel">Every galaxy recedes from every other, faster the farther it is: Hubble’s law, chapter 2.</p>
 <div class="wrap">
 <p class="ded">In honor of Lucretius</p>
-<h1>A Layman's Guide to the Dynamics of Cosmology</h1>
+<h1>A Layman’s Guide to the Dynamics of Cosmology</h1>
 <p class="lede">How the Universe expands, why it began in a Big Bang, and what dark energy has to do with its future, explained with nothing more than high-school algebra and geometry.</p>
 <div class="btns"><a class="btn main" href="#read">Read the book free</a>%%DLBTN%%<a class="btn alt" href="#order">Hardcover edition</a></div>
 <p class="pd"><b>Public domain.</b> Copy, adapt and teach from it freely, no citation needed. The author has chosen to remain anonymous.</p>
@@ -201,7 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section id="contents" class="band"><div class="wrap">
 <h2>Contents</h2>
-<p class="intro">From the Moon's phases and the parallax of nearby stars to Minkowski's spacetime, the Friedmann energy equation and the first three minutes. Each chapter builds on the last.</p>
+<p class="intro">From the Moon’s phases and the parallax of nearby stars to Minkowski’s spacetime, the Friedmann energy equation and the first three minutes. Each chapter builds on the last.</p>
 <div id="toc"></div>
 </div></section>
 
@@ -234,13 +239,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <g fill="#ebe8f2"><circle cx="70" cy="260" r="1.4"/><circle cx="300" cy="300" r="1.2"/><circle cx="250" cy="215" r="1"/><circle cx="120" cy="330" r="1.1"/><circle cx="330" cy="380" r="1.3"/><circle cx="52" cy="400" r="1"/></g>
 </g>
 <text x="50" y="58" fill="#ff6a55" font-family="Inter,sans-serif" font-size="12" font-weight="600">IN HONOR OF LUCRETIUS</text>
-<text font-family="Fraunces,Georgia,serif" font-weight="600" fill="#ebe8f2" font-size="31"><tspan x="50" y="104">A Layman's Guide</tspan><tspan x="50" y="140">to the Dynamics</tspan><tspan x="50" y="176">of Cosmology</tspan></text>
+<text font-family="Fraunces,Georgia,serif" font-weight="600" fill="#ebe8f2" font-size="31"><tspan x="50" y="104">A Layman’s Guide</tspan><tspan x="50" y="140">to the Dynamics</tspan><tspan x="50" y="176">of Cosmology</tspan></text>
 <rect x="22" y="0" width="5" height="480" fill="#fff" opacity=".08"/>
 </svg>
 </div>
 <div>
 <h2>The hardcover edition</h2>
-<p class="intro" style="margin-bottom:0">A large-format, cloth-feel hardcover for the shelf or the coffee table, with every diagram redrawn for print. It is printed on demand and sold at close to the printer's cost.</p>
+<p class="intro" style="margin-bottom:0">A large-format, cloth-feel hardcover for the shelf or the coffee table, with every diagram redrawn for print. It is printed on demand and sold at close to the printer’s cost.</p>
 <div class="opts">
 <div class="opt rec"><h3>Lulu hardcover</h3><p>Casewrap hardcover printed to order and shipped worldwide. Our recommended way to buy.</p><span class="st">Coming soon</span></div>
 <div class="opt"><h3>Premium photo-book edition</h3><p>Lay-flat pages on heavier stock, for the full-page plates. Printed by Blurb.</p><span class="st">Coming soon</span></div>
@@ -255,7 +260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <h2>Free for everyone, forever</h2>
 <div class="free">
 <div>
-<blockquote class="pre">“This book is offered gratis to everyone. Any interested party is invited to copy all or part of this work, add or subtract material in any amount and in any way, freely distribute to students or others in any form or in any part without citation, fix errors, change emphases… In this spirit, I, the author, elect to be anonymous.”<cite>From the author's preface</cite></blockquote>
+<blockquote class="pre">“This book is offered gratis to everyone. Any interested party is invited to copy all or part of this work, add or subtract material in any amount and in any way, freely distribute to students or others in any form or in any part without citation, fix errors, change emphases… In this spirit, I, the author, elect to be anonymous.”<cite>From the author’s preface</cite></blockquote>
 </div>
 <div>
 <p style="margin-top:0">To the extent possible under law, the author has waived all copyright and related or neighboring rights to this work under the <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal Public Domain Dedication</a>.</p>
@@ -264,7 +269,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <li><i class="dot"></i><div><b>Read and share online</b><span>The full text, equations and figures are on this page.</span></div></li>
 <li><i class="dot wait"></i><div><b>Permanent academic record</b><span>An archived copy with a DOI for citation and course reading lists. In progress.</span></div></li>
 <li><i class="dot"></i><div><b>E-book for Kindle, Apple Books and Kobo</b><span>%%DL%%</span></div></li>
-<li><i class="dot wait"></i><div><b>Printable PDF</b><span>Typeset to match the hardcover. In progress.</span></div></li>
 </ol>
 </div>
 </div>
@@ -273,7 +277,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 %%CONTACT%%
 </main>
-<footer><div class="wrap"><span>A Layman's Guide to the Dynamics of Cosmology · Author anonymous</span><span>Dedicated to the public domain under <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></span></div></footer>
+<footer><div class="wrap"><span>A Layman’s Guide to the Dynamics of Cosmology · Author anonymous</span><span>Dedicated to the public domain under <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></span></div></footer>
 
 <script>
 {
@@ -292,6 +296,7 @@ for(const[id,d]of[['fsm',-1],['fsp',1],['fsm2',-1],['fsp2',1]])document.getEleme
 
 // wide equations and tables that scroll sideways get a keyboard stop and a name
 const markScroll=()=>{for(const e of document.querySelectorAll('.eq,.scroll')){const o=e.scrollWidth>e.clientWidth+1;
+e.classList.toggle('ovf',o&&e.scrollLeft+e.clientWidth<e.scrollWidth-2);if(o&&!e.dataset.sl){e.dataset.sl=1;e.addEventListener('scroll',()=>e.classList.toggle('ovf',e.scrollLeft+e.clientWidth<e.scrollWidth-2),{passive:true})}
 if(o){e.tabIndex=0;e.setAttribute('role','group');const n=e.querySelector(':scope>i');e.setAttribute('aria-label',e.classList.contains('eq')?(n?'Equation '+n.textContent.replace(/[()]/g,''):'Equation'):'Table')}
 else if(e.hasAttribute('tabindex')){e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}}};
 markScroll();addEventListener('resize',()=>{clearTimeout(markScroll.t);markScroll.t=setTimeout(markScroll,200)});

@@ -25,7 +25,9 @@ python3 -I scripts/applycorr2.py /tmp/bc_g.html /mnt/project-files/corrections/a
 ONLY=H1,H2,H3,H6,H8 python3 -I scripts/applycorr2.py /tmp/bc_h.html /mnt/project-files/corrections/approved-2026-12-26-c.json /tmp/bc_i.html
 python3 -I scripts/dropfig.py /tmp/bc_i.html /mnt/project-files/corrections/approved-2026-12-26-c.json /tmp/bc_j.html
 # the increment sign U+2206 becomes the Greek letter Delta U+0394, so screen readers say "Delta" (approved 2026-12-27)
-python3 -I -c "import sys; open(sys.argv[2],'w',encoding='utf-8').write(open(sys.argv[1],encoding='utf-8').read().replace(chr(0x2206),chr(0x394)))" /tmp/bc_j.html src/body_corr2.html
+python3 -I -c "import sys; open(sys.argv[2],'w',encoding='utf-8').write(open(sys.argv[1],encoding='utf-8').read().replace(chr(0x2206),chr(0x394)))" /tmp/bc_j.html /tmp/bc_k.html
+# sentences the manuscript splits around a figure, a table or drawing labels become one paragraph again (approved 2026-12-28: F1, F2, W5, W6)
+python3 -I scripts/joinsplit.py /tmp/bc_k.html src/body_corr2.html
 # website only: Figure 1.2.6 caption fits its whole-sky photo (approved 2026-12-27); the e-book keeps the original
 python3 -I -c "
 import sys,re
@@ -36,10 +38,13 @@ open(sys.argv[2],'w',encoding='utf-8').write(s)" src/body_corr2.html src/body_we
 PUBLIC=1 TWOSTYLE=web APPROVED=$AD ASSETS=/mnt/project-files/print-edition/web-assets/web-assets.json W3F_KEY=e9adb7ac-6267-4fc0-9e73-8b99e7b22bff python3 -I scripts/build.py src/body_web.html scripts/template.html $R/pre.html | head -1
 python3 -I scripts/eqs.py $R/pre.html /tmp/eq_pub.json $R/index.html | tail -1; rm $R/pre.html
 python3 -I scripts/animations.py $R/index.html ~/work/anim/manifest.json
+# house style, the last text step (approved 2026-12-28; held items stay as written)
+python3 -I scripts/finalstyle.py $R/index.html --held EQ3,G4,G6,G11,G14,G20a
 # e-book only: captions PH1-PH3 go with the public-domain photographs (old numbers 1.2.8, 1.2.12, 1.2.13 = new 1.2.7, 1.2.11, 1.2.12)
 ONLY=PH1,PH2,PH3 python3 -I scripts/applycorr2.py src/body_corr2.html /mnt/project-files/corrections/approved-2026-12-26-c.json src/body_epub.html
 PD=/mnt/project-files/figures/public-domain-2026-12-26/final TWOSTYLE=epub APPROVED=$AD python3 -I scripts/build.py src/body_epub.html scripts/template.html ebuild/pre.html >/dev/null
 EQ_OUTPUT=mathml python3 -I scripts/eqs.py ebuild/pre.html /tmp/eq_ep.json ebuild/pre_mm.html
+python3 -I scripts/finalstyle.py ebuild/pre_mm.html --held EQ3,G4,G6,G11,G14,G20a
 python3 -I scripts/mkepub.py ebuild/pre_mm.html ebuild/book.html; rm ebuild/pre_mm.html
 cd ebuild
 for f in $(grep -o 'fig/d-[0-9-]*\.svg' book.html | sort -u); do
@@ -50,8 +55,10 @@ python3 -I ../scripts/epubmath.py restore book.html cosmology.epub
 cp cosmology.epub $R/downloads/a-laymans-guide-to-the-dynamics-of-cosmology.epub
 cp cosmology.epub "/mnt/project-files/web-edition/A Laymans Guide to the Dynamics of Cosmology.epub"
 cp book.html ../epub/book.html
-cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py scripts/contact.html scripts/animations.py scripts/dropfig.py $R/source/
-cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py scripts/contact.html scripts/animations.py scripts/dropfig.py /mnt/project-files/web-edition/build/
+cd ..; cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py scripts/contact.html scripts/animations.py scripts/dropfig.py scripts/joinsplit.py scripts/finalstyle.py $R/source/
+# the public copy of the house-style script says "the editor" instead of a name
+sed -E "s/\(([A-Z][a-z]+), 2026-12-28\)/(the editor, 2026-12-28)/" /mnt/project-files/corrections/house-style-2026-12-28/housestyle.py > $R/source/housestyle.py
+cp scripts/build.py scripts/applycorr2.py scripts/mkepub.py scripts/publish.sh scripts/template.html scripts/eqs.py scripts/render.js scripts/inlinemath.py scripts/rasterize.js scripts/renumber.py scripts/letters.py scripts/epubmath.py scripts/parens.py scripts/contact.html scripts/animations.py scripts/dropfig.py scripts/joinsplit.py scripts/finalstyle.py /mnt/project-files/corrections/house-style-2026-12-28/housestyle.py /mnt/project-files/web-edition/build/
 # drop figure files the page no longer uses
 (cd $R && for f in fig/*; do grep -q "$f" index.html || rm -f "$f"; done)
 ~/work/private/namecheck.sh   # private pre-push check, kept outside the repo
