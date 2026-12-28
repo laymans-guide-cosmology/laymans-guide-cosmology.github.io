@@ -9,6 +9,7 @@ PAIRS = [  # (end of the first half, start of the second half)
     ('the\nevents along a light', 'beam that leaves the origin'),                                 # F2, Section 5.3
     ('represented by the “cosmological constant,” <em>Λ</em>. The', 'cosmological constant'),     # W5/E4, Table I.1
     ("doesn’t\nmake it brighter, only bigger", '(unless the object is a distant star'),           # W6, Figure 1.2.9
+    ('assumed to be due to an as-', 'yet unknown form of matter'),                                # Section 1.2, hyphenated word split by Figure 1.2.12
 ]
 for a, b in PAIRS:
     i = s.find(a); assert i >= 0 and s.count(a) == 1, a
@@ -16,6 +17,6 @@ for a, b in PAIRS:
     m = re.compile(r'<p>[\u2001 ]*' + re.escape(b)).search(s, e); assert m, b
     ce = s.index('</p>', m.end())
     second = s[m.start() + 3:ce].lstrip('\u2001 ')
-    s = s[:e] + ' ' + second + s[e:m.start()] + s[ce + 4:]
+    s = s[:e] + ('' if a.endswith('-') else ' ') + second + s[e:m.start()] + s[ce + 4:]
 open(out, 'w', encoding='utf-8').write(s)
 print('joined', len(PAIRS), 'split sentences', file=sys.stderr)
